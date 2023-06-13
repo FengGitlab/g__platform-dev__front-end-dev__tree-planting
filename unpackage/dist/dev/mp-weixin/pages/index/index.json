@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "人人动手  绿美珠海",
+  "navigationBarTextStyle": "white",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "uni-notice-bar": "/uni_modules/uni-notice-bar/components/uni-notice-bar/uni-notice-bar",
+    "uni-swiper-dot": "/uni_modules/uni-swiper-dot/components/uni-swiper-dot/uni-swiper-dot",
+    "litem": "/pages/index/indexList"
+  }
+}

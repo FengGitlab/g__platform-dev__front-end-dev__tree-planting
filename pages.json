@@ -1,0 +1,201 @@
+{
+	"pages": [ //pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
+		{
+			"path": "pages/index/index",
+			"style": {
+				"navigationBarTitleText": "人人动手  绿美珠海",
+				"navigationBarTextStyle": "white",
+				"navigationStyle": "custom"
+			}
+		}
+	    ,{
+            "path" : "pages/activity/activity",
+            "style" :                                                                                    
+            {
+                "navigationBarTitleText": "活动",
+                "enablePullDownRefresh": false
+            }
+            
+        }
+        ,{
+            "path" : "pages/science/science",
+            "style" :                                                                                    
+            {
+                "navigationBarTitleText": "科普",
+                "enablePullDownRefresh": false
+            }
+            
+        }
+        ,{
+            "path" : "pages/ptrees/ptrees",
+            "style" :                                                                                    
+            {
+                "navigationBarTitleText": "",
+                "enablePullDownRefresh": false,
+				"navigationStyle": "custom"
+            }
+            
+        }
+        ,{
+            "path" : "pages/activity/details/details",
+            "style" :                                                                                    
+            {
+                "navigationBarTitleText": "活动详情",
+                "enablePullDownRefresh": false
+            }
+            
+        }
+        ,{
+            "path" : "pages/activity/my/my",
+            "style" :                                                                                    
+            {
+                "navigationBarTitleText": "我的报名",
+                "enablePullDownRefresh": false
+            }
+            
+        }
+        ,{
+            "path" : "pages/activity/application/application",
+            "style" :                                                                                    
+            {
+                "navigationBarTitleText": "活动报名",
+                "enablePullDownRefresh": false
+            }
+            
+        }
+        ,{
+            "path" : "pages/science/content/content",
+            "style" :                                                                                    
+            {
+                "navigationBarTitleText": "科普",
+                "enablePullDownRefresh": false
+            }
+            
+        }
+        ,{
+            "path" : "pages/ptrees/my/my",
+            "style" :                                                                                    
+            {
+                "navigationBarTitleText": "我的报名",
+                "enablePullDownRefresh": false
+            }
+            
+        }
+        ,{
+            "path" : "pages/ptrees/book/book",
+            "style" :                                                                                    
+            {
+                "navigationBarTitleText": "认种一棵树活动报名",
+                "enablePullDownRefresh": false
+            }
+            
+        }
+        ,{
+            "path" : "pages/ptrees/duty/duty",
+            "style" :                                                                                    
+            {
+                "navigationBarTitleText": "尽责介绍",
+                "enablePullDownRefresh": false,
+				"navigationStyle": "custom"
+            }
+            
+        }
+        ,{
+            "path" : "pages/ptrees/certificate/certificate",
+            "style" :                                                                                    
+            {
+                "navigationBarTitleText": "我的证书",
+                "enablePullDownRefresh": false
+            }
+            
+        }
+        ,{
+            "path" : "pages/login/login",
+            "style" :                                                                                    
+            {
+                "navigationBarTitleText": "授权登录",
+                "enablePullDownRefresh": false
+            }
+            
+        }
+        ,{
+            "path" : "pages/map/map",
+            "style" :                                                                                    
+            {
+                "navigationBarTitleText": "植树地图",
+                "enablePullDownRefresh": false
+            }
+            
+        }
+        ,{
+            "path" : "pages/user/user",
+            "style" :                                                                                    
+            {
+                "navigationBarTitleText": "个人中心",
+                "enablePullDownRefresh": false
+            }
+            
+        }
+        ,{
+            "path" : "pages/activity/verifier/verifier",
+            "style" :                                                                                    
+            {
+                "navigationBarTitleText": "申请核销员",
+                "enablePullDownRefresh": false
+            }
+            
+        }
+        ,{
+            "path" : "pages/h5/h5",
+            "style" :                                                                                    
+            {
+                "navigationBarTitleText": "",
+                "enablePullDownRefresh": false
+            }
+            
+        }
+        ,{
+            "path" : "pages/user/grzl/grzl",
+            "style" :                                                                                    
+            {
+                "navigationBarTitleText": "个人资料",
+                "enablePullDownRefresh": false
+            }
+            
+        }
+    ],
+	"tabBar": {
+		"color": "#333333",
+		"selectedColor": "#24aa56",
+		"borderStyle": "white",
+		"backgroundColor": "#ffffff",
+		"list": [{
+			"pagePath": "pages/index/index",
+			"iconPath": "static/home_icon.png",
+			"selectedIconPath": "static/home_icon_ac.png",
+			"text": "首页"
+		}, {
+			"pagePath": "pages/activity/activity",
+			"iconPath": "static/baoming.png",
+			"selectedIconPath": "static/baoming_ac.png",
+			"text": "活动"
+		}, {
+			"pagePath": "pages/science/science",
+			"iconPath": "static/kepu.png",
+			"selectedIconPath": "static/kepu_ac.png",
+			"text": "科普"
+		}, {
+			"pagePath": "pages/user/user",
+			"iconPath": "static/zhishu.png",
+			"selectedIconPath": "static/zhishu_ac.png",
+			"text": "个人中心"
+		}]
+	},
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "uni-app",
+		"navigationBarBackgroundColor": "#F8F8F8",
+		"backgroundColor": "#F8F8F8"
+	},
+	"uniIdRouter": {}
+}

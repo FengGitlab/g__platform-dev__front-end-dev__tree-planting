@@ -1,0 +1,179 @@
+<template>
+	<view class="user_wrap">
+		<auth @finsh="handleOk" />
+		<view class="box1">
+			<view class="my_flex head_wrap">
+				<view class="my_flex">
+					<view class="head">
+						<image :src="userInfo.avatarUrl" mode="aspectFill"></image>
+					</view>
+					<text>{{userInfo.nickName}}</text>
+				</view>
+				<view class="my_flex" @click="gotoGr">
+					<view class="info">修改个人资料</view>
+					<uni-icons type="forward" size="18" color="#666"></uni-icons>
+				</view>
+			</view>
+			<view class="card my_flex">
+				<view class="my_flex c_i">
+					<text>我的证书（张）</text>
+					<text class="num">12</text>
+				</view>
+				<view class="my_flex c_i">
+					<text>参与活动（次）</text>
+					<text class="num">22</text>
+				</view>
+			</view>
+		</view>
+		<view class="box2">
+			<view class="cx_item my_flex" @click="gotoYMZS">
+				<image src="https://oss.zhrct.com/hdres/tree/zscx_icon.png" mode=""></image>
+				<text>义务植树尽责证书查询</text>
+			</view>
+		</view>
+		<!-- 核销员才显示此按钮 -->
+		<view v-show="userInfo.is_hx == 1" class="hx" @click="clickHx">扫码核销</view>
+	</view>
+</template>
+
+<script>
+	import auth from '../../components/auth/auth.vue'
+	export default {
+		data() {
+			return {
+				userInfo: {}
+			};
+		},
+		components: {
+			auth
+		},
+		onShow() {
+			this.GetUserInfo()
+		},
+		methods: {
+			handleOk(e){
+				this.GetUserInfo()
+			},
+			gotoYMZS() {
+				uni.navigateTo({
+					url: '/pages/h5/h5?link=' + 'http://guangdong.yiwuzhishu.cn/'
+				})
+			},
+			gotoGr() {
+				uni.navigateTo({
+					url: '/pages/user/grzl/grzl'
+				})
+			},
+			// 信息
+			GetUserInfo() {
+				var that = this
+				this.$api.GetUserInfo({}).then(res => {
+					that.userInfo = res.data.user
+				})
+			},
+			clickHx() {
+				var that = this
+				var json = {}
+				uni.scanCode({
+					success: function (res) {
+						json["code"] = res.result
+						that.$api.Hx(json).then(resp => {
+							if (resp.data.status == 200) {
+								uni.showToast({
+									title: resp.data.result,
+									mask: true,
+									icon: "none"
+								})
+							}
+						})
+					}
+				});
+			}
+		}
+	}
+</script>
+
+<style lang="scss" scoped>
+	.user_wrap {
+		// padding: 40rpx;
+		.hx {
+			background: #24aa56;
+			border-radius: 15rpx;
+			width: 86%;
+			height: 80rpx;
+			line-height: 80rpx;
+			color: #fff;
+			text-align: center;
+			position: absolute;
+			bottom: 60rpx;
+			left: 7%;
+		}
+		.box1 {
+			background: #fff;
+			padding: 50rpx 40rpx;
+			.head_wrap {
+				margin-bottom: 30rpx;
+				justify-content: space-between;
+				.head {
+					image {
+						width: 90rpx;
+						height: 90rpx;
+						border-radius: 50%;
+						margin-right: 24rpx;
+					}
+				}
+				.info {
+					font-size: 24rpx;
+					padding: 8rpx 20rpx;
+					border-radius: 14rpx;
+					background: #ccc;
+					margin-right: 24rpx;
+				}
+			}
+			.card {
+				border-radius: 16rpx;
+				background: #fff;
+				box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.1);
+				justify-content: space-around;
+				padding: 30rpx 0;
+				position: relative;
+				padding-top: 60rpx;
+				.c_i {
+					color: #666;
+					flex-direction: column;
+					.num {
+						font-size: 30rpx;
+						color: #333;
+						font-weight: bold;
+					}
+				}
+				&:before {
+					content: ' ';
+					display: block;
+					width: 100%;
+					height: 30rpx;
+					background-image: linear-gradient(to right, #0083d3, #00d737);
+					position: absolute;
+					left: 0;
+					top: 0;
+					border-top-left-radius: 16rpx;
+					border-top-right-radius: 16rpx;
+				}
+			}
+		}
+		.box2 {
+			padding: 40rpx;
+			.cx_item {
+				background: #fff;
+				border-radius: 16rpx;
+				padding: 25rpx;
+				margin-bottom: 25rpx;
+				image {
+					width: 60rpx;
+					height: 70rpx;
+					margin: 26rpx;
+				}
+			}
+		}
+	}
+</style>

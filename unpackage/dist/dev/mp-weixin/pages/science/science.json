@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "科普",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "science-list": "/pages/science/science-list"
+  }
+}

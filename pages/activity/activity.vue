@@ -1,0 +1,195 @@
+<template>
+	<view class="ac">
+		<view class="nav_wrap">
+			<view class="my_flex" @click="gotoJd">
+				<image src="../../static/ac_jdjs.png" class="co1"></image>
+				基地介绍
+			</view>
+			<view class="line"></view>
+			<view class="my_flex" @click="gotoMy">
+				<image src="../../static/ac_my.png" class="co2"></image>
+				我的报名
+			</view>
+		</view>
+		<view class="with_cover" v-if="newsList[0]">
+			<image :src="newsList[0].thumb2" mode="aspectFill" class="ac_cover" @click="subBtn(newsList[0].id)"></image>
+			<view class="my_flex info" @click="subBtn(newsList[0].id)">
+				<view>
+					<view class="title">{{newsList[0].name}}</view>
+					<view class="my_flex">
+						<image src="../../static/time_icon.png" mode="" class="timeIcon"></image>
+						<text class="time">{{newsList[0].starttime}}</text>
+					</view>
+				</view>
+				<!-- <view class="endIcon" v-if="newsList[0].status == 0">未开始</view> -->
+				<view class="subIcon" v-if="newsList[0].status != 2">我要报名</view>
+				<view class="endIcon" v-if="newsList[0].status == 2">活动结束</view>
+			</view>
+		</view>
+		<view>
+			<view v-for="(item,index) in newsList" :key="index">
+				<view class="no_cover" v-if="index > 0" @click="subBtn(item.id)">
+					<view class="my_flex info">
+						<view>
+							<view class="title">{{item.name}}</view>
+							<view class="my_flex">
+								<image src="../../static/time_icon.png" mode="" class="timeIcon"></image>
+								<text class="time">{{item.starttime}}</text>
+							</view>
+						</view>
+						<!-- <view class="endIcon" v-if="item.status == 0">未开始</view> -->
+						<view class="subIcon" v-if="item.status != 2">我要报名</view>
+						<view class="endIcon" v-if="item.status == 2">活动结束</view>
+					</view>
+				</view>
+			</view>
+			<uni-load-more :status="status" :content-text="contentText"/>
+		</view>
+	</view>
+</template>
+
+<script>
+	export default {
+		data() {
+			return {
+				status: 'more',
+				contentText: {
+					contentdown: '点击加载更多',
+					contentrefresh: '加载中',
+					contentnomore: '没有更多'
+				},
+				pageIndex: 1,
+				isNoData: false,
+				newsList: []
+			};
+		},
+		onLoad() {
+			this.GetBookItemList()
+		},
+		methods: {
+			subBtn(id) {
+				uni.navigateTo({
+					url: "/pages/activity/details/details?id=" + id
+				})
+			},
+			gotoJd() {
+				uni.navigateTo({
+					url: "/pages/map/map"
+				})
+			},
+			gotoMy() {
+				uni.navigateTo({
+					url: "/pages/activity/my/my"
+				})
+			},
+			// 活动列表
+			GetBookItemList() {
+				uni.showLoading({
+					title: '加载中'
+				});
+				var that = this
+				let params = {
+					num: 20,
+					page: this.pageIndex
+				}
+				this.$api.GetBookItemList(params).then(res => {
+					var list = res.data.result.data
+					that.isNoData = (list.length <= 0);
+					// 获取活动列表
+					that.newsList= that.newsList.concat(list)
+					if (!res.data.result.next_page_url) {
+						this.status = 'nomore'
+					} else {
+						this.status = 'more'
+					}
+					uni.hideLoading()
+				})
+			}
+		}
+	}
+</script>
+
+<style lang="scss" scoped>
+	.ac {
+		padding: 40rpx;
+		.nav_wrap {
+			background: #fde07b;
+			position: fixed;
+			right: 0;
+			bottom: 80rpx;
+			z-index: 10;
+			color: #b6802a;
+			font-size: 24rpx;
+			border-top-left-radius: 18rpx;
+			border-bottom-left-radius: 18rpx;
+			.line {
+				height: 1px;
+				background: #e4b261;
+			}
+			.co1 {
+				width: 70rpx;
+				height: 43rpx;
+			}
+			.co2 {
+				width: 35rpx;
+				height: 35rpx;
+			}
+			.my_flex {
+				flex-direction: column;
+				padding: 16rpx 22rpx;
+			}
+		}
+		.with_cover {
+			background: #fff;
+			border-radius: 20rpx;
+			margin-bottom: 50rpx;
+			.ac_cover {
+				width: 100%;
+				height: 350rpx;
+				border-top-left-radius: 20rpx;
+				border-top-right-radius: 20rpx;
+			}
+		}
+		.info {
+			justify-content: space-between;
+			padding: 30rpx;
+			position: relative;
+			align-items: flex-start;
+			.title {
+				margin-bottom: 16rpx;
+			}
+			.time {
+				font-size: 24rpx;
+				color: #999;
+			}
+			.subIcon, .endIcon {
+				background: #ff9e36;
+				color: #fff;
+				border-radius: 12rpx;
+				padding: 13rpx 20rpx;
+				min-width: 152rpx;
+				text-align: center;
+				margin-left: 20rpx;
+			}
+			.endIcon {
+				background: #aeaeae;
+			}
+		}
+		.no_cover {
+			border-top: 1px dashed #d8dae0;
+			.title {
+				&::before {
+					content: ' ';
+					display: block;
+					width: 5px;
+					height: 5px;
+					border-radius: 50%;
+					background: #333;
+					position: absolute;
+					left: 0;
+					top: 38rpx;
+				}
+			}
+		}
+	}
+</style>
