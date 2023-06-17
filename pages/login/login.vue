@@ -1,7 +1,7 @@
 <template>
 	<view class="login_wrap">
 		<view>
-			<image src="../../static/rzry_back.png" mode="aspectFill" class="logo"></image>
+			<image src="https://oss.zhrct.com/hdres/tree/rzry_back.png" mode="aspectFill" class="logo"></image>
 			<view style="text-align: center;">
 				<view class="lo_text">珠海植树</view>
 				<view class="lo_info">请点击登录按钮，开启头像、昵称等信息的授权。</view>

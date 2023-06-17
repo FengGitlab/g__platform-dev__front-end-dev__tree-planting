@@ -2,7 +2,7 @@
 	<view>
 		<view class="tab-box">
 			<view class="tab-index" @click="goTo(1)">
-				<view class="tab-image" :style="{backgroundImage: 'url(../../static/home_icon.png)'}">
+				<view class="tab-image" :style="{backgroundImage: 'url(https://oss.zhrct.com/hdres/tree/home_icon.png)'}">
 				</view>
 				<view class="tab-name">
 					首页
@@ -11,7 +11,7 @@
 			<view class="tab-line">	
 			</view>
 			<view class="tab-index" @click="goTo(2)">
-				<view class="tab-image" :style="{backgroundImage: color?'url(../../static/zhishu_ac.png)':'url(../../static/zhishu.png)'}">
+				<view class="tab-image" :style="{backgroundImage: color?'url(https://oss.zhrct.com/hdres/tree/zhishu_ac.png)':'url(https://oss.zhrct.com/hdres/tree/zhishu.png)'}">
 				</view>
 				<view class="tab-name" :style="{color:color?color:'#272636'}">
 					个人中心

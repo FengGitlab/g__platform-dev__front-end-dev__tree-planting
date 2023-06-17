@@ -223,7 +223,7 @@ var _default =
           anchorX: 15,
           anchorY: -25 },
 
-        iconPath: '../../static/blue_icon.png' },
+        iconPath: 'https://oss.zhrct.com/hdres/tree/blue_icon.png' },
 
       {
         id: 2,
@@ -240,7 +240,7 @@ var _default =
           anchorX: 15,
           anchorY: -25 },
 
-        iconPath: '../../static/yellow_icon.png' },
+        iconPath: 'https://oss.zhrct.com/hdres/tree/yellow_icon.png' },
 
       {
         id: 3,
@@ -257,7 +257,7 @@ var _default =
           anchorX: 15,
           anchorY: -25 },
 
-        iconPath: '../../static/green_icon.png' }] };
+        iconPath: 'https://oss.zhrct.com/hdres/tree/green_icon.png' }] };
 
 
 

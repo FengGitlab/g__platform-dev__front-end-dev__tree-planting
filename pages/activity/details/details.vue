@@ -3,7 +3,7 @@
 		<auth @finsh="handleOk" />
 		<view class="title">{{article.title}}</view>
 		<view class="my_flex">
-			<image src="../../../static/time_icon.png" class="timeIcon"></image>
+			<image src="https://oss.zhrct.com/hdres/tree/time_icon.png" class="timeIcon"></image>
 			<text class="time">{{article.act_time}}</text>
 		</view>
 		<view class="content" v-html="newcontent">

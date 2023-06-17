@@ -2,12 +2,12 @@
 	<view class="ac">
 		<!-- <view class="nav_wrap">
 			<view class="my_flex" @click="gotoJd">
-				<image src="../../static/ac_jdjs.png" class="co1"></image>
+				<image src="https://oss.zhrct.com/hdres/treeac_jdjs.png" class="co1"></image>
 				基地介绍
 			</view>
 			<view class="line"></view>
 			<view class="my_flex" @click="gotoMy">
-				<image src="../../static/ac_my.png" class="co2"></image>
+				<image src="https://oss.zhrct.com/hdres/treeac_my.png" class="co2"></image>
 				我的报名
 			</view>
 		</view> -->
@@ -17,7 +17,7 @@
 				<view>
 					<view class="title">{{newsList[0].title}}</view>
 					<view class="my_flex">
-						<image src="../../static/time_icon.png" mode="" class="timeIcon"></image>
+						<image src="https://oss.zhrct.com/hdres/tree/time_icon.png" mode="" class="timeIcon"></image>
 						<text class="time">{{newsList[0].start_time}}</text>
 					</view>
 				</view>
@@ -33,7 +33,7 @@
 						<view>
 							<view class="title">{{item.title}}</view>
 							<view class="my_flex">
-								<image src="../../static/time_icon.png" mode="" class="timeIcon"></image>
+								<image src="https://oss.zhrct.com/hdres/tree/time_icon.png" mode="" class="timeIcon"></image>
 								<text class="time">{{item.start_time}}</text>
 							</view>
 						</view>

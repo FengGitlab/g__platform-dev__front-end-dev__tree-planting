@@ -22,7 +22,7 @@
 			<view class="info_top">
 				<view class="title">{{detailsObj.title}}</view>
 				<view class="close_i my_flex" @click="closeInfo">
-					<image src="../../static/c_i_icon.png"></image>
+					<image src="https://oss.zhrct.com/hdres/tree/c_i_icon.png"></image>
 				</view>
 			</view>
 			<view class="info_in" v-html="detailsObj.introduce">
@@ -84,7 +84,7 @@
 							anchorX: 15,
 							anchorY: -25,
 						},
-						iconPath: '../../static/blue_icon.png',
+						iconPath: 'https://oss.zhrct.com/hdres/tree/blue_icon.png',
 					},
 					{
 						id: 2,
@@ -101,7 +101,7 @@
 							anchorX: 15,
 							anchorY: -25,
 						},
-						iconPath: '../../static/yellow_icon.png',
+						iconPath: 'https://oss.zhrct.com/hdres/tree/yellow_icon.png',
 					},
 					{
 						id: 3,
@@ -118,7 +118,7 @@
 							anchorX: 15,
 							anchorY: -25,
 						},
-						iconPath: '../../static/green_icon.png',
+						iconPath: 'https://oss.zhrct.com/hdres/tree/green_icon.png',
 					}
 				]
 			};

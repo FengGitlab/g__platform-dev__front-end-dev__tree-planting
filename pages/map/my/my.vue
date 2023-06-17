@@ -8,7 +8,7 @@
 					<view class="title">{{item.description}}</view>
 					<view class="my_flex" style="justify-content: space-between;">
 						<view class="my_flex">
-							<image src="../../../static/hui_icon.png" mode="" class="timeIcon"></image>
+							<image src="https://oss.zhrct.com/hdres/tree/hui_icon.png" mode="" class="timeIcon"></image>
 							<text class="time">{{item.scneic_title}}</text>
 						</view>
 						<text class="time">{{item.inputtime}}</text>
