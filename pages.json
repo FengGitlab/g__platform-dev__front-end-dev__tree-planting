@@ -50,14 +50,6 @@
 			}
 
 		}, {
-			"path": "pages/ptrees/ptrees",
-			"style": {
-				"navigationBarTitleText": "",
-				"enablePullDownRefresh": false,
-				"navigationStyle": "custom"
-			}
-
-		}, {
 			"path": "pages/activity/details/details",
 			"style": {
 				"navigationBarTitleText": "尽责活动",
@@ -82,42 +74,6 @@
 			"path": "pages/science/content/content",
 			"style": {
 				"navigationBarTitleText": "科普",
-				"enablePullDownRefresh": false
-			}
-
-		}, {
-			"path": "pages/ptrees/clock/clock",
-			"style": {
-				"navigationBarTitleText": "我的打卡",
-				"enablePullDownRefresh": false
-			}
-
-		}, {
-			"path": "pages/ptrees/my/my",
-			"style": {
-				"navigationBarTitleText": "我的报名",
-				"enablePullDownRefresh": false
-			}
-
-		}, {
-			"path": "pages/ptrees/book/book",
-			"style": {
-				"navigationBarTitleText": "认种一棵树活动报名",
-				"enablePullDownRefresh": false
-			}
-
-		}, {
-			"path": "pages/ptrees/duty/duty",
-			"style": {
-				"navigationBarTitleText": "尽责介绍",
-				"enablePullDownRefresh": false,
-				"navigationStyle": "custom"
-			}
-
-		}, {
-			"path": "pages/ptrees/certificate/certificate",
-			"style": {
-				"navigationBarTitleText": "我的证书",
 				"enablePullDownRefresh": false
 			}
 

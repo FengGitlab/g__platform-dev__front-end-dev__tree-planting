@@ -90,25 +90,31 @@
 						uni.navigateTo({
 							url: "/pages/index/ywzs"
 						})
+						break
 					case 2:
 						uni.navigateTo({
 							url: "/pages/index/stly"
 						})
+						break
 					case 3:
 						uni.navigateTo({
 							url: "/pages/index/zybh"
 						})
+						break
 					case 4:
 						uni.navigateTo({
 							url: "/pages/activity/activity"
 						})
+						break
 					case 5:
 						uni.navigateTo({
 							url: "/pages/user/user"
 						})
+						break
 					default:
 						break;
 				}
+				
 			}
 		},
 	}

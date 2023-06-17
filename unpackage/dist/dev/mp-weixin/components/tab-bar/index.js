@@ -151,10 +151,12 @@ var _default =
           uni.navigateTo({
             url: "/pages/index/index" });
 
+          break;
         case 2:
           uni.navigateTo({
             url: "/pages/user/user" });
 
+          break;
         default:
           break;}
 

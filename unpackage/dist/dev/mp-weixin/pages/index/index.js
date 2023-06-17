@@ -257,24 +257,30 @@ var _default =
           uni.navigateTo({
             url: "/pages/index/ywzs" });
 
+          break;
         case 2:
           uni.navigateTo({
             url: "/pages/index/stly" });
 
+          break;
         case 3:
           uni.navigateTo({
             url: "/pages/index/zybh" });
 
+          break;
         case 4:
           uni.navigateTo({
             url: "/pages/activity/activity" });
 
+          break;
         case 5:
           uni.navigateTo({
             url: "/pages/user/user" });
 
+          break;
         default:
           break;}
+
 
     } } };exports.default = _default;
 /* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 1)["default"]))
