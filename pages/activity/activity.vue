@@ -12,7 +12,7 @@
 			</view>
 		</view> -->
 		<view class="with_cover" v-if="newsList[0]">
-			<image :src="newsList[0].thumb" mode="aspectFill" class="ac_cover" @click="subBtn(newsList[0].id)"></image>
+			<image :src="newsList[0].thumb?newsList[0].thumb:'https://oss.zhrct.com/hdres/tree/emptyimg.png'" mode="aspectFill" class="ac_cover" @click="subBtn(newsList[0].id)"></image>
 			<view class="my_flex info" @click="subBtn(newsList[0].id)">
 				<view>
 					<view class="title">{{newsList[0].title}}</view>
@@ -87,6 +87,15 @@
 					url: "/pages/activity/my/my"
 				})
 			},
+			// 加载更多
+			moreNews() {
+				if (this.status == 'nomore') {
+					return false
+				}
+				this.pageIndex++
+				this.getActivityList()
+			
+			},
 			// 活动列表
 			getActivityList() {
 				uni.showLoading({
@@ -99,10 +108,9 @@
 				}
 				this.$api.getActivityList(params).then(res => {
 					var list = res.data.data.list
-					that.isNoData = (list.length <= 0);
-					this.pageIndex++
 					// 获取活动列表
 					that.newsList= that.newsList.concat(list)
+					that.isNoData = (that.newsList.length <= 0);
 					if (that.pageIndex >= res.data.data.total) {
 						this.status = 'nomore'
 					} else {

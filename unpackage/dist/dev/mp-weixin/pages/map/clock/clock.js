@@ -162,22 +162,29 @@ var _default =
     this.id == option.id;
   },
   methods: {
-    onChooseAvatar: function onChooseAvatar(e) {
-      console.log(e);
-      var that = this;var
-      avatarUrl = e.detail.avatarUrl;
-      this.avatarUrl = avatarUrl;
-      uni.uploadFile({
-        url: 'https://zhtree.zhrct.com/api/upload/upload',
-        filePath: e.detail.avatarUrl,
-        name: 'file',
-        header: {
-          "Content-Type": "multipart/form-data",
-          "Authorization": 'Bearer ' + wx.getStorageSync('access_token') },
-
+    onChooseAvatar: function onChooseAvatar() {
+      var that = this;
+      wx.chooseMedia({
+        count: 1,
+        mediaType: ['image'],
+        sourceType: ['album', 'camera'],
         success: function success(res) {
-          that.upLoadImgPath = res.data;
+          that.avatarUrl = res.tempFiles[0].tempFilePath;
+          uni.uploadFile({
+            url: 'https://zhtree.zhrct.com/api/upload/upload',
+            filePath: res.tempFiles[0].tempFilePath,
+            name: 'file',
+            header: {
+              "Content-Type": "multipart/form-data",
+              "Authorization": 'Bearer ' + wx.getStorageSync('access_token') },
+
+            success: function success(res) {
+              var data = JSON.parse(res.data);
+              that.upLoadImgPath = data.data;
+            } });
+
         } });
+
 
     },
     submitComment: function submitComment() {

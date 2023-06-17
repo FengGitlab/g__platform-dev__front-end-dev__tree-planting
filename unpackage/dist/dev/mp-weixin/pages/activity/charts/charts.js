@@ -231,6 +231,15 @@ var _default =
     this.getChartsList();
   },
   methods: {
+    // 加载更多
+    moreNews: function moreNews() {
+      if (this.status == 'nomore') {
+        return false;
+      }
+      this.pageIndex++;
+      this.getChartsList();
+
+    },
     getChartsList: function getChartsList() {var _this = this;
       uni.showLoading({
         title: '加载中' });
@@ -241,10 +250,9 @@ var _default =
 
       this.$api.rankingList(params).then(function (res) {
         var list = res.data.data.list;
-        that.isNoData = list.length <= 0;
-        that.pageIndex++;
         // 获取活动列表
         that.chartsList = that.chartsList.concat(list);
+        that.isNoData = that.chartsList.length <= 0;
         if (that.pageIndex >= res.data.data.total) {
           _this.status = 'nomore';
         } else {

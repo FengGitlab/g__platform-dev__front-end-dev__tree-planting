@@ -57,8 +57,11 @@
 						{{showUrl}}
 					</view>
 				</view>
+				<view class="m-but" @click="copyUrl">
+					点击复制
+				</view>
 				<view class="m-but" @click="openUrl=false">
-					确定
+					关闭
 				</view>
 			</view>
 		</view>
@@ -98,6 +101,8 @@
 				}else if(n == 2){
 					this.showUrl = 'http://guangdong.yiwuzhishu.cn/'
 				}
+			},
+			copyUrl(){
 				wx.setClipboardData({
 				  data: this.showUrl,
 				  success: function (res) {
@@ -291,6 +296,7 @@
 					text-align: center;
 					margin: auto;
 					line-height: 80rpx;
+					margin-bottom: 20rpx;
 				}
 			}
 		}

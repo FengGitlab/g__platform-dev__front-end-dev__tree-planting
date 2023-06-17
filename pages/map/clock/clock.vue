@@ -1,9 +1,9 @@
 <template>
 	<view class="body">
 		<view class="dk-image">
-			<button class="avatar-wrapper" open-type="chooseAvatar" @chooseavatar="onChooseAvatar">
-			  <image class="avatar" :src="avatarUrl" mode="aspectFill"></image>
-			</button> 
+			<view class="avatar-wrapper"  @click="onChooseAvatar">
+			  <image  class="avatar" :src="avatarUrl" mode="aspectFill"></image>
+			</view> 
 		</view>
 		<view class="text-content">
 			<textarea class="text_area" auto-height v-model="description" :maxlength="-1" style="min-height:200rpx;" />
@@ -28,23 +28,30 @@
 			this.id == option.id
 		},
 		methods: {
-			onChooseAvatar(e) {
-				console.log(e)
+			onChooseAvatar() {
 				var that = this
-			    const { avatarUrl } = e.detail 
-			    this.avatarUrl = avatarUrl
-				uni.uploadFile({
-				  url: 'https://zhtree.zhrct.com/api/upload/upload',
-				  filePath: e.detail.avatarUrl,
-				  name: 'file',
-				  header: {
-				  	"Content-Type": "multipart/form-data",
-				  	"Authorization": 'Bearer ' + wx.getStorageSync('access_token')
-				  },
-				  success(res) {
-					that.upLoadImgPath = res.data
-				  }
-				});
+				wx.chooseMedia({
+					count:1,
+					mediaType:['image'],
+					sourceType: ['album', 'camera'],
+					success(res) {
+						that.avatarUrl = res.tempFiles[0].tempFilePath
+						uni.uploadFile({
+						  url: 'https://zhtree.zhrct.com/api/upload/upload',
+						  filePath: res.tempFiles[0].tempFilePath,
+						  name: 'file',
+						  header: {
+						  	"Content-Type": "multipart/form-data",
+						  	"Authorization": 'Bearer ' + wx.getStorageSync('access_token')
+						  },
+						  success(res) {
+							  let data = JSON.parse(res.data)
+							that.upLoadImgPath = data.data
+						  }
+						});
+					  }
+				})
+				
 			},
 			submitComment(){
 				var that = this

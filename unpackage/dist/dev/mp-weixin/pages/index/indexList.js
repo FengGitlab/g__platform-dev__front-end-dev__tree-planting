@@ -189,7 +189,6 @@ var _default =
         default:
           break;}
 
-      this.getList();
     },
     // 获取活动列表
     getHdList: function getHdList() {var _this = this;
@@ -200,10 +199,10 @@ var _default =
 
       that.$api.getActivityList(params).then(function (res) {
         var list = res.data.data.list;
-        that.isNoData = list.length <= 0;
         that.pageIndex++;
         // 获取活动列表
         that.newsList = that.newsList.concat(list);
+        that.isNoData = that.newsList.length <= 0;
         if (that.pageIndex >= res.data.data.total) {
           _this.status = 'nomore';
         } else {
@@ -220,10 +219,10 @@ var _default =
 
       that.$api.getScenicList(params).then(function (res) {
         var list = res.data.data.list;
-        that.isNoData = list.length <= 0;
         that.pageIndex++;
         // 获取活动列表
         that.newsList = that.newsList.concat(list);
+        that.isNoData = that.newsList.length <= 0;
         if (that.pageIndex >= res.data.data.total) {
           _this2.status = 'nomore';
         } else {
@@ -231,18 +230,18 @@ var _default =
         }
       });
     },
-    // 获取景点列表
+    // 获取资源列表
     getZyList: function getZyList() {var _this3 = this;
       var that = this;
       var params = {
         num: 3,
         page: that.pageIndex };
 
-      that.$api.getActivityList(params).then(function (res) {
+      that.$api.getTreeMapList(params).then(function (res) {
         var list = res.data.data.list;
-        that.isNoData = list.length <= 0;
         // 获取活动列表
         that.newsList = that.newsList.concat(list);
+        that.isNoData = that.newsList.length <= 0;
         if (that.pageIndex >= res.data.data.total) {
           _this3.status = 'nomore';
         } else {

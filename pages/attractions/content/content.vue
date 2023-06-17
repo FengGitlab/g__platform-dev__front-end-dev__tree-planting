@@ -1,7 +1,8 @@
 <template>
 	<view class="content_wrap">
 		<view class="c_top">
-			<img class="t_image" :src="article.img" alt="">
+			<view v-html='topHtml'>
+			</view>
 			<view class="t_info">
 				<view class="t_info_text">
 					<view class="t_name">
@@ -34,6 +35,7 @@
 				article: null,
 				newcontent: null,
 				videoUrl: '',
+				topHtml:'',
 				type: ''
 			};
 		},
@@ -52,6 +54,7 @@
 				}).then(res => {
 					console.log('详情', res)
 					that.article = res.data.data
+					that.topHtml = '<img class="so-img" style="max-width:100%;height:auto;margin:0px auto; " src="'+that.article.img+'" alt="" />'
 					that.newcontent = that.article.introduce ?
 						that.article.introduce.replace(
 							/\<img/gi,
@@ -77,7 +80,7 @@
 
 			.t_image {
 				width: 750rpx;
-				height: 200rpx;
+				height: auto;
 			}
 
 			.t_info {
@@ -110,7 +113,6 @@
 		}
 		.c_box{
 			width: 750rpx;
-			height: calc(100vh - 320rpx);
 			overflow: auto;
 		}
 		.c-de {

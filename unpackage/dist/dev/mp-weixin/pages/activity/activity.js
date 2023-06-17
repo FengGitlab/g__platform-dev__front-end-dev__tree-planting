@@ -244,6 +244,15 @@ var _default =
         url: "/pages/activity/my/my" });
 
     },
+    // 加载更多
+    moreNews: function moreNews() {
+      if (this.status == 'nomore') {
+        return false;
+      }
+      this.pageIndex++;
+      this.getActivityList();
+
+    },
     // 活动列表
     getActivityList: function getActivityList() {var _this = this;
       uni.showLoading({
@@ -256,10 +265,9 @@ var _default =
 
       this.$api.getActivityList(params).then(function (res) {
         var list = res.data.data.list;
-        that.isNoData = list.length <= 0;
-        _this.pageIndex++;
         // 获取活动列表
         that.newsList = that.newsList.concat(list);
+        that.isNoData = that.newsList.length <= 0;
         if (that.pageIndex >= res.data.data.total) {
           _this.status = 'nomore';
         } else {

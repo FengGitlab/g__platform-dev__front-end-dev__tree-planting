@@ -225,7 +225,7 @@ var _default =
 
       } else {
         uni.navigateTo({
-          url: '/pages/public/content/content?type=' + this.type + '&id=' + item.id + '&title=' + this.title });
+          url: '/pages/public/content/content?type=' + this.type + '&id=' + item.id + '&title=' + item.title });
 
       }
     },
@@ -268,9 +268,9 @@ var _default =
       this.$api.myPublicList(that.type, params).then(function (res) {
         console.log('eeeeee', res);
         var list = res.data.data.list;
-        that.isNoData = list.length <= 0;
         // 获取活动列表
         that.pageList = that.pageList.concat(list);
+        that.isNoData = that.pageList.length <= 0;
         if (that.pageIndex >= res.data.data.total) {
           _this.status = 'nomore';
         } else {

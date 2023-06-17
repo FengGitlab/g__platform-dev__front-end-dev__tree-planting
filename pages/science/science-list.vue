@@ -1,7 +1,7 @@
 <template>
 	<view>
 		<view class="sc_litem my_flex" v-for="(item,index) in newsList" :key="index" @click="goDetail(item)">
-			<image :src="item.thumb" mode="aspectFill"></image>
+			<image :src="item.thumb?item.thumb:'https://oss.zhrct.com/hdres/tree/emptyimg.png'" mode="aspectFill"></image>
 			<view>
 				<view class="title ov2">{{item.title}}</view>
 				<view class="time">{{item.createdtime}}</view>
@@ -62,9 +62,9 @@
 				that.$api.getContentList(params).then(res =>{
 					console.log('列表',res)
 					var list = res.data.lists.data
-					that.isNoData = (list.length <= 0);
 					// 获取活动列表
 					that.newsList= that.newsList.concat(list)
+					that.isNoData = (that.newsList.length <= 0);
 					if (!res.data.lists.next_page_url) {
 						this.status = 'nomore'
 					} else {

@@ -69,6 +69,15 @@
 			this.getChartsList()
 		},
 		methods: {
+			// 加载更多
+			moreNews() {
+				if (this.status == 'nomore') {
+					return false
+				}
+				this.pageIndex++
+				this.getChartsList()
+
+			},
 			getChartsList(){
 				uni.showLoading({
 					title: '加载中'
@@ -79,10 +88,9 @@
 				}
 				this.$api.rankingList(params).then(res => {
 					var list = res.data.data.list
-					that.isNoData = (list.length <= 0);
-					that.pageIndex++
 					// 获取活动列表
 					that.chartsList= that.chartsList.concat(list)
+					that.isNoData = (that.chartsList.length <= 0);
 					if (that.pageIndex >= res.data.data.total) {
 						this.status = 'nomore'
 					} else {

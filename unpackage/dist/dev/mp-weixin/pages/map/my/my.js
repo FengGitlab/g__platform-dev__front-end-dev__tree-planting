@@ -253,9 +253,9 @@ __webpack_require__.r(__webpack_exports__);
       this.$api.myCheckinList(params).then(function (res) {
         console.log('我的报名', res);
         var list = res.data.data.list;
-        that.isNoData = list.length <= 0;
         // 获取活动列表
         that.bmList = that.bmList.concat(list);
+        that.isNoData = that.bmList.length <= 0;
         if (that.pageIndex >= res.data.data.total) {
           _this.status = 'nomore';
         } else {

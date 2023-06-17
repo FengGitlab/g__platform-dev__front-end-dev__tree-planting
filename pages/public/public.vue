@@ -9,7 +9,7 @@
 		<view class="in_litem my_flex" v-for="(item,index) in pageList" :key="index" @click="subBtn(item)">
 			<image :src="item.thumb" mode="aspectFill"></image>
 			<view class="in_info">
-				<view class="title ov2">{{item.description}}</view>
+				<view class="title ov2">{{item.title}}</view>
 				<view class="time">{{item.inputtime}}</view>
 			</view>
 		</view>
@@ -68,7 +68,7 @@
 					})
 				} else {
 					uni.navigateTo({
-						url: '/pages/public/content/content?type=' + this.type + '&id=' + item.id + '&title='+this.title
+						url: '/pages/public/content/content?type=' + this.type + '&id=' + item.id + '&title='+item.title
 					})
 				}
 			},
@@ -111,9 +111,9 @@
 				this.$api.myPublicList(that.type, params).then(res => {
 					console.log('eeeeee', res);
 					var list = res.data.data.list
-					that.isNoData = (list.length <= 0);
 					// 获取活动列表
 					that.pageList = that.pageList.concat(list)
+					that.isNoData = (that.pageList.length <= 0);
 					if (that.pageIndex >= res.data.data.total) {
 						this.status = 'nomore'
 					} else {

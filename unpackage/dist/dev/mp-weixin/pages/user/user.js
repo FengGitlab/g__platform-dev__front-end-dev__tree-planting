@@ -236,6 +236,9 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+
+
+
 {
   data: function data() {
     return {
@@ -263,6 +266,8 @@ __webpack_require__.r(__webpack_exports__);
       } else if (n == 2) {
         this.showUrl = 'http://guangdong.yiwuzhishu.cn/';
       }
+    },
+    copyUrl: function copyUrl() {
       wx.setClipboardData({
         data: this.showUrl,
         success: function success(res) {

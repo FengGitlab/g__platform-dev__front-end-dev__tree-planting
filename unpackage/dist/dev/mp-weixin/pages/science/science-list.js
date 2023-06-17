@@ -201,9 +201,9 @@ var _default =
       that.$api.getContentList(params).then(function (res) {
         console.log('列表', res);
         var list = res.data.lists.data;
-        that.isNoData = list.length <= 0;
         // 获取活动列表
         that.newsList = that.newsList.concat(list);
+        that.isNoData = that.newsList.length <= 0;
         if (!res.data.lists.next_page_url) {
           _this.status = 'nomore';
         } else {

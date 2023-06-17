@@ -166,6 +166,7 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
 var _default =
 {
   data: function data() {
@@ -173,6 +174,7 @@ var _default =
       article: null,
       newcontent: null,
       videoUrl: '',
+      topHtml: '',
       type: '' };
 
   },
@@ -191,6 +193,7 @@ var _default =
       then(function (res) {
         console.log('详情', res);
         that.article = res.data.data;
+        that.topHtml = '<img class="so-img" style="max-width:100%;height:auto;margin:0px auto; " src="' + that.article.img + '" alt="" />';
         that.newcontent = that.article.introduce ?
         that.article.introduce.replace(
         /\<img/gi,

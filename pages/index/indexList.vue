@@ -1,7 +1,7 @@
 <template>
 	<view>
 		<view class="in_litem my_flex" v-for="(item,index) in newsList" :key="index" @click="goDetails(item)">
-			<image :src="item.thumb" mode="aspectFill"></image>
+			<image :src="item.thumb?item.thumb:'https://oss.zhrct.com/hdres/tree/emptyimg.png'" mode="aspectFill"></image>
 			<view>
 				<view class="title ov2">{{item.title}}</view>
 				<view class="time">{{type == 'jd'?item.description:item.act_time}}</view>
@@ -50,7 +50,6 @@
 						default:
 							break;
 					}
-					this.getList()
 				},
 				// 获取活动列表
 				getHdList() {
@@ -61,10 +60,10 @@
 					}
 					that.$api.getActivityList(params).then(res =>{
 						var list = res.data.data.list
-						that.isNoData = (list.length <= 0);
 						that.pageIndex++
 						// 获取活动列表
 						that.newsList= that.newsList.concat(list)
+						that.isNoData = (that.newsList.length <= 0);
 						if (that.pageIndex >= res.data.data.total) {
 							this.status = 'nomore'
 						} else {
@@ -81,10 +80,10 @@
 					}
 					that.$api.getScenicList(params).then(res =>{
 						var list = res.data.data.list
-						that.isNoData = (list.length <= 0);
 						that.pageIndex++
 						// 获取活动列表
 						that.newsList= that.newsList.concat(list)
+						that.isNoData = (that.newsList.length <= 0);
 						if (that.pageIndex >= res.data.data.total) {
 							this.status = 'nomore'
 						} else {
@@ -92,18 +91,18 @@
 						}
 					})
 				},
-				// 获取景点列表
+				// 获取资源列表
 				getZyList() {
 					var that = this
 					let params = {
 						num: 3,
 						page: that.pageIndex
 					}
-					that.$api.getActivityList(params).then(res =>{
+					that.$api.getTreeMapList(params).then(res =>{
 						var list = res.data.data.list
-						that.isNoData = (list.length <= 0);
 						// 获取活动列表
 						that.newsList= that.newsList.concat(list)
+						that.isNoData = (that.newsList.length <= 0);
 						if (that.pageIndex >= res.data.data.total) {
 							this.status = 'nomore'
 						} else {

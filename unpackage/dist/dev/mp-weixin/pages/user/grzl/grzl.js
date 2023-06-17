@@ -171,10 +171,19 @@ var _default =
         url: 'https://zhtree.zhrct.com/api/upload/upload',
         filePath: e.detail.avatarUrl,
         name: 'file',
+        header: {
+          "Content-Type": "multipart/form-data",
+          "Authorization": 'Bearer ' + wx.getStorageSync('access_token') },
+
         success: function success(res) {
-          that.upLoadImgPath = res.data;
+          console.log(res);
+          var data = JSON.parse(res.data);
+          that.upLoadImgPath = data.data;
         } });
 
+    },
+    setName: function setName(e) {
+      this.nickName = e.detail.value;
     },
     GetUserInfo: function GetUserInfo() {
       var that = this;
@@ -187,8 +196,8 @@ var _default =
     confirm: function confirm() {
       var that = this;
       var json = {};
-      json["nickName"] = that.nickName;
-      json["avatarUrl"] = that.upLoadImgPath;
+      json["nick_name"] = that.nickName;
+      json["avatar_url"] = that.upLoadImgPath;
       this.$api.UpdateUserInfo(json).then(function (res) {
         if (res.data.code == 200) {
           uni.showModal({

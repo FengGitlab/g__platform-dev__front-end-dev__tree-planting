@@ -24,7 +24,7 @@
 		},
 		onLoad(p) {
 			uni.setNavigationBarTitle({
-				title: e.title
+				title: p.title
 			})
 			this.myPublicDetail(p.type,p.id)
 		},

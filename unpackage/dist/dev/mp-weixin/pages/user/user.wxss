@@ -156,5 +156,6 @@
   text-align: center;
   margin: auto;
   line-height: 80rpx;
+  margin-bottom: 20rpx;
 }
 

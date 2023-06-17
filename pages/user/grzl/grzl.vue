@@ -8,7 +8,7 @@
 		</view>
 		<view class="g_item my_flex">
 			<text>昵称</text>
-			<input type="nickname" class="weui-input" placeholder="请输入昵称" v-model="nickName"/>
+			<input type="nickname" class="weui-input" placeholder="请输入昵称" v-model="nickName" @blur="setName"/>
 		</view>
 		<view class="g_btn" @click="confirm">提交</view>
 	</view>
@@ -37,10 +37,19 @@
 				  url: 'https://zhtree.zhrct.com/api/upload/upload',
 				  filePath: e.detail.avatarUrl,
 				  name: 'file',
+				  header: {
+				  	"Content-Type": "multipart/form-data",
+				  	"Authorization": 'Bearer ' + wx.getStorageSync('access_token')
+				  },
 				  success(res) {
-					that.upLoadImgPath = res.data
+					  console.log(res)
+					  let data = JSON.parse(res.data)
+					that.upLoadImgPath = data.data
 				  }
 				});
+			},
+			setName(e){
+				this.nickName = e.detail.value
 			},
 			GetUserInfo() {
 				var that = this
@@ -53,8 +62,8 @@
 			confirm() {
 				var that = this
 				var json = {}
-				json["nickName"] = that.nickName
-				json["avatarUrl"] = that.upLoadImgPath
+				json["nick_name"] = that.nickName
+				json["avatar_url"] = that.upLoadImgPath
 				this.$api.UpdateUserInfo(json).then(res => {
 					if (res.data.code == 200) {
 						uni.showModal({

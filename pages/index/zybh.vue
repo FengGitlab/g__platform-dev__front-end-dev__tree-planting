@@ -28,7 +28,7 @@
 					<view>
 						<view class="b_t">资源</view>
 					</view>
-					<view @click="goTab('activity')">更多+</view>
+					<view @click="goTab">更多+</view>
 				</view>
 				<Litem ref="iList" :type="'zy'" />
 			</view>
@@ -68,7 +68,7 @@
 			},
 			goTab(path) {
 				uni.navigateTo({
-					url: "/pages/" + path + '/' + path
+					url: "pages/public/public?title=古树介绍&type=famous_tree"
 				})
 			},
 			goPage(title,type) {

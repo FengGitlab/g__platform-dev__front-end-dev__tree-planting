@@ -1,8 +1,8 @@
 <template>
 	<view class="ac">
 		<view>
-			<view class="in_litem my_flex" :style="{justifyContent: type == '导航'?'space-between':''}" v-for="(item,index) in newsList" :key="index" @click="subBtn(item)">
-				<image :src="item.thumb" mode="aspectFill"></image>
+			<view class="in_litem my_flex" :style="{justifyContent: type == '导航'?'space-between':''}" v-for="(item,index) in newsList" :key="index" @click="subBtn(item.id)">
+				<image :src="item.thumb?item.thumb:'https://oss.zhrct.com/hdres/tree/emptyimg.png'" mode="aspectFill"></image>
 				<view class="in_info">
 					<view class="title ov2">{{item.title}}</view>
 					<view class="time">{{item.address}}</view>
