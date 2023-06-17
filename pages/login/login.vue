@@ -14,6 +14,7 @@
 
 <script>
 	import { mapState, mapActions } from "vuex";
+	import store from '@/store/index.js'
 	export default {
 		data() {
 			return {
@@ -27,7 +28,7 @@
 		methods: {
 			...mapActions(["setAccessToken"]),
 			backHome() {
-				uni.switchTab({
+				uni.navigateTo({
 					url: "/pages/index/index"
 				})
 			},
@@ -47,8 +48,9 @@
 				console.log('code',code)
 				// 使用拿到的数据发送请求获取token
 				json['code'] = code
-			   this.$api.wxAppLogin({code}).then(res => {
+			   that.$api.wxAppLogin({code}).then(res => {
 				   console.log('res',res)
+				   store.commit('setAccessToken', res.data.data.token)
 			   })
 			}
 		}

@@ -1,6 +1,6 @@
 <template>
 	<view class="ac">
-		<view class="nav_wrap">
+		<!-- <view class="nav_wrap">
 			<view class="my_flex" @click="gotoJd">
 				<image src="../../static/ac_jdjs.png" class="co1"></image>
 				基地介绍
@@ -10,20 +10,20 @@
 				<image src="../../static/ac_my.png" class="co2"></image>
 				我的报名
 			</view>
-		</view>
+		</view> -->
 		<view class="with_cover" v-if="newsList[0]">
-			<image :src="newsList[0].thumb2" mode="aspectFill" class="ac_cover" @click="subBtn(newsList[0].id)"></image>
+			<image :src="newsList[0].thumb" mode="aspectFill" class="ac_cover" @click="subBtn(newsList[0].id)"></image>
 			<view class="my_flex info" @click="subBtn(newsList[0].id)">
 				<view>
-					<view class="title">{{newsList[0].name}}</view>
+					<view class="title">{{newsList[0].title}}</view>
 					<view class="my_flex">
 						<image src="../../static/time_icon.png" mode="" class="timeIcon"></image>
-						<text class="time">{{newsList[0].starttime}}</text>
+						<text class="time">{{newsList[0].start_time}}</text>
 					</view>
 				</view>
-				<!-- <view class="endIcon" v-if="newsList[0].status == 0">未开始</view> -->
-				<view class="subIcon" v-if="newsList[0].status != 2">我要报名</view>
-				<view class="endIcon" v-if="newsList[0].status == 2">活动结束</view>
+				<view class="endIcon" v-if="newsList[0].sign_state == 0">未开始</view>
+				<view class="subIcon" v-if="newsList[0].sign_state == 1" @click.stop="gotoApl(newsList[0].id)">我要报名</view>
+				<view class="endIcon" v-if="newsList[0].sign_state == 2">活动结束</view>
 			</view>
 		</view>
 		<view>
@@ -31,15 +31,15 @@
 				<view class="no_cover" v-if="index > 0" @click="subBtn(item.id)">
 					<view class="my_flex info">
 						<view>
-							<view class="title">{{item.name}}</view>
+							<view class="title">{{item.title}}</view>
 							<view class="my_flex">
 								<image src="../../static/time_icon.png" mode="" class="timeIcon"></image>
-								<text class="time">{{item.starttime}}</text>
+								<text class="time">{{item.start_time}}</text>
 							</view>
 						</view>
-						<!-- <view class="endIcon" v-if="item.status == 0">未开始</view> -->
-						<view class="subIcon" v-if="item.status != 2">我要报名</view>
-						<view class="endIcon" v-if="item.status == 2">活动结束</view>
+						<view class="endIcon" v-if="item.sign_state == 0">未开始</view>
+						<view class="subIcon" v-if="item.sign_state == 1" @click.stop="gotoApl(item.id)">我要报名</view>
+						<view class="endIcon" v-if="item.sign_state == 2">活动结束</view>
 					</view>
 				</view>
 			</view>
@@ -64,12 +64,17 @@
 			};
 		},
 		onLoad() {
-			this.GetBookItemList()
+			this.getActivityList()
 		},
 		methods: {
 			subBtn(id) {
 				uni.navigateTo({
 					url: "/pages/activity/details/details?id=" + id
+				})
+			},
+			gotoApl(id) {
+				uni.navigateTo({
+					url:"/pages/activity/application/application?id=" + id
 				})
 			},
 			gotoJd() {
@@ -83,21 +88,22 @@
 				})
 			},
 			// 活动列表
-			GetBookItemList() {
+			getActivityList() {
 				uni.showLoading({
 					title: '加载中'
 				});
 				var that = this
 				let params = {
-					num: 20,
+					limit: 20,
 					page: this.pageIndex
 				}
-				this.$api.GetBookItemList(params).then(res => {
-					var list = res.data.result.data
+				this.$api.getActivityList(params).then(res => {
+					var list = res.data.data.list
 					that.isNoData = (list.length <= 0);
+					this.pageIndex++
 					// 获取活动列表
 					that.newsList= that.newsList.concat(list)
-					if (!res.data.result.next_page_url) {
+					if (that.pageIndex >= res.data.data.total) {
 						this.status = 'nomore'
 					} else {
 						this.status = 'more'

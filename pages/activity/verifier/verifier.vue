@@ -59,7 +59,7 @@
 				json["phone"] = that.phone
 				json["id"] = 2
 				// 提交
-				this.$api.ApplyHx(json).then(res => {
+				this.$api.bindAdmin(json).then(res => {
 					if (res.data.status == 200) {
 						uni.showModal({
 							title: '提示',
@@ -67,7 +67,7 @@
 							content: '提交成功，请等待后台管理员审核',
 							success: function (res) {
 								if (res.confirm) {
-									uni.switchTab({
+									uni.redirectTo({
 										url: '/pages/index/index'
 									})
 								}

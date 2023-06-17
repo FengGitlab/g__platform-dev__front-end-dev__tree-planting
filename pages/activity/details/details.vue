@@ -1,17 +1,17 @@
 <template>
 	<view class="ac_d">
 		<auth @finsh="handleOk" />
-		<view class="title">{{article.name}}</view>
+		<view class="title">{{article.title}}</view>
 		<view class="my_flex">
 			<image src="../../../static/time_icon.png" class="timeIcon"></image>
-			<text class="time">{{article.created_at}}</text>
+			<text class="time">{{article.act_time}}</text>
 		</view>
 		<view class="content" v-html="newcontent">
 		</view>
 		<view class="sub_wrap">
-			<!-- <view v-if="article.status == 0" class="sub_btn end_btn">未开始</view> -->
-			<view v-if="article.status != 2" class="sub_btn" @click="gotoApl(article.id)">我要报名</view>
-			<view v-if="article.status == 2" class="sub_btn end_btn">已结束</view>
+			<view v-if="article.sign_state == 0" class="sub_btn end_btn">未开始</view>
+			<view v-if="article.sign_state == 1" class="sub_btn" @click="gotoApl(article.id)">我要报名</view>
+			<view v-if="article.sign_state == 2" class="sub_btn end_btn">已结束</view>
 		</view>
 	</view>
 </template>
@@ -42,14 +42,9 @@
 					title:'加载中'
 				})
 				var that = this
-				this.$api.GetBookItemDetail({id}).then(res => {
-					that.article = res.data.result
-					that.newcontent = that.article.content
-							? that.article.content.replace(
-								/\<img/gi,
-								'<img style="max-width:100%;height:auto;margin:10px auto; " class="so-img" '
-							  )
-							: that.article.content;
+				this.$api.getActivityDetail({id}).then(res => {
+					that.article = res.data.data
+					that.newcontent = that.article.introduce
 					uni.hideLoading()
 				})
 			},

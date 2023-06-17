@@ -56,7 +56,7 @@
 				});
 				let params ={
 					id: that.typeid,
-					num: 20,
+					limit: 20,
 					page: that.pageIndex
 				}
 				that.$api.getContentList(params).then(res =>{

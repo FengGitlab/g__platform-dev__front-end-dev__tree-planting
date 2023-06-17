@@ -1,0 +1,84 @@
+<template>
+	<view>
+		<view class="tab-box">
+			<view class="tab-index" @click="goTo(1)">
+				<view class="tab-image" :style="{backgroundImage: 'url(../../static/home_icon.png)'}">
+				</view>
+				<view class="tab-name">
+					首页
+				</view>
+			</view>
+			<view class="tab-line">	
+			</view>
+			<view class="tab-index" @click="goTo(2)">
+				<view class="tab-image" :style="{backgroundImage: color?'url(../../static/zhishu_ac.png)':'url(../../static/zhishu.png)'}">
+				</view>
+				<view class="tab-name" :style="{color:color?color:'#272636'}">
+					个人中心
+				</view>
+			</view>
+		</view>
+	</view>
+</template>
+<script>
+	export default {
+			data() {
+				return {
+					
+				}
+			},
+			props:['color'],
+			methods: {
+				goTo(n){
+					switch (n) {
+						case 1:
+							uni.navigateTo({
+								url: "/pages/index/index"
+							})
+						case 2:
+							uni.navigateTo({
+								url: "/pages/user/user"
+							})
+						default:
+							break;
+					}
+				}
+			}
+		}
+	</script>
+</script>
+
+<style lang="scss" scoped>
+	.tab-box{
+		width: 750rpx;
+		height: 120rpx;
+		background-color: #fff;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0px 130rpx 0px 150rpx;
+		position: fixed;
+		left: 0px;
+		bottom: 0px;
+		.tab-index{
+			.tab-image{
+				width: 48rpx;
+				height: 45rpx;
+				margin: auto;
+				background-position: center;
+				background-repeat: no-repeat;
+				background-size: auto 100%; 
+			}
+			.tab-name{
+				text-align: center;
+				font-weight: bold;
+				color: #272636;
+			}
+		}
+		.tab-line{
+			width: 0px;
+			height: 50rpx;
+			border-right: 1px solid #c4c4c4;
+		}
+	}
+</style>

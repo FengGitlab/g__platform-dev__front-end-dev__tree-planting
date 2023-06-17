@@ -28,25 +28,26 @@
 		},
 		methods: {
 			onChooseAvatar(e) {
+				console.log(e)
 				var that = this
 			    const { avatarUrl } = e.detail 
 			    this.avatarUrl = avatarUrl
+				
 				uni.uploadFile({
-				  url: 'https://zhtree.zhrct.com/api/miniprogram/UploadFile',
+				  url: 'https://zhtree.zhrct.com/api/upload/upload',
 				  filePath: e.detail.avatarUrl,
 				  name: 'file',
 				  success(res) {
-					var obj = JSON.parse(res.data)
-					that.upLoadImgPath = obj.file.url
+					that.upLoadImgPath = res.data
 				  }
 				});
 			},
 			GetUserInfo() {
 				var that = this
 				this.$api.GetUserInfo({}).then(res => {
-					that.nickName = res.data.user.nickName
-					that.avatarUrl = res.data.user.avatarUrl
-					that.upLoadImgPath = res.data.user.avatarUrl
+					that.nickName = res.data.data.nick_name
+					that.avatarUrl = res.data.data.avatar_url
+					that.upLoadImgPath = res.data.data.avatar_url
 				})
 			},
 			confirm() {
@@ -55,14 +56,14 @@
 				json["nickName"] = that.nickName
 				json["avatarUrl"] = that.upLoadImgPath
 				this.$api.UpdateUserInfo(json).then(res => {
-					if (res.data.status == 200) {
+					if (res.data.code == 200) {
 						uni.showModal({
 							title: '提示',
 							showCancel: false,
 							content: '更新成功',
 							success: function (res) {
 								if (res.confirm) {
-									uni.switchTab({
+									uni.redirectTo({
 										url: '/pages/user/user'
 									})
 								}

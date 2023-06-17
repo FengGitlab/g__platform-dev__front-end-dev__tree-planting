@@ -58,6 +58,7 @@
             "minified" : true
         },
         "usingComponents" : true,
+		"requiredPrivateInfos" : [ "getLocation" ],
         "permission" : {
             "scope.userLocation" : {
                 "desc" : "为了提供更好的定位服务"

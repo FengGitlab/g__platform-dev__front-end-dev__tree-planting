@@ -4,7 +4,7 @@
 			<view class="tips">授权提醒</view>
 			<view class="info">请授权头像等信息，以便为您提供更好的服务</view>
 			<view class="my_flex btns_wrap">
-				<button class="lo_btn back_btn" @click="backHome">返回</button>
+				<button class="lo_btn back_btn" @click="$utils.goOut()">返回</button>
 				<button class="lo_btn con_btn" open-type="getUserProfile" @tap="getUserProfile">授权登录</button>
 			</view>
 		</view>
@@ -27,11 +27,6 @@
 		},
 		methods: {
 			...mapActions(["setAccessToken"]),
-			backHome() {
-				uni.switchTab({
-					url: "/pages/index/index"
-				})
-			},
 			async getUserProfile() {
 				uni.showLoading({
 					title: "正在登录中"
@@ -62,7 +57,7 @@
 				this.$api.wxAppLogin({
 					code
 				}).then(res => {
-					that.setAccessToken(res.data.token)
+					that.setAccessToken(res.data.data.token)
 					that.$emit('finsh')
 					uni.hideLoading();
 				})

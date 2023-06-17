@@ -24,8 +24,18 @@
 /* 垂直间距 */
 /* 透明度 */
 /* 文章场景相关 */
+.home .bg_iamge.data-v-57280228 {
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+}
+.home .open_bg_image.data-v-57280228 {
+  z-index: 10 !important;
+}
 .home .swiper_wrap.data-v-57280228 {
+  height: 100vh;
   position: relative;
+  background-image: url("https://oss.zhrct.com/hdres/tree/index-bg.jpg");
 }
 .home .swiper_wrap .my_notice_wrap.data-v-57280228 {
   width: 100%;
@@ -54,49 +64,104 @@
   line-height: 50rpx;
   border-bottom-left-radius: 0;
 }
-.home .swiper_wrap .swiper.data-v-57280228 {
-  width: 100%;
-  height: 763rpx;
-}
-.home .swiper_wrap .swiper .banner.data-v-57280228 {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.home .box2.data-v-57280228 {
+.home .swiper_wrap .swiper_top_left.data-v-57280228 {
+  z-index: 2;
   position: absolute;
-  left: 0;
-  top: 696rpx;
-  width: 100%;
+  left: 20rpx;
+  top: 260rpx;
+  width: 100rpx;
+  height: 100rpx;
+  background-image: url("https://oss.zhrct.com/hdres/tree/wfzn.png");
 }
-.home .box2 .select_box.data-v-57280228 {
-  background: #fff;
-  padding: 50rpx 40rpx;
-  justify-content: space-between;
-  border-top-left-radius: 70rpx;
-  border-top-right-radius: 70rpx;
+.home .swiper_wrap .swiper_top_right_tab.data-v-57280228 {
+  margin-left: 20rpx;
+  width: 120rpx;
+  height: 69rpx;
+  position: absolute;
+  top: 260rpx;
 }
-.home .box2 .select_box .se_item.data-v-57280228 {
-  color: #24aa56;
+.home .swiper_wrap .swiper_top_right_tab1.data-v-57280228 {
+  right: 160rpx;
+  background-image: url("https://oss.zhrct.com/hdres/tree/hd.png");
+}
+.home .swiper_wrap .swiper_top_right_tab2.data-v-57280228 {
+  right: 20rpx;
+  background-image: url("https://oss.zhrct.com/hdres/tree/wd.png");
+}
+.home .swiper_wrap .swiper_ywzs.data-v-57280228 {
+  width: 269rpx;
+  height: 351rpx;
+  position: absolute;
+  left: 240rpx;
+  bottom: 370rpx;
+  z-index: 2;
+  background-image: url("https://oss.zhrct.com/hdres/tree/ywzs.png");
+}
+.home .swiper_wrap .swiper_btdz.data-v-57280228 {
+  position: absolute;
+  left: 40rpx;
+  bottom: 190rpx;
+  z-index: 2;
+  width: 149rpx;
+  height: 158rpx;
+  background-image: url("https://oss.zhrct.com/hdres/tree/zybh-btdz.png");
+}
+.home .swiper_wrap .swiper_stly.data-v-57280228 {
+  position: absolute;
+  right: 20rpx;
+  bottom: 160rpx;
+  z-index: 2;
+  width: 232rpx;
+  height: 169rpx;
+  background-image: url("https://oss.zhrct.com/hdres/tree/stly.png");
+}
+.home .swiper_wrap .swiper_text.data-v-57280228 {
+  position: absolute;
+  color: white;
   font-size: 14px;
-  flex-direction: column;
+  z-index: 10;
 }
-.home .box2 .select_box .se_item image.data-v-57280228 {
-  width: 88rpx;
-  height: 88rpx;
-  margin-bottom: 20rpx;
+.home .swiper_wrap .swiper_text1.data-v-57280228 {
+  left: 50%;
+  bottom: 320rpx;
+  -webkit-transform: translateX(-50%);
+          transform: translateX(-50%);
 }
-.home .box2 .list_wrap.data-v-57280228 {
-  padding: 40rpx;
+.home .swiper_wrap .swiper_text2.data-v-57280228 {
+  right: 20rpx;
+  bottom: 110rpx;
 }
-.home .box2 .list_wrap .t_top.data-v-57280228 {
-  font-size: 24rpx;
-  color: #666;
-  justify-content: space-between;
-  margin-bottom: 20rpx;
+.home .swiper_wrap .swiper_text3.data-v-57280228 {
+  left: 40rpx;
+  bottom: 140rpx;
 }
-.home .box2 .list_wrap .t_top .b_t.data-v-57280228 {
-  font-size: 40rpx;
-  font-weight: bold;
+.home .swiper_wrap .swiper_text4.data-v-57280228 {
+  right: 90rpx;
+  top: 350rpx;
+}
+.home .swiper_wrap .swiper_text5.data-v-57280228 {
+  right: 20rpx;
+  top: 350rpx;
+}
+.home .swiper_wrap .swiper_mb.data-v-57280228 {
+  width: 100%;
+  height: 100vh;
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  background-color: rgba(0, 0, 0, 0.8);
+  z-index: 2;
+}
+.home .swiper_wrap .swiper_mb .swiper_mb_but.data-v-57280228 {
+  width: 150rpx;
+  height: 70rpx;
+  font-size: 12px;
+  background-color: rgba(0, 0, 0, 0);
+  border: 1px solid #fff;
+  color: #fff;
+  position: absolute;
+  right: 30rpx;
+  top: 190rpx;
+  border-radius: 35rpx;
 }
 

@@ -2,106 +2,114 @@ import { how } from "./request.js"
 export default {
 	// 登录接口 
 	wxAppLogin(params) {
-		return how('/api/miniprogram/wxAppLogin', params, "post")
+		return how('/api/index/mp_login', params, "get")
 	},
-	// 栏目
-	getChannelList(params) {
-		return how('/api/common/getChannelList', params, "get")
-	},
-	// 文章列表
-	getContentList(params) {
-		return how('/api/common/getContentList', params, "get")
-	},
-	// 文章详情
-	getContent(params) {
-		return how('/api/common/getContent', params, "get")
-	},
-	// 首页轮播
-	getCarouselImage(params) {
-		return how('/api/common/getCarouselImage', params, "get")
-	},
-	// 责任介绍
-	getIntroduce(params) {
-		return how('/api/common/getIntroduce', params, "get")
-	},
-	// 线下活动列表
-	GetBookItemList(params) {
-		return how('/api/book/GetBookItemList', params, "get")
+	// 活动列表
+	getActivityList(params) {
+		return how('/api/activity/list', params, "get")
 	},
 	// 活动详情
-	GetBookItemDetail(params) {
-		return how('/api/book/GetBookItemDetail', params, "get")
+	getActivityDetail(params) {
+		return how('/api/activity/detail', params, "get")
 	},
 	// 活动报名 
-	CreateBookRecord(params) {
-		return how('/api/book/CreateBookRecord', params, "post")
+	CreateActivityEnroll(params) {
+		return how('/api/activity/enroll', params, "post")
 	},
 	// 我的报名
 	GetMyBookRecord(params) {
 		return how('/api/book/GetMyBookRecord', params, "get")
 	},
-	// 我的报名详情 
-	GetMyBookCode(params) {
-		return how('/api/book/GetMyBookCode', params, "post")
+	// 取消报名
+	cancelEnroll(params) {
+		return how('/api/activity/cancel_enroll', params, "get")
 	},
-	// 区域
-	GetArea(params) {
-		return how('/api/book/GetArea', params, "get")
+	// 我的报名列表
+	myEnrollList(params) {
+		return how('/api/activity/my_enroll_list', params, "get")
 	},
-	// 树木种类
-	GetTreeType(params) {
-		return how('/api/book/GetTreeType', params, "get")
+	// 报名详情
+	myEnrollDetail(params) {
+		return how('/api/activity/my_enroll_detail', params, "get")
 	},
-	// 云植树报名
-	CreateTreeRecord(params) {
-		return how('/api/book/CreateTreeRecord', params, "post")
-	},
-	// 云植树报名详情
-	GetTreeRecord(params) {
-		return how('/api/book/GetTreeRecord', params, "post")
-	},
-	// 图集
-	GetTreeImage(params) {
-		return how('/api/book/GetTreeImage', params, "post")
+	// 尽责排行榜
+	rankingList(params) {
+		return how('/api/activity/ranking_list', params, "get")
 	},
 	// 申请核销员
-	ApplyHx(params) {
-		return how('/api/book/ApplyHx', params, "post")
+	bindAdmin(params) {
+		return how('/api/activity/bind_admin', params, "get")
 	},
-	// 核销
-	Hx(params) {
-		return how('/api/book/Hx', params, "post")
+	// 扫码后获取券码信息
+	codeInfo(params) {
+		return how('/api/activity/code_info', params, "get")
+	},
+	// 校验是否是活动管理员
+	checkAdminRole(params) {
+		return how('/api/activity/check_admin_role', params, "get")
+	},
+	// 核销/签到
+	verify(params) {
+		return how('/api/activity/verify', params, "get")
 	},
 	// 更新信息
 	UpdateUserInfo(params) {
-		return how('/api/miniprogram/UpdateUserInfo', params, "post")
+		return how('/api/my/update_info', params, "post")
 	},
 	// 个人信息
 	GetUserInfo(params) {
-		return how('/api/miniprogram/GetUserInfo', params, "post")
+		return how('/api/my/index', params, "get")
 	},
 	// 上传文件 
 	UploadFile(params) {
-		return how('/api/miniprogram/UploadFile', params, "post")
+		return how('/api/upload/upload', params, "post")
 	},
-	// 地图地区
-	GetAreaZoneList(params) {
-		return how('/api/map/GetAreaZoneList', params, "get")
+	// 景点列表
+	getScenicList(params) {
+		return how('/api/scenic/list', params, "get")
 	},
-	// 植树类型
-	GetAreaTypeList(params) {
-		return how('/api/map/GetAreaTypeList', params, "get")
+	// 景点详情
+	getScenicDetail(params) {
+		return how('/api/scenic/detail', params, "get")
 	},
-	// 地图点集合
-	GetMapPoint(params) {
-		return how('/api/map/GetMapPoint', params, "get")
+	// 景点打卡范围
+	getScenicCheckinDistance(params) {
+		return how('/api/scenic/checkin_distance', params, "get")
 	},
-	// 地图点详情
-	GetPointInfo(params) {
-		return how('/api/map/GetPointInfo', params, "get")
+	// 景点打卡
+	getScenicCheckin(params) {
+		return how('/api/scenic/checkin', params, "post")
 	},
-	// 取消报名
-	CancelBooking(params) {
-		return how('/api/book/CancelBooking', params, "post")
+	// 植树地图点列表
+	getTreeMapList(params) {
+		return how('/api/tree_map/list', params, "get")
+	},
+	// 植树地图点详情
+	getTreeMapDetail(params) {
+		return how('/api/tree_map/detail', params, "get")
+	},
+	// 植树地图点类型
+	getTreeMapTypes(params) {
+		return how('/api/tree_map/types', params, "get")
+	},
+	// 植树地图区域
+	getTreeMapAreas(params) {
+		return how('/api/tree_map/areas', params, "get")
+	},
+	// 我的打卡列表
+	myCheckinList(params) {
+		return how('/api/scenic/my_checkin_list', params, "get")
+	},
+	// 通用详情请求
+	myPublicDetail(type,params) {
+		return how('/api/'+type+'/detail', params, "get")
+	},
+	// 通用列表请求
+	myPublicList(type,params) {
+		return how('/api/'+type+'/list', params, "get")
+	},
+	// 古树名木分类
+	getTreeType(params){
+		return how('/api/famous_tree/types', params, "get")
 	},
 }

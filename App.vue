@@ -87,7 +87,7 @@
 		overflow-x: auto;
 	}
 	.nav  view {
-		width: 110rpx;
+		min-width: 110rpx;
 		text-align: center;
 		flex-shrink: 0
 	}

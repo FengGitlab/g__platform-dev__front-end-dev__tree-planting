@@ -3,23 +3,23 @@
 		<auth @finsh="handleOk" />
 		<view class="list_item my_flex" v-for="(item,index) in bmList" :key="index">
 			<view class="left_box">
-				<view class="title">{{item.item.name}}</view>
+				<view class="title">{{item.activity.title}}</view>
 				<view class="s_text my_flex">
-					<text>报名时间：</text>
-					<text>{{item.book_time}}</text>
-					<view style="width: 25rpx;"></view>
-					<text>状态：</text>
+					<text style="width: 128rpx;">报名时间：</text>
+					<text>{{item.inputtime}}</text>
+					<!-- <view style="width: 25rpx;"></view> -->
+					<text style="width: 80rpx;">状态：</text>
 					<text v-if="item.state == 1" style="color: #0eab54;">报名成功</text>
 					<text v-if="item.state == 2">已核销</text>
 					<text v-if="item.state == -3">已过期</text>
-					<text v-if="item.state == -2">已取消</text>
+					<text v-if="item.state == 0">已取消</text>
 				</view>
-				<view v-if="item.state == 1" class="cancel_book" @click="cancelBook(item.id)">取消报名</view>
+				<view v-if="item.state == 1" class="cancel_book" @click="cancelBook(item.enroll_id)">取消报名</view>
 			</view>
-			<view class="check" v-if="item.state == 1" @click="checkCode(item.id)">查看</view>
+			<view class="check" v-if="item.state == 1" @click="checkCode(item.enroll_id)">查看</view>
 			<view class="check" v-if="item.state == 2" style="background: #999;">已核销</view>
 			<view class="check" v-if="item.state == -3" style="background: #999;">已过期</view>
-			<view class="check" v-if="item.state == -2" style="background: #999;">已取消</view>
+			<view class="check" v-if="item.state == 0" style="background: #999;">已取消</view>
 		</view>
 		<view class="empty_wrap" v-if="isNoData">
 			<image style="width: 500rpx;" src="https://oss.zhrct.com/hdres/tree/emptyimg.png" mode="widthFix"></image>
@@ -31,29 +31,23 @@
 				<swiper class="swiper-box" @change="hxchange">
 					<swiper-item v-for="(item ,index) in hxList" :key="index">
 						<view class="swiper-item">
-							<view class="s_t">报名成功</view>
+							<view class="s_t">报名成功 <span :class='item.sign_state == 0?"s_w":"s_y"'>{{item.sign_state == 0?'未签到':'已签到'}}</span></view>
 							<view class="qrcode_wrap" style="margin: 20rpx auto;">
-								<view class="code_status_wrap" v-if="(item.isexpire == 0 && item.ishx == 1) || (item.isexpire == 1 && item.ishx == 1)">
-									已核销
-								</view>
-								<view class="code_status_wrap" v-if="item.isexpire == 1 && item.ishx == 0">
-									已过期
-								</view>
 								<tki-qrcode
 									ref="qrcode"
 									:val="item.code"
 									:size="size"
 									:onval="onval"
 									:loadMake="loadMake"
-									:showLoading="item.ishx == 1 ? false : true"
+									:showLoading="item.state == 1 ? false : true"
 								 />
 							</view>
 							<view class="s_info">
-								<view class="ov2">活动名称：{{item.book_name}}</view>
+								<view class="ov2">活动名称：{{item.activity.title}}</view>
 								<view>真实姓名：{{item.name}}</view>
 								<view>身份证号：{{item.id_number}}</view>
 								<view>联系电话：{{item.phone}}</view>
-								<view>报名人数：{{item.book_num}}</view>
+								<view>报名人数：{{hxList.length}}</view>
 							</view>
 						</view>
 					</swiper-item>
@@ -148,13 +142,13 @@
 				uni.showLoading({
 					title: '加载中'
 				})
-				this.$api.GetMyBookRecord(params).then(res => {
+				this.$api.myEnrollList(params).then(res => {
 					console.log('我的报名',res);
-					var list = res.data.list.data
+					var list = res.data.data.list
 					that.isNoData = (list.length <= 0);
 					// 获取活动列表
 					that.bmList= that.bmList.concat(list)
-					if (!res.data.list.next_page_url) {
+					if (that.pageIndex >= res.data.data.total) {
 						this.status = 'nomore'
 					} else {
 						this.status = 'more'
@@ -165,9 +159,9 @@
 			// 列表详情
 			GetMyBookCode(id) {
 				var that = this
-				this.$api.GetMyBookCode({id}).then(res => {
+				this.$api.myEnrollDetail({enroll_id:id}).then(res => {
 					console.log('列表详情', res);
-					that.hxList = res.data.result
+					that.hxList = res.data.data.list
 				})
 			},
 			// 取消报名
@@ -178,7 +172,7 @@
 					content: '是否取消活动报名',
 					success: function (res) {
 						if (res.confirm) {
-							that.$api.CancelBooking({id}).then(resp => {
+							that.$api.cancelEnroll({enroll_id:id}).then(resp => {
 								// console.log('取消报名', resp);
 								uni.showToast({
 									mask: true,
@@ -249,6 +243,8 @@
 					font-size: 24rpx;
 					color: #999;
 					margin-bottom: 16rpx;
+					align-items: flex-start;
+					
 				}
 			}
 			.check {
@@ -302,25 +298,21 @@
 					border-top-right-radius: 40rpx;
 					.qrcode_wrap {
 						position: relative;
-						.code_status_wrap {
-							width: 100%;
-							height: 100%;
-							position: absolute;
-							left: 0;
-							top: 0;
-							z-index: 33;
-							background: rgba(0, 0, 0, 0.95);
-							color: #fff;
-							font-size: 65rpx;
-							font-weight: bold;
-							text-align: center;
-							line-height: 480rpx;
-						}
 					}
 					.s_t {
 						font-size: 34rpx;
 						font-weight: bold;
 						text-align: center;
+						span{
+							margin-left: 10rpx;
+							font-size: 24rpx;
+						}
+						.s_w{
+							color: #fa2016;
+						}
+						.s_y{
+							color: #0eab54;
+						}
 					}
 					.s_info {
 						font-size: 24rpx;

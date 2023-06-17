@@ -53,6 +53,7 @@
   font-size: 24rpx;
   color: #999;
   margin-bottom: 16rpx;
+  align-items: flex-start;
 }
 .ac_my .list_item .check.data-v-452c2328 {
   width: 20%;
@@ -107,24 +108,20 @@
 .ac_my .hx_wrap .swiper-box .swiper-item .qrcode_wrap.data-v-452c2328 {
   position: relative;
 }
-.ac_my .hx_wrap .swiper-box .swiper-item .qrcode_wrap .code_status_wrap.data-v-452c2328 {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  left: 0;
-  top: 0;
-  z-index: 33;
-  background: rgba(0, 0, 0, 0.95);
-  color: #fff;
-  font-size: 65rpx;
-  font-weight: bold;
-  text-align: center;
-  line-height: 480rpx;
-}
 .ac_my .hx_wrap .swiper-box .swiper-item .s_t.data-v-452c2328 {
   font-size: 34rpx;
   font-weight: bold;
   text-align: center;
+}
+.ac_my .hx_wrap .swiper-box .swiper-item .s_t ._span.data-v-452c2328 {
+  margin-left: 10rpx;
+  font-size: 24rpx;
+}
+.ac_my .hx_wrap .swiper-box .swiper-item .s_t .s_w.data-v-452c2328 {
+  color: #fa2016;
+}
+.ac_my .hx_wrap .swiper-box .swiper-item .s_t .s_y.data-v-452c2328 {
+  color: #0eab54;
 }
 .ac_my .hx_wrap .swiper-box .swiper-item .s_info.data-v-452c2328 {
   font-size: 24rpx;

@@ -9,7 +9,28 @@
             "list": [
                 {
                     "name": "",
-                    "pathName": "pages/activity/my/my",
+                    "pathName": "pages/index/index",
+                    "query": "",
+                    "launchMode": "default",
+                    "scene": null
+                },
+                {
+                    "name": "",
+                    "pathName": "pages/user/user",
+                    "query": "",
+                    "launchMode": "default",
+                    "scene": null
+                },
+                {
+                    "name": "",
+                    "pathName": "pages/pdf/pdf",
+                    "query": "",
+                    "launchMode": "default",
+                    "scene": null
+                },
+                {
+                    "name": "",
+                    "pathName": "pages/index/ywzs",
                     "query": "",
                     "launchMode": "default",
                     "scene": null

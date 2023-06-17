@@ -2,21 +2,33 @@
   "pages": [
     "pages/index/index",
     "pages/activity/activity",
+    "pages/activity/charts/charts",
+    "pages/index/ywzs",
+    "pages/index/stly",
+    "pages/index/zybh",
     "pages/science/science",
     "pages/ptrees/ptrees",
     "pages/activity/details/details",
     "pages/activity/my/my",
     "pages/activity/application/application",
     "pages/science/content/content",
+    "pages/ptrees/clock/clock",
     "pages/ptrees/my/my",
     "pages/ptrees/book/book",
     "pages/ptrees/duty/duty",
     "pages/ptrees/certificate/certificate",
     "pages/login/login",
     "pages/map/map",
+    "pages/map/clock/clock",
+    "pages/map/my/my",
+    "pages/public/public",
+    "pages/public/content/content",
+    "pages/attractions/attractions",
+    "pages/attractions/content/content",
     "pages/user/user",
     "pages/activity/verifier/verifier",
     "pages/h5/h5",
+    "pages/pdf/pdf",
     "pages/user/grzl/grzl"
   ],
   "subPackages": [],
@@ -26,38 +38,9 @@
     "navigationBarBackgroundColor": "#F8F8F8",
     "backgroundColor": "#F8F8F8"
   },
-  "tabBar": {
-    "color": "#333333",
-    "selectedColor": "#24aa56",
-    "borderStyle": "white",
-    "backgroundColor": "#ffffff",
-    "list": [
-      {
-        "pagePath": "pages/index/index",
-        "iconPath": "static/home_icon.png",
-        "selectedIconPath": "static/home_icon_ac.png",
-        "text": "首页"
-      },
-      {
-        "pagePath": "pages/activity/activity",
-        "iconPath": "static/baoming.png",
-        "selectedIconPath": "static/baoming_ac.png",
-        "text": "活动"
-      },
-      {
-        "pagePath": "pages/science/science",
-        "iconPath": "static/kepu.png",
-        "selectedIconPath": "static/kepu_ac.png",
-        "text": "科普"
-      },
-      {
-        "pagePath": "pages/user/user",
-        "iconPath": "static/zhishu.png",
-        "selectedIconPath": "static/zhishu_ac.png",
-        "text": "个人中心"
-      }
-    ]
-  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
   "permission": {
     "scope.userLocation": {
       "desc": "为了提供更好的定位服务"

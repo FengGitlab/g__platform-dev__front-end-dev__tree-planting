@@ -1,121 +1,134 @@
 <template>
 	<view class="home">
-		<view class="swiper_wrap">
+		<view class="swiper_wrap bg_iamge">
 			<div class="my_notice_wrap my_flex">
 				<view class="n_lab">通知公告</view>
-				<uni-notice-bar class="my_no" single scrollable speed="50" background-color="transparent" color="#fff" fontSize="12" text="“全民植树 绿美珠海”小程序已于2023年6月正式上线。" />
+				<uni-notice-bar class="my_no" single scrollable speed="50" background-color="transparent" color="#fff" fontSize="12" :text="barText" />
 			</div>
-			<uni-swiper-dot :info="swiperInfo" :current="current" field="content" :dotsStyles="dotsStyles" mode="round">
-				<swiper class="swiper" @change="swiperchange">
-					<swiper-item v-for="(item ,index) in swiperInfo" :key="index">
-						<img :src="item.thumb" class="banner">
-					</swiper-item>
-				</swiper>
-			</uni-swiper-dot>
-		</view>
-		<view class="box2">
-			<view class="select_box my_flex">
-				<view class="se_item my_flex" @click="goTab('activity')">
-					<image src="https://oss.zhrct.com/hdres/tree/se_hdbm.png" ></image>
-					<text>活动报名</text>
-				</view>
-				<view class="se_item my_flex" @click="goTab('science')">
-					<image src="https://oss.zhrct.com/hdres/tree/se_zskp.png" ></image>
-					<text>知识科普</text>
-				</view>
-				<view class="se_item my_flex" @click="goPage(2)">
-					<image src="https://oss.zhrct.com/hdres/tree/se_rzry.png" ></image>
-					<text>认种认养</text>
-				</view>
-				<view class="se_item my_flex" @click="goPage(0)">
-					<image src="https://oss.zhrct.com/hdres/tree/se_jzjs.png" ></image>
-					<text>尽责介绍</text>
-				</view>
-				<view class="se_item my_flex" @click="goPage(1)">
-					<image src="https://oss.zhrct.com/hdres/tree/se_zsdt.png" ></image>
-					<text>种树地图</text>
-				</view>
+			<view class="swiper_top_left bg_iamge" @click="openMb">
 			</view>
-			<view class="list_wrap">
-				<view class="my_flex t_top">
-					<view>
-						<view class="b_t">科普</view>
-						<view>Popular Science</view>
-					</view>
-					<view @click="goTab('science')">更多+</view>
-				</view>
-				<Litem ref="iList" />
+			<view class="swiper_top_right_tab bg_iamge swiper_top_right_tab1" :class="showText == 4?'open_bg_image':''" @click="goTo(4)">
+			</view>
+			<view class="swiper_top_right_tab bg_iamge swiper_top_right_tab2" :class="showText == 5?'open_bg_image':''" @click="goTo(5)">
+			</view>
+			<view class="swiper_ywzs bg_iamge" :class="showText == 1?'open_bg_image':''" @click="goTo(1)">
+			</view>
+			<view class="swiper_btdz bg_iamge" :class="showText == 3?'open_bg_image':''" @click="goTo(3)">
+			</view>
+			<view class="swiper_stly bg_iamge" :class="showText == 2?'open_bg_image':''" @click="goTo(2)">
+			</view>
+			<view class="swiper_text" :class="'swiper_text'+showText" v-if="showMb">
+				{{prompt}}
+			</view>
+			<view class="swiper_mb" v-if="showMb">
+				<button class="swiper_mb_but" @click="nextBg">
+					下一步
+				</button>
 			</view>
 		</view>
 	</view>
 </template>
 
 <script>
-	import Litem from '@/pages/index/indexList.vue'
 	export default {
 		data() {
 			return {
-				swiperInfo: [
-				],
+				showText:1,
+				showMb: false,
 				current: 0,
-				dotsStyles: {
-					bottom: "50",
-					backgroundColor: "#ccc",
-					border: "#ccc",
-					selectedBackgroundColor: "#fff",
-					selectedBorder: "#ccc"
-				}
+				prompt:'',
+				barText:''
 			}
 		},
-		components: {
-			Litem
-		},
-		onLoad() {
-			this.getCarouselImage()
-			this.$refs.iList.getList()
+		onLoad(){
+			this.myPublicList()
 		},
 		methods: {
-			// 轮播
-			getCarouselImage() {
-				this.$api.getCarouselImage({}).then(res => {
-					this.swiperInfo = res.data.list
+			myPublicList(){
+				let params = {
+						num: 20,
+						page: 1,
+					}
+				this.$api.myPublicList('notification',params).then(res => {
+					console.log('eeeeee', res);
+					this.barText = res.data.data.list[0]?res.data.data.list[0].description:''
 				})
 			},
-			swiperchange(e) {
-				this.current = e.detail.current;
+			//介绍下一个
+			nextBg(){
+				switch (this.showText) {
+					case 1:
+						this.prompt = '珠海“世外桃源”'
+						break;
+					case 2:
+						this.prompt = '我们的生态路线'
+						break;
+					case 3:
+						this.prompt = '点击立即开启尽责之旅'
+						break;
+					case 4:
+						this.prompt = '查看个人成就及相关资料'
+						break;
+					default:
+						break;
+				}
+				if(this.showText == 5){
+					this.showMb = false
+					this.showText = 1
+				}else{
+					this.showText++
+				}
 			},
-			goTab(path) {
-				uni.switchTab({
-					url: "/pages/" + path + '/' + path
-				})
+			//打开幕布
+			openMb(){
+				this.showMb = true
+				this.prompt = '一起爱绿护绿植绿'
 			},
-			goPage(n) {
-				if (n == 0) {
-					uni.navigateTo({
-						url: "/pages/ptrees/duty/duty"
-					})
-				} else if (n == 1) {
-					uni.navigateTo({
-						url: "/pages/map/map"
-					})
-				} else if (n == 2) {
-					uni.navigateTo({
-						url: "/pages/ptrees/ptrees"
-					})
+			goTo(n){
+				switch (n) {
+					case 1:
+						uni.navigateTo({
+							url: "/pages/index/ywzs"
+						})
+					case 2:
+						uni.navigateTo({
+							url: "/pages/index/stly"
+						})
+					case 3:
+						uni.navigateTo({
+							url: "/pages/index/zybh"
+						})
+					case 4:
+						uni.navigateTo({
+							url: "/pages/activity/activity"
+						})
+					case 5:
+						uni.navigateTo({
+							url: "/pages/user/user"
+						})
+					default:
+						break;
 				}
 			}
 		},
-		// 触底加载列表（不同于scroll-view组件触底）
-		onReachBottom() {
-			this.$refs.iList.moreNews()
-		}
 	}
 </script>
 
 <style lang="scss" scoped>
 	.home {
+		.bg_iamge{
+			background-repeat: no-repeat;
+			background-position: center;
+			background-size: 100% 100%;
+		}
+		.open_bg_image{
+			z-index: 10 !important;
+		}
 		.swiper_wrap {
+			height: 100vh;
 			position: relative;
+			background-image: url('https://oss.zhrct.com/hdres/tree/index-bg.jpg');
+			
 			.my_notice_wrap {
 				width: 100%;
 				height: 70rpx;
@@ -143,52 +156,105 @@
 					border-bottom-left-radius: 0;
 				}
 			}
-			.swiper {
+			.swiper_top_left{
+				z-index: 2;
+				position: absolute;
+				left: 20rpx;
+				top: 260rpx;
+				width: 100rpx;
+				height: 100rpx;
+				background-image: url('https://oss.zhrct.com/hdres/tree/wfzn.png');
+			}
+			.swiper_top_right_tab{
+				margin-left: 20rpx;
+				width: 120rpx;
+				height: 69rpx;
+				position: absolute;
+				top: 260rpx;
+			}
+			.swiper_top_right_tab1{
+				right: 160rpx;
+				background-image: url('https://oss.zhrct.com/hdres/tree/hd.png');
+			}
+			.swiper_top_right_tab2{
+				right: 20rpx;
+				background-image: url('https://oss.zhrct.com/hdres/tree/wd.png');
+			}
+			.swiper_ywzs{
+				width: 269rpx;
+				height: 351rpx;
+				position: absolute;
+				left: 240rpx;
+				bottom: 370rpx;
+				z-index: 2;
+				background-image: url('https://oss.zhrct.com/hdres/tree/ywzs.png');
+			}
+			.swiper_btdz{
+				position: absolute;
+				left: 40rpx;
+				bottom: 190rpx;
+				z-index: 2;
+				width: 149rpx;
+				height: 158rpx;
+				background-image: url('https://oss.zhrct.com/hdres/tree/zybh-btdz.png');
+			}
+			.swiper_stly{
+				position: absolute;
+				right: 20rpx;
+				bottom: 160rpx;
+				z-index: 2;
+				width: 232rpx;
+				height: 169rpx;
+				background-image: url('https://oss.zhrct.com/hdres/tree/stly.png');
+			}
+			.swiper_text{
+				position: absolute;
+				color: rgba(255, 255, 255, 1);
+				font-size: 14px;
+				z-index: 10;
+			}
+			.swiper_text1{
+				left: 50%;
+				bottom: 320rpx;
+				transform: translateX(-50%);
+			}
+			.swiper_text2{
+				right: 20rpx;
+				bottom: 110rpx;
+			}
+			.swiper_text3{
+				left: 40rpx;
+				bottom: 140rpx;
+			}
+			.swiper_text4{
+				right: 90rpx;
+				top: 350rpx;
+			}
+			.swiper_text5{
+				right: 20rpx;
+				top: 350rpx;
+			}
+			.swiper_mb{
 				width: 100%;
-				height: 763rpx;
-				.banner {
-					width: 100%;
-					height: 100%;
-					object-fit: cover;
+				height: 100vh;
+				position: absolute;
+				top: 0px;
+				left: 0px;
+				background-color: rgba(0, 0, 0, 0.8);
+				z-index: 2;
+				.swiper_mb_but{
+					width: 150rpx;
+					height: 70rpx;
+					font-size: 12px;
+					background-color: rgba(0, 0, 0, 0);
+					border: 1px solid #fff;
+					color: #fff;
+					position: absolute;
+					right: 30rpx;
+					top: 190rpx;
+					border-radius: 35rpx;
 				}
 			}
-		}
-		.box2 {
-			position: absolute;
-			left: 0;
-			top: 696rpx;
-			width: 100%;
-			.select_box {
-				background: #fff;
-				padding: 50rpx 40rpx;
-				justify-content: space-between;
-				border-top-left-radius: 70rpx;
-				border-top-right-radius: 70rpx;
-				.se_item {
-					color: #24aa56;
-					font-size: 14px;
-					flex-direction: column;
-					image {
-						width: 88rpx;
-						height: 88rpx;
-						margin-bottom: 20rpx;
-					}
-				}
-			}
-			.list_wrap {
-				padding: 40rpx;
-				.t_top {
-					font-size: 24rpx;
-					color: #666;
-					justify-content: space-between;
-					margin-bottom: 20rpx;
-					.b_t {
-						font-size: 40rpx;
-						font-weight: bold;
-					}
-				}
-			}
-		}
-		
+		}	
 	}
 </style>

@@ -5,9 +5,9 @@
 			<view class="my_flex head_wrap">
 				<view class="my_flex">
 					<view class="head">
-						<image :src="userInfo.avatarUrl" mode="aspectFill"></image>
+						<image :src="userInfo.avatar_url" mode="aspectFill"></image>
 					</view>
-					<text>{{userInfo.nickName}}</text>
+					<text>{{userInfo.nick_name}}</text>
 				</view>
 				<view class="my_flex" @click="gotoGr">
 					<view class="info">修改个人资料</view>
@@ -19,44 +19,104 @@
 					<text>我的证书（张）</text>
 					<text class="num">12</text>
 				</view>
-				<view class="my_flex c_i">
+				<view class="c-line">
+				</view>
+				<view class="my_flex c_i" @click="goToMy">
 					<text>参与活动（次）</text>
 					<text class="num">22</text>
+				</view>
+				<view class="c-line">
+				</view>
+				<view class="my_flex c_i" @click="goToKa">
+					<text>我的打卡（次）</text>
+					<text class="num">16</text>
 				</view>
 			</view>
 		</view>
 		<view class="box2">
-			<view class="cx_item my_flex" @click="gotoYMZS">
+			<view class="cx_item my_flex" @click="gotoYMZS('1')">
 				<image src="https://oss.zhrct.com/hdres/tree/zscx_icon.png" mode=""></image>
 				<text>义务植树尽责证书查询</text>
 			</view>
+			<!-- <view class="cx_item my_flex" @click="gotoYMZS('2')">
+				<image src="https://oss.zhrct.com/hdres/tree/zscx_icon.png" mode=""></image>
+				<text>国家绿化荣誉证书查询</text>
+			</view> -->
+		</view>
+		<!-- 弹框提示 -->
+		<view class="modal" v-if="openUrl">
+			<view class="m-box">
+				<view class="m-title">
+					温馨提示
+				</view>
+				<view class="m-body">
+					<view>
+						请前往下面网址查看
+					</view>
+					<view style="color: blue;">
+						{{showUrl}}
+					</view>
+				</view>
+				<view class="m-but" @click="openUrl=false">
+					确定
+				</view>
+			</view>
 		</view>
 		<!-- 核销员才显示此按钮 -->
-		<view v-show="userInfo.is_hx == 1" class="hx" @click="clickHx">扫码核销</view>
+		<view v-show="userInfo.is_admin == 1" class="hx" @click="clickHx">扫码核销</view>
+		<tabBar :color="'#24aa56'" />
 	</view>
 </template>
 
 <script>
+	import tabBar from '@/components/tab-bar/index.vue'
 	import auth from '../../components/auth/auth.vue'
 	export default {
 		data() {
 			return {
-				userInfo: {}
+				userInfo: {},
+				showUrl:'http://guangdong.yiwuzhishu.cn/',
+				openUrl:false
 			};
 		},
 		components: {
-			auth
+			auth,
+			tabBar
 		},
 		onShow() {
 			this.GetUserInfo()
+			
 		},
 		methods: {
 			handleOk(e){
 				this.GetUserInfo()
 			},
-			gotoYMZS() {
+			gotoYMZS(n) {
+				this.openUrl = true
+				if(n == 1){
+					this.showUrl = 'http://guangdong.yiwuzhishu.cn/'
+				}else if(n == 2){
+					this.showUrl = 'http://guangdong.yiwuzhishu.cn/'
+				}
+				wx.setClipboardData({
+				  data: this.showUrl,
+				  success: function (res) {
+				    wx.getClipboardData({
+				      success: function (res) {
+				        console.log(res.data) //获取复制的文本内容
+				      }
+				    })
+				  }
+				})
+			},
+			goToMy(){
 				uni.navigateTo({
-					url: '/pages/h5/h5?link=' + 'http://guangdong.yiwuzhishu.cn/'
+					url: '/pages/activity/my/my'
+				})
+			},
+			goToKa(){
+				uni.navigateTo({
+					url: '/pages/map/my/my'
 				})
 			},
 			gotoGr() {
@@ -68,7 +128,7 @@
 			GetUserInfo() {
 				var that = this
 				this.$api.GetUserInfo({}).then(res => {
-					that.userInfo = res.data.user
+					that.userInfo = res.data.data
 				})
 			},
 			clickHx() {
@@ -77,10 +137,16 @@
 				uni.scanCode({
 					success: function (res) {
 						json["code"] = res.result
-						that.$api.Hx(json).then(resp => {
-							if (resp.data.status == 200) {
+						that.$api.verify(json).then(resp => {
+							if (resp.data.code == 200) {
 								uni.showToast({
-									title: resp.data.result,
+									title: resp.data.data,
+									mask: true,
+									icon: "none"
+								})
+							}else{
+								uni.showToast({
+									title: resp.data.msg,
 									mask: true,
 									icon: "none"
 								})
@@ -95,6 +161,8 @@
 
 <style lang="scss" scoped>
 	.user_wrap {
+		position: relative;
+		height: 100vh;
 		// padding: 40rpx;
 		.hx {
 			background: #24aa56;
@@ -105,7 +173,7 @@
 			color: #fff;
 			text-align: center;
 			position: absolute;
-			bottom: 60rpx;
+			bottom: 150rpx;
 			left: 7%;
 		}
 		.box1 {
@@ -138,6 +206,11 @@
 				padding: 30rpx 0;
 				position: relative;
 				padding-top: 60rpx;
+				.c-line{
+					width: 0px;
+					height: 60rpx;
+					border-right: 1px solid #c4c4c4;
+				}
 				.c_i {
 					color: #666;
 					flex-direction: column;
@@ -172,6 +245,52 @@
 					width: 60rpx;
 					height: 70rpx;
 					margin: 26rpx;
+				}
+			}
+		}
+		.modal{
+			width: 100%;
+			height: 100vh;
+			background-color: rgba(0,0,0,0.5);
+			position: absolute;
+			top: 0px;
+			left: 0px;
+			.m-box{
+				width: 80%;
+				max-height: 70vh;
+				padding: 50rpx 0px;
+				position: absolute;
+				top: 50%;
+				left: 10%;
+				transform: translateY(-50%);
+				border-radius: 30rpx;
+				background-color: #fff;
+				.m-title{
+					font-size: 18px;
+					font-weight: bold;
+					color: #000;
+					text-align: center;
+				}
+				.m-body{
+					min-height: 20vh;
+					font-size: 14px;
+					width: 100%;
+					display: flex;
+					flex-direction: column;
+					align-items: center;
+					justify-content: center;
+					color: #000;
+				}
+				.m-but{
+					width: 80%;
+					height: 80rpx;
+					border-radius: 40rpx;
+					font-size: 14px;
+					background-color: #ff5500;
+					color: #fff;
+					text-align: center;
+					margin: auto;
+					line-height: 80rpx;
 				}
 			}
 		}

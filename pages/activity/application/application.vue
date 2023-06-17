@@ -13,7 +13,7 @@
 			<view class="my_flex" style="align-items: flex-start;">
 				<text style="margin-top: 20rpx;">身份证号</text>
 				<view style="flex: 1;">
-					<input type="text" v-model="item.idcard" placeholder="请输入身份证后六位" maxlength="6">
+					<input type="text" v-model="item.id_number" placeholder="请输入身份证后六位" maxlength="6">
 					<text class="tips">
 						*(注:请填写身份证号后六位，外籍人士请填写护照号后六位。)
 					</text>
@@ -45,7 +45,7 @@
 				infoList: [
 					{
 						name: '',
-						idcard: '',
+						id_number: '',
 						phone: ''
 					}
 				]
@@ -76,8 +76,8 @@
 			// 详情
 			GetBookItemDetail(id) {
 				var that = this
-				this.$api.GetBookItemDetail({id}).then(res => {
-					that.details = res.data.result
+				this.$api.getActivityDetail({id}).then(res => {
+					that.details = res.data.data
 				})
 			},
 			hasEmptyValue(arr) {
@@ -136,16 +136,16 @@
 				}
 			},
 			addPeople() {
-				if (this.details.bookeachtime != 0 && this.infoList.length >= this.details.bookeachtime) {
+				if (this.details.member_count != 0 && this.infoList.length >= this.details.member_count) {
 					uni.showToast({
 						mask: true,
 						icon: "none",
-						title: '本场活动最多添加' + this.details.bookeachtime + '人'
+						title: '本场活动最多添加' + this.details.member_count + '人'
 					})
 				} else {
 					this.infoList.push({
 						name: '',
-						idcard: '',
+						id_number: '',
 						phone: ''
 					})
 				}
@@ -154,7 +154,6 @@
 				this.infoList.splice(index, 1)
 			},
 			confirm() {
-				var json = {}
 				if (this.hasEmptyValue(this.infoList)) {
 					uni.showToast({
 						mask: true,
@@ -163,30 +162,18 @@
 					})
 					return false
 				}
-				json['id'] = this.details.id
-				json['specsid'] = this.details.specs[0].id
-				json['num'] = this.infoList.length
-				json['name'] = this.infoList[0].name
-				json['phone'] = this.infoList[0].phone
-				json['sfz'] = this.infoList[0].idcard
-				var clist = [] // 多用户数组
 				for(let i = 0; i < this.infoList.length; i++) {
-					if (!this.judgeName(this.infoList[i].name,i) || !this.judgeCard(this.infoList[i].idcard,i) || !this.judgePhone(this.infoList[i].phone,i)){
+					if (!this.judgeName(this.infoList[i].name,i) || !this.judgeCard(this.infoList[i].id_number,i) || !this.judgePhone(this.infoList[i].phone,i)){
 						return false
-					} else {
-						clist.push(this.infoList[i].name + '|' + this.infoList[i].idcard + '|' + this.infoList[i].phone)
-					}
-				}
-				// 多用户
-				if (this.infoList.length > 1) {
-					json['child_info'] = clist.join(',')
+					} 
 				}
 				uni.showLoading({
 					title: '提交中',
 					mask: true
 				});
-				this.$api.CreateBookRecord(json).then(res => {
-					if (res.data.status == 200) {
+				var info = JSON.stringify(this.infoList)
+				this.$api.CreateActivityEnroll({id:this.details.id,info:info}).then(res => {
+					if (res.data.code == 200) {
 						uni.showModal({
 							title: '提示',
 							content: '报名成功',
@@ -198,6 +185,12 @@
 									})
 								}
 							}
+						})
+					}else{
+						uni.showToast({
+							mask: true,
+							icon: "none",
+							title: res.data.msg
 						})
 					}
 				}).finally(res => {

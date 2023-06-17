@@ -1,9 +1,8 @@
 <template>
 	<view class="content_wrap">
 		<view class="title">{{article.title}}</view>
-		<view class="my_flex info">
-			<text style="margin-right: 18rpx;">来源：{{article.source}}</text>
-			<text class="time">时间：{{article.createdtime}}</text>
+		<view class="my_flex info" v-if="type != 'jd'">
+			<text class="time">时间：{{article.act_time}}</text>
 		</view>
 		<!-- 视频 -->
 		<view class="detail_video" v-if="videoUrl">
@@ -20,33 +19,75 @@
 			return {
 				article: null,
 				newcontent: null,
-				videoUrl: ''
+				videoUrl: '',
+				type:''
 			};
 		},
 		onLoad(p) {
-			if (p.id) {
-				this.getContent(p.id)
-			} 
+			this.type = p.type
+			switch (p.type) {
+				case 'hd':
+					uni.setNavigationBarTitle({
+						title: '尽责活动'
+					})
+					this.getActivityDetail(p.id)
+					break;
+				case 'jd':
+				    uni.setNavigationBarTitle({
+				    	title: '景点详情'
+				    })
+					this.getScenicDetail(p.id)
+					break;
+				case 'zy':
+				    uni.setNavigationBarTitle({
+				    	title: '古树'
+				    })
+					this.getScenicDetail(p.id)
+					break;
+				default:
+					break;
+			}
 		},
 		methods: {
 			// 详情
-			getContent(id) {
+			getActivityDetail(id) {
 				uni.showLoading({
 					title:'加载中'
 				})
 				var that = this
-				this.$api.getContent({id}).then(res => {
+				this.$api.getActivityDetail({id}).then(res => {
 					console.log('详情',res)
 					that.article = res.data.data
-					that.newcontent = that.article.content
-					? that.article.content.replace(
+					that.newcontent = that.article.introduce
+					? that.article.introduce.replace(
 						/\<img/gi,
 						'<img style="max-width:100%;height:auto;margin:10px auto; " class="so-img" '
 					  )
-					: that.article.content;
-					if (that.article.playauth) {
-						that.videoUrl = that.article.playauth.PlayInfoList.PlayInfo[0].PlayURL
-					}
+					: that.article.introduce;
+					// if (that.article.thumb) {
+					// 	that.videoUrl = that.article.thumb
+					// }
+					uni.hideLoading()
+				})
+			},
+			//景点详情
+			getScenicDetail(id) {
+				uni.showLoading({
+					title:'加载中'
+				})
+				var that = this
+				this.$api.getScenicDetail({id}).then(res => {
+					console.log('详情',res)
+					that.article = res.data.data
+					that.newcontent = that.article.introduce
+					? that.article.introduce.replace(
+						/\<img/gi,
+						'<img style="max-width:100%;height:auto;margin:10px auto; " class="so-img" '
+					  )
+					: that.article.introduce;
+					// if (that.article.thumb) {
+					// 	that.videoUrl = that.article.thumb
+					// }
 					uni.hideLoading()
 				})
 			}

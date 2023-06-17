@@ -4,7 +4,7 @@
 			<image :src="item.thumb" mode="aspectFill"></image>
 			<view>
 				<view class="title ov2">{{item.title}}</view>
-				<view class="time">{{item.createdtime}}</view>
+				<view class="time">{{type == 'jd'?item.description:item.act_time}}</view>
 			</view>
 		</view>
 		<view class="empty_wrap" v-if="isNoData">
@@ -29,6 +29,7 @@
 					newsList: []
 				}
 			},
+			props:['type'],
 			methods: {
 				// 加载更多
 				moreNews() {
@@ -36,22 +37,74 @@
 						return false
 					}
 					this.pageIndex++
+					switch (this.type) {
+						case 'hd':
+							this.getHdList()
+							break;
+						case 'jd':
+							this.getJdList()
+							break;
+						case 'zy':
+							this.getZyList()
+							break;
+						default:
+							break;
+					}
 					this.getList()
 				},
-				// 获取列表
-				getList() {
+				// 获取活动列表
+				getHdList() {
 					var that = this
 					let params = {
-						id: 0,
-						num: 20,
+						limit: 3,
 						page: that.pageIndex
 					}
-					that.$api.getContentList(params).then(res =>{
-						var list = res.data.lists.data
+					that.$api.getActivityList(params).then(res =>{
+						var list = res.data.data.list
+						that.isNoData = (list.length <= 0);
+						that.pageIndex++
+						// 获取活动列表
+						that.newsList= that.newsList.concat(list)
+						if (that.pageIndex >= res.data.data.total) {
+							this.status = 'nomore'
+						} else {
+							this.status = 'more'
+						}
+					})
+				},
+				// 获取景点列表
+				getJdList() {
+					var that = this
+					let params = {
+						num: 3,
+						page: that.pageIndex
+					}
+					that.$api.getScenicList(params).then(res =>{
+						var list = res.data.data.list
+						that.isNoData = (list.length <= 0);
+						that.pageIndex++
+						// 获取活动列表
+						that.newsList= that.newsList.concat(list)
+						if (that.pageIndex >= res.data.data.total) {
+							this.status = 'nomore'
+						} else {
+							this.status = 'more'
+						}
+					})
+				},
+				// 获取景点列表
+				getZyList() {
+					var that = this
+					let params = {
+						num: 3,
+						page: that.pageIndex
+					}
+					that.$api.getActivityList(params).then(res =>{
+						var list = res.data.data.list
 						that.isNoData = (list.length <= 0);
 						// 获取活动列表
 						that.newsList= that.newsList.concat(list)
-						if (!res.data.lists.next_page_url) {
+						if (that.pageIndex >= res.data.data.total) {
 							this.status = 'nomore'
 						} else {
 							this.status = 'more'
@@ -64,9 +117,24 @@
 							url: "/pages/h5/h5?link=" + item.outlink
 						})
 					} else {
-						uni.navigateTo({
-							url: "/pages/science/content/content?id=" + item.id
-						})
+						switch (this.type) {
+							case 'hd':
+								uni.navigateTo({
+									url: "/pages/science/content/content?id=" + item.id + "&type=" + this.type
+								})
+								break;
+							case 'jd':
+								uni.navigateTo({
+									url: "/pages/attractions/content/content?id=" + item.id
+								})
+								break;
+							case 'zy':
+								this.getZyList()
+								break;
+							default:
+								break;
+						}
+						
 					}
 				}
 			}

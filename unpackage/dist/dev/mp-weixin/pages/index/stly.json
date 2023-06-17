@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "litem": "/pages/index/indexList",
+    "tab-bar": "/components/tab-bar/index"
+  }
+}

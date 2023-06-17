@@ -1,5 +1,5 @@
 {
-  "navigationBarTitleText": "活动详情",
+  "navigationBarTitleText": "尽责活动",
   "enablePullDownRefresh": false,
   "usingComponents": {
     "auth": "/components/auth/auth"

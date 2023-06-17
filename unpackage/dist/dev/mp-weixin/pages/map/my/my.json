@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "我的打卡",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "auth": "/components/auth/auth",
+    "uni-load-more": "/uni_modules/uni-load-more/components/uni-load-more/uni-load-more",
+    "tki-qrcode": "/components/tki-qrcode/tki-qrcode"
+  }
+}

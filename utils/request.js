@@ -15,13 +15,21 @@ if(process.env.NODE_ENV === 'development'){
 export function how(url, params, method) {
     return new Promise((resolve, reject) => {
 		const token =  uni.getStorageSync('access_token');
+		var headerTop = {}
+		if(token){
+			headerTop = {
+			    'Accept': 'application/json',
+				'Authorization': 'Bearer ' + token
+			}
+		}else{
+			headerTop = {
+			    'Accept': 'application/json',
+			}
+		}
         uni.request({
             url: baseURL + url,
             data: params,
-            header: {
-                'Accept': 'application/json',
-				'Authorization': 'Bearer ' + token
-            },
+            header: headerTop,
             method: method,
             success: (response) => {
                 if (response.statusCode === 200) {

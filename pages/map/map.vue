@@ -1,7 +1,8 @@
 <template>
 	<view class="map_wrap">
 		<view class="my_flex nav">
-			<view @click="tapClick(index,item)" v-for="(item,index) in channel" :key="index"  :class="[tabIndex == index ? 'active': '']">
+			<view @click="tapClick(index,item)" v-for="(item,index) in channel" :key="index"
+				:class="[tabIndex == index ? 'active': '']">
 				{{item.title}}
 			</view>
 		</view>
@@ -10,25 +11,35 @@
 			<radio-group @change="radioChange">
 				<label class="my_flex type_item" v-for="(item,index) in treeTypeList" :key="index">
 					<view>
-						<radio :value="item.id" :checked="index === radioCurrent" :color="item.color" />
+						<radio :value="item.id" :checked="index === radioCurrent" :color="item.back_color" />
 					</view>
-					<view :style="{color: item.color}">{{item.title}}</view>
+					<view :style="{color: item.back_color}">{{item.title}}</view>
 				</label>
 			</radio-group>
 		</view>
 		<!-- 介绍弹框 -->
 		<view class="info_wrap" v-if="showInfo">
-			<view class="close_i my_flex" @click="closeInfo">
-				<image src="../../static/c_i_icon.png"></image>
+			<view class="info_top">
+				<view class="title">{{detailsObj.title}}</view>
+				<view class="close_i my_flex" @click="closeInfo">
+					<image src="../../static/c_i_icon.png"></image>
+				</view>
+			</view>
+			<view class="info_in" v-html="detailsObj.introduce">
 			</view>
 			<view class="line"></view>
-			<view class="info_body">
-				<view class="title">{{detailsObj.title}}</view>
-				<view v-html="detailsObj.content"></view>
+			<view class="info_buts my_flex">
+				<view class="but dk" @click="getScenicCheckin(detailsObj)">
+					打卡
+				</view>
+				<view class="but dh" @click="$utils.setLocation(detailsObj)">
+					导航
+				</view>
 			</view>
 		</view>
 		<view class="map_wrap">
-			<map scale="13" :latitude="latitude" :longitude="longitude" id="mapid" :markers="markersList" @labeltap="clickLabel" @markertap="clickMarker"></map>
+			<map scale="13" :latitude="latitude" :longitude="longitude" id="mapid" :markers="markersList"
+				@labeltap="clickLabel" @markertap="clickMarker"></map>
 		</view>
 	</view>
 </template>
@@ -43,21 +54,22 @@
 				tabIndex: 0,
 				latitude: null,
 				longitude: null,
+				distance: 0,
 				channel: [{
 					id: 0,
 					title: '全部',
-					latitude: 22.270259,
-					longitude: 113.563906
+					location: '22.270259,113.563906'
 				}],
 				radioCurrent: 0,
 				selectType: 0,
-				treeTypeList: [
-					{title: '全部',id: 0, color: '#666'}
-				],
+				treeTypeList: [{
+					title: '全部',
+					id: 0,
+					color: '#666'
+				}],
 				markersList: [],
 				detailsObj: {},
-				testmarkers: [
-					{
+				testmarkers: [{
 						id: 1,
 						latitude: 22.280262,
 						longitude: 113.534924,
@@ -69,8 +81,8 @@
 							color: '#fff',
 							padding: 6,
 							borderRadius: 50,
-							anchorX:  15,
-							anchorY:  -25,
+							anchorX: 15,
+							anchorY: -25,
 						},
 						iconPath: '../../static/blue_icon.png',
 					},
@@ -86,8 +98,8 @@
 							color: '#fff',
 							padding: 6,
 							borderRadius: 50,
-							anchorX:  15,
-							anchorY:  -25,
+							anchorX: 15,
+							anchorY: -25,
 						},
 						iconPath: '../../static/yellow_icon.png',
 					},
@@ -103,28 +115,34 @@
 							color: '#fff',
 							padding: 6,
 							borderRadius: 50,
-							anchorX:  15,
-							anchorY:  -25,
+							anchorX: 15,
+							anchorY: -25,
 						},
 						iconPath: '../../static/green_icon.png',
 					}
 				]
 			};
 		},
-		onLoad() {
-			this.latitude = this.channel[0].latitude
-			this.longitude = this.channel[0].longitude
+		onLoad(e) {
+			this.latitude = this.channel[0].location.split(',')[0]
+			this.longitude = this.channel[0].location.split(',')[1]
 			this.GetMapPoint()
 			this.getColumn()
 			this.GetAreaTypeList()
+			this.$utils.getSetting()
+			if(e.name){
+				uni.setNavigationBarTitle({
+					title: e.name
+				})
+			}
 		},
 		methods: {
 			// 切换子菜单
-			tapClick(index,item) {
+			tapClick(index, item) {
 				this.markersList = []
 				this.tabIndex = index
-				this.latitude = Number(item.latitude)
-				this.longitude = Number(item.longitude)
+				this.latitude = Number(item.location.split(',')[0])
+				this.longitude = Number(item.location.split(',')[1])
 				this.zoneId = item.id
 				this.GetMapPoint()
 			},
@@ -142,24 +160,24 @@
 					zone_id: this.zoneId,
 					type_id: this.typeId,
 				}
-				this.$api.GetMapPoint(params).then(res => {
-					that.markersList = res.data.lists.map(item => {
+				this.$api.getTreeMapList(params).then(res => {
+					that.markersList = res.data.data.list.map(item => {
 						return {
 							id: item.id,
-							latitude: item.latitude,
-							longitude: item.longitude,
+							latitude: item.location.split(',')[0],
+							longitude: item.location.split(',')[1],
 							width: 16,
 							height: 20,
 							label: {
-								bgColor: item.color,
+								bgColor: item.type.back_color,
 								content: item.title,
 								color: '#fff',
 								padding: 6,
 								borderRadius: 50,
-								anchorX:  15,
-								anchorY:  -25,
+								anchorX: 15,
+								anchorY: -25,
 							},
-							iconPath: item.thumb,
+							iconPath: item.type.thumb,
 						}
 					})
 					console.log(that.markersList);
@@ -168,41 +186,91 @@
 			// 获取栏目详情
 			getColumn() {
 				var that = this
-				that.$api.GetAreaZoneList({}).then(res => {
-					if (res.data.status == 200) {
-						this.channel =  this.channel.concat(res.data.list)
+				that.$api.getTreeMapAreas({}).then(res => {
+					if (res.data.code == 200) {
+						that.channel = that.channel.concat(res.data.data)
 					}
-				}).catch(err=>{
-			        console.log(err)
-			    })
+				}).catch(err => {
+					console.log(err)
+				})
 			},
 			// 植树类别
 			GetAreaTypeList() {
 				var that = this
-				that.$api.GetAreaTypeList().then(res => {
-					if (res.data.status == 200) {
-						this.treeTypeList =  this.treeTypeList.concat(res.data.list)
+				that.$api.getTreeMapTypes().then(res => {
+					if (res.data.code == 200) {
+						this.treeTypeList = this.treeTypeList.concat(res.data.data)
 					}
 				})
 			},
 			GetPointInfo(id) {
 				var that = this
-				this.$api.GetPointInfo({id}).then(res => {
-					console.log('xq',res);
-					that.detailsObj = res.data.info
+				this.$api.getTreeMapDetail({
+					id
+				}).then(res => {
+					console.log('xq', res);
+					that.detailsObj = res.data.data
 				})
 			},
 			clickMarker(e) {
 				this.showInfo = true
 				this.GetPointInfo(e.detail.markerId)
+				this.getScenicCheckinDistance(e.detail.markerId)
 			},
 			clickLabel(e) {
 				this.showInfo = true
 				this.GetPointInfo(e.detail.markerId)
+				this.getScenicCheckinDistance(e.detail.markerId)
 			},
 			closeInfo() {
 				this.showInfo = false
 				this.detailsObj = null
+			},
+			//打卡距离
+			getScenicCheckinDistance(id) {
+				var that = this
+				this.$api.getScenicCheckinDistance({
+					id
+				}).then(res => {
+					console.log('距离', res);
+					that.distance = res.data.data
+				})
+			},
+			//打卡
+			getScenicCheckin(item){
+				uni.navigateTo({
+					url: "/pages/map/clock/clock?id="+item.id
+				})
+				return
+				var that = this
+				wx.getLocation({
+					type: 'gcj02',
+					success(res) {
+						var latAndLon = {
+							mylog: res.longitude,
+							mylat: res.latitude
+						}
+						var valueMap = that.$utils.getDistance(latAndLon.mylat, latAndLon.mylog, item.location.split(',')[0], item.location.split(',')[1])
+						if (valueMap > that.distance) {
+							uni.showModal({
+								title: '温馨提示',
+								content: '您不在打卡范围',
+								showCancel: false,
+								confirmText: "确定",
+								success(res) {
+								}
+							})
+							return
+						}else{
+							uni.navigateTo({
+								url: "/pages/map/clock/clock?id="+item.id
+							})
+						}	
+					},
+					fail: (res) => {
+					}
+				})
+				
 			}
 		}
 	}
@@ -212,13 +280,16 @@
 	.map_wrap {
 		width: 100%;
 		height: 100vh;
+
 		.map_wrap {
 			height: calc(100% - 80rpx);
 		}
+
 		#mapid {
 			width: 100%;
 			height: 100%;
 		}
+
 		.type_wrap {
 			background: rgba(255, 255, 255, 0.9);
 			padding: 20rpx;
@@ -228,56 +299,80 @@
 			right: 0;
 			top: 110rpx;
 			z-index: 999;
+
 			.type_item {
 				font-size: 24rpx;
+
 				radio {
-					transform:scale(0.7)
+					transform: scale(0.7)
 				}
 			}
 		}
+
 		.info_wrap {
 			width: 86%;
-			height: 84%;
+			min-height: 200rpx;
 			position: absolute;
 			left: 7%;
-			top: 160rpx;
+			bottom: 80rpx;
 			background: #fff;
 			z-index: 1000;
 			border-radius: 18rpx;
-			.close_i {
-				position: absolute;
-				right: -8rpx;
-				top: -20rpx;
-				background: #fff;
-				border-radius: 50%;
-				justify-content: center;
-				image {
+			padding: 30rpx 30rpx 20rpx;
+
+			.info_top {
+				width: 100%;
+				display: flex;
+				align-items: flex-start;
+				justify-content: space-between;
+
+				.title {
+					width: calc(100% - 70rpx);
+				}
+
+				.close_i {
+					justify-content: center;
+					border-radius: 50%;
 					width: 45rpx;
 					height: 45rpx;
-				}
-			}
-			.line {
-				width: 100%;
-				background-image: linear-gradient(to right, #81dec3, #57c3a9);
-				height: 50rpx;
-				border-top-left-radius: 18rpx;
-				border-top-right-radius: 18rpx;
-			}
-			.info_body {
-				height: calc(100% - 50rpx);
-				padding: 26rpx;
-				overflow-y: auto;
-				p {
-					font-size: 26rpx;
-					img {
-						max-width: 100%;
-						margin: 20rpx auto;
+
+					image {
+						width: 45rpx;
+						height: 45rpx;
 					}
 				}
-				.title {
-					font-weight: bold;
+			}
+
+			.info_in {
+				font-size: 24rpx; 
+				color: #7f7f7f;
+			}
+
+			.line {
+				width: 100%;
+				border-top: 1px dotted #7f7f7f;
+				margin: 20rpx 0px;
+			}
+
+			.info_buts {
+				width: 100%;
+				justify-content: space-between;
+
+				.but {
+					width: 45%;
+					height: 60rpx;
 					text-align: center;
-					margin-bottom: 26rpx;
+					line-height: 60rpx;
+					color: #fff;
+					border-radius: 10rpx;
+				}
+
+				.dk {
+					background-color: #24a956;
+				}
+
+				.dh {
+					background-color: #1e8fef;
 				}
 			}
 		}
