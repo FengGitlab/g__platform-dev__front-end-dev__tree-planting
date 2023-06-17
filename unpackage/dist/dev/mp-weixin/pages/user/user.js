@@ -243,7 +243,7 @@ __webpack_require__.r(__webpack_exports__);
   data: function data() {
     return {
       userInfo: {},
-      showUrl: 'http://guangdong.yiwuzhishu.cn/',
+      showUrl: 'http://guangdong.yiwuzhishu.cn/nav/certificate',
       openUrl: false };
 
   },
@@ -262,9 +262,9 @@ __webpack_require__.r(__webpack_exports__);
     gotoYMZS: function gotoYMZS(n) {
       this.openUrl = true;
       if (n == 1) {
-        this.showUrl = 'http://guangdong.yiwuzhishu.cn/';
+        this.showUrl = 'http://guangdong.yiwuzhishu.cn/nav/certificate';
       } else if (n == 2) {
-        this.showUrl = 'http://guangdong.yiwuzhishu.cn/';
+        this.showUrl = 'http://guangdong.yiwuzhishu.cn/nav/certificate';
       }
     },
     copyUrl: function copyUrl() {

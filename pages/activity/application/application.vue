@@ -190,8 +190,10 @@
 						uni.showToast({
 							mask: true,
 							icon: "none",
+							duration: 2000,
 							title: res.data.msg
 						})
+						
 					}
 				}).finally(res => {
 					uni.hideLoading()

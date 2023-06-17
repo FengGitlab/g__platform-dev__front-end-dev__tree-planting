@@ -78,7 +78,7 @@
 		data() {
 			return {
 				userInfo: {},
-				showUrl:'http://guangdong.yiwuzhishu.cn/',
+				showUrl:'http://guangdong.yiwuzhishu.cn/nav/certificate',
 				openUrl:false
 			};
 		},
@@ -97,9 +97,9 @@
 			gotoYMZS(n) {
 				this.openUrl = true
 				if(n == 1){
-					this.showUrl = 'http://guangdong.yiwuzhishu.cn/'
+					this.showUrl = 'http://guangdong.yiwuzhishu.cn/nav/certificate'
 				}else if(n == 2){
-					this.showUrl = 'http://guangdong.yiwuzhishu.cn/'
+					this.showUrl = 'http://guangdong.yiwuzhishu.cn/nav/certificate'
 				}
 			},
 			copyUrl(){

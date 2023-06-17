@@ -350,7 +350,9 @@ var _idcard = _interopRequireDefault(__webpack_require__(/*! ../../../utils/idca
           uni.showToast({
             mask: true,
             icon: "none",
+            duration: 2000,
             title: res.data.msg });
+
 
         }
       }).finally(function (res) {
