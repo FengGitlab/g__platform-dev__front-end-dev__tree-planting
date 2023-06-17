@@ -1,7 +1,7 @@
 <template>
 	<view class="body">
 		<view class="dk-image">
-			<view class="avatar-wrapper"  @click="onChooseAvatar">
+			<view class="avatar-wrapper" v-html=""  @click="onChooseAvatar">
 			  <image  class="avatar" :src="avatarUrl" mode="aspectFill"></image>
 			</view> 
 		</view>
@@ -19,7 +19,7 @@
 		data() {
 			return {
 				description: '服务很好，值得表扬',
-				avatarUrl:'',
+				avatarUrl:'https://oss.zhrct.com/hdres/tree/tp.png',
 				upLoadImgPath:'',
 				id:'',
 			}

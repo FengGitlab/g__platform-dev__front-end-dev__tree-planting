@@ -153,7 +153,7 @@ var _default =
   data: function data() {
     return {
       description: '服务很好，值得表扬',
-      avatarUrl: '',
+      avatarUrl: 'https://oss.zhrct.com/hdres/tree/tp.png',
       upLoadImgPath: '',
       id: '' };
 
