@@ -64,8 +64,8 @@
 		bottom: 0px;
 		.tab-index{
 			.tab-image{
-				width: 48rpx;
-				height: 45rpx;
+				width: 36rpx;
+				height: 34rpx;
 				margin: auto;
 				background-position: center;
 				background-repeat: no-repeat;
@@ -73,7 +73,6 @@
 			}
 			.tab-name{
 				text-align: center;
-				font-weight: bold;
 				color: #272636;
 			}
 		}
