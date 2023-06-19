@@ -202,7 +202,7 @@ __webpack_require__.r(__webpack_exports__);
     },
     goTab: function goTab(path) {
       uni.navigateTo({
-        url: "pages/public/public?title=古树介绍&type=famous_tree" });
+        url: "/pages/public/public?title=古树介绍&type=famous_tree" });
 
     },
     goPage: function goPage(title, type) {

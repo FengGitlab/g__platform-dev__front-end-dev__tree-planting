@@ -68,7 +68,7 @@
 			},
 			goTab(path) {
 				uni.navigateTo({
-					url: "pages/public/public?title=古树介绍&type=famous_tree"
+					url: "/pages/public/public?title=古树介绍&type=famous_tree"
 				})
 			},
 			goPage(title,type) {

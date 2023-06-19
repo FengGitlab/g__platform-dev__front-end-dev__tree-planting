@@ -255,13 +255,13 @@ var _default =
       var params = {};
       if (this.type == 'famous_tree') {
         params = {
-          num: 20,
+          limit: 20,
           page: that.pageIndex,
           type_id: this.typeId };
 
       } else {
         params = {
-          num: 20,
+          limit: 20,
           page: that.pageIndex };
 
       }

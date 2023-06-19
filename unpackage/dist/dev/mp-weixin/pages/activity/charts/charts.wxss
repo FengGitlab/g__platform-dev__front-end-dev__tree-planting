@@ -129,6 +129,13 @@
   justify-content: space-between;
   padding: 0px 30rpx;
 }
+.charts .c-list .c-li-ul .c-ul-box .c-box-li .li-info .li-name.data-v-19a5c888 {
+  max-width: 80%;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
 .charts .c-list .c-li-ul .c-ul-box .front-box.data-v-19a5c888 {
   border: none;
   background-color: #ffebb3;

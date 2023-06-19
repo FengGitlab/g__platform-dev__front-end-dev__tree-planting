@@ -60,7 +60,6 @@
 					}
 					that.$api.getActivityList(params).then(res =>{
 						var list = res.data.data.list
-						that.pageIndex++
 						// 获取活动列表
 						that.newsList= that.newsList.concat(list)
 						that.isNoData = (that.newsList.length <= 0);
@@ -80,7 +79,6 @@
 					}
 					that.$api.getScenicList(params).then(res =>{
 						var list = res.data.data.list
-						that.pageIndex++
 						// 获取活动列表
 						that.newsList= that.newsList.concat(list)
 						that.isNoData = (that.newsList.length <= 0);
@@ -98,7 +96,7 @@
 						num: 3,
 						page: that.pageIndex
 					}
-					that.$api.getTreeMapList(params).then(res =>{
+					that.$api.myPublicList('famous_tree',params).then(res =>{
 						var list = res.data.data.list
 						// 获取活动列表
 						that.newsList= that.newsList.concat(list)
@@ -128,7 +126,15 @@
 								})
 								break;
 							case 'zy':
-								this.getZyList()
+								if (item.link) {
+									uni.navigateTo({
+										url: '/pages/h5/h5?link=' + item.link
+									})
+								} else {
+									uni.navigateTo({
+										url: '/pages/public/content/content?type=famous_tree&id=' + item.id + '&title='+item.title
+									})
+								}
 								break;
 							default:
 								break;

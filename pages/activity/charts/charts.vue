@@ -206,6 +206,14 @@
 							align-items: center;
 							justify-content: space-between;
 							padding: 0px 30rpx;
+							.li-name{
+								max-width:80%;
+								display: -webkit-box;
+								-webkit-line-clamp:2;
+								-webkit-box-orient: vertical;
+								overflow: hidden;
+							}
+							
 						}
 						
 					}
