@@ -213,7 +213,7 @@ var _default =
     getJdList: function getJdList() {var _this2 = this;
       var that = this;
       var params = {
-        num: 3,
+        limit: 3,
         page: that.pageIndex };
 
       that.$api.getScenicList(params).then(function (res) {

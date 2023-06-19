@@ -13,6 +13,7 @@
     "pages/science/content/content",
     "pages/login/login",
     "pages/map/map",
+    "pages/map/ltmap",
     "pages/map/clock/clock",
     "pages/map/my/my",
     "pages/public/public",

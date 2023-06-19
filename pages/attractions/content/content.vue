@@ -21,7 +21,7 @@
 			<view class="c-de">
 				{{article.description}}
 			</view>
-			<view class="c_in" v-html="article.introduce">
+			<view class="c_in" v-html="newcontent">
 			</view>
 		</view>
 
@@ -125,6 +125,11 @@
 		.c_in {
 			padding: 50rpx;
 			background-color: #fff;
+			img{
+				max-width:100% !important;
+				height:auto !important;
+				margin:10px auto !important;
+			}
 		}
 	}
 </style>

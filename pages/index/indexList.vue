@@ -74,7 +74,7 @@
 				getJdList() {
 					var that = this
 					let params = {
-						num: 3,
+						limit: 3,
 						page: that.pageIndex
 					}
 					that.$api.getScenicList(params).then(res =>{

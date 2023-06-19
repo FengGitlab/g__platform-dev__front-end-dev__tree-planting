@@ -91,6 +91,13 @@
 				"enablePullDownRefresh": false
 			}
 
+		},{
+			"path": "pages/map/ltmap",
+			"style": {
+				"navigationBarTitleText": "旅途打卡",
+				"enablePullDownRefresh": false
+			}
+
 		}, {
 			"path": "pages/map/clock/clock",
 			"style": {

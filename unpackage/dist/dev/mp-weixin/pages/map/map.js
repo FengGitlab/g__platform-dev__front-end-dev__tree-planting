@@ -99,11 +99,6 @@ var render = function() {
   var _vm = this
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
-  if (!_vm._isMounted) {
-    _vm.e0 = function($event) {
-      return _vm.$utils.setLocation(_vm.detailsObj)
-    }
-  }
 }
 var recyclableRender = false
 var staticRenderFns = []
@@ -137,16 +132,7 @@ __webpack_require__.r(__webpack_exports__);
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
-/* WEBPACK VAR INJECTION */(function(uni) {Object.defineProperty(exports, "__esModule", { value: true });exports.default = void 0; //
-//
-//
-//
-//
-//
-//
-//
-//
-//
+Object.defineProperty(exports, "__esModule", { value: true });exports.default = void 0; //
 //
 //
 //
@@ -269,11 +255,6 @@ var _default =
     this.getColumn();
     this.GetAreaTypeList();
     this.$utils.getSetting();
-    if (e.name) {
-      uni.setNavigationBarTitle({
-        title: e.name });
-
-    }
   },
   methods: {
     // 切换子菜单
@@ -354,64 +335,15 @@ var _default =
     clickMarker: function clickMarker(e) {
       this.showInfo = true;
       this.GetPointInfo(e.detail.markerId);
-      this.getScenicCheckinDistance(e.detail.markerId);
     },
     clickLabel: function clickLabel(e) {
       this.showInfo = true;
       this.GetPointInfo(e.detail.markerId);
-      this.getScenicCheckinDistance(e.detail.markerId);
     },
     closeInfo: function closeInfo() {
       this.showInfo = false;
       this.detailsObj = null;
-    },
-    //打卡距离
-    getScenicCheckinDistance: function getScenicCheckinDistance(id) {
-      var that = this;
-      this.$api.getScenicCheckinDistance({
-        id: id }).
-      then(function (res) {
-        console.log('距离', res);
-        that.distance = res.data.data;
-      });
-    },
-    //打卡
-    getScenicCheckin: function getScenicCheckin(item) {
-      uni.navigateTo({
-        url: "/pages/map/clock/clock?id=" + item.id });
-
-      return;
-      var that = this;
-      wx.getLocation({
-        type: 'gcj02',
-        success: function success(res) {
-          var latAndLon = {
-            mylog: res.longitude,
-            mylat: res.latitude };
-
-          var valueMap = that.$utils.getDistance(latAndLon.mylat, latAndLon.mylog, item.location.split(',')[0], item.location.split(',')[1]);
-          if (valueMap > that.distance) {
-            uni.showModal({
-              title: '温馨提示',
-              content: '您不在打卡范围',
-              showCancel: false,
-              confirmText: "确定",
-              success: function success(res) {
-              } });
-
-            return;
-          } else {
-            uni.navigateTo({
-              url: "/pages/map/clock/clock?id=" + item.id });
-
-          }
-        },
-        fail: function fail(res) {
-        } });
-
-
     } } };exports.default = _default;
-/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 1)["default"]))
 
 /***/ }),
 

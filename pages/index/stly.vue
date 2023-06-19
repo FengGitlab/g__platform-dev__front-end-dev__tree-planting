@@ -78,7 +78,7 @@
 					})
 				} else if (n == 2) {
 					uni.navigateTo({
-						url: "/pages/map/map?name=旅途打卡"
+						url: "/pages/map/ltmap"
 					})
 				}
 			}

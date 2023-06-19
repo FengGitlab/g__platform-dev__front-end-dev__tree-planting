@@ -71,7 +71,7 @@
 }
 .charts .c-list .c-li-ul.data-v-19a5c888 {
   width: 750rpx;
-  min-height: calc(100% - 365rpx);
+  height: calc(100% - 365rpx);
   background-image: url("https://oss.zhrct.com/hdres/tree/bd-mid.png");
   background-position: center;
   background-repeat: no-repeat;
@@ -103,6 +103,7 @@
   width: 620rpx;
   margin: 0px auto;
   overflow: auto;
+  height: calc(100% - 50rpx);
 }
 .charts .c-list .c-li-ul .c-ul-box .c-box-li.data-v-19a5c888 {
   width: 100%;

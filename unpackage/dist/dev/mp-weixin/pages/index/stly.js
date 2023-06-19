@@ -212,7 +212,7 @@ __webpack_require__.r(__webpack_exports__);
 
       } else if (n == 2) {
         uni.navigateTo({
-          url: "/pages/map/map?name=旅途打卡" });
+          url: "/pages/map/ltmap" });
 
       }
     } },

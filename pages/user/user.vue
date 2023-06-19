@@ -3,13 +3,13 @@
 		<auth @finsh="handleOk" />
 		<view class="box1">
 			<view class="my_flex head_wrap">
-				<view class="my_flex">
+				<view class="my_flex u-info">
 					<view class="head">
 						<image :src="userInfo.avatar_url" mode="aspectFill"></image>
 					</view>
-					<text>{{userInfo.nick_name}}</text>
+					<text class="u-name">{{userInfo.nick_name}}</text>
 				</view>
-				<view class="my_flex" @click="gotoGr">
+				<view class="my_flex u-but" @click="gotoGr">
 					<view class="info">修改个人资料</view>
 					<uni-icons type="forward" size="18" color="#666"></uni-icons>
 				</view>
@@ -194,6 +194,12 @@
 						border-radius: 50%;
 						margin-right: 24rpx;
 					}
+					.u-name{
+						width: calc(100% - 114rpx);
+						overflow: hidden;
+						white-space: nowrap;
+						text-overflow: ellipsis;
+					}
 				}
 				.info {
 					font-size: 24rpx;
@@ -201,6 +207,12 @@
 					border-radius: 14rpx;
 					background: #ccc;
 					margin-right: 24rpx;
+				}
+				.u-info{
+					width: calc(100% - 264rpx);
+				}
+				.u-but{
+					width: 244rpx;
 				}
 			}
 			.card {
@@ -285,6 +297,8 @@
 					align-items: center;
 					justify-content: center;
 					color: #000;
+					word-break: break-all;
+					padding: 0px 60rpx;
 				}
 				.m-but{
 					width: 80%;

@@ -54,12 +54,24 @@
   border-radius: 50%;
   margin-right: 24rpx;
 }
+.user_wrap .box1 .head_wrap .head .u-name.data-v-80842834 {
+  width: calc(100% - 114rpx);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
 .user_wrap .box1 .head_wrap .info.data-v-80842834 {
   font-size: 24rpx;
   padding: 8rpx 20rpx;
   border-radius: 14rpx;
   background: #ccc;
   margin-right: 24rpx;
+}
+.user_wrap .box1 .head_wrap .u-info.data-v-80842834 {
+  width: calc(100% - 264rpx);
+}
+.user_wrap .box1 .head_wrap .u-but.data-v-80842834 {
+  width: 244rpx;
 }
 .user_wrap .box1 .card.data-v-80842834 {
   border-radius: 16rpx;
@@ -145,6 +157,8 @@
   align-items: center;
   justify-content: center;
   color: #000;
+  word-break: break-all;
+  padding: 0px 60rpx;
 }
 .user_wrap .modal .m-box .m-but.data-v-80842834 {
   width: 80%;

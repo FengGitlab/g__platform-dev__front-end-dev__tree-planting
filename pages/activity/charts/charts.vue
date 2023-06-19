@@ -43,7 +43,7 @@
 			</view>
 			<view class="c-li-bottom">
 			</view>
-			<uni-load-more :status="status" :content-text="contentText"/>
+			<!-- <uni-load-more :status="status" :content-text="contentText"/> -->
 		</view>
 	</view>
 </template>
@@ -152,7 +152,7 @@
 			}
 			.c-li-ul{
 				width: 750rpx;
-				min-height: calc(100% - 365rpx);
+				height: calc(100% - 365rpx);
 				background-image: url('https://oss.zhrct.com/hdres/tree/bd-mid.png');
 				background-position: center;
 				background-repeat: no-repeat;
@@ -183,6 +183,7 @@
 					width: 620rpx;
 					margin: 0px auto;
 					overflow: auto;
+					height: calc(100% - 50rpx);
 					.c-box-li{
 						width: 100%;
 						display: flex;

@@ -19,22 +19,13 @@
 		</view>
 		<!-- 介绍弹框 -->
 		<view class="info_wrap" v-if="showInfo">
-			<view class="info_top">
-				<view class="title">{{detailsObj.title}}</view>
-				<view class="close_i my_flex" @click="closeInfo">
-					<image src="https://oss.zhrct.com/hdres/tree/c_i_icon.png"></image>
-				</view>
-			</view>
-			<view class="info_in" v-html="detailsObj.introduce">
+			<view class="close_i my_flex" @click="closeInfo">
+				<image src="../../static/c_i_icon.png"></image>
 			</view>
 			<view class="line"></view>
-			<view class="info_buts my_flex">
-				<view class="but dk" @click="getScenicCheckin(detailsObj)">
-					打卡
-				</view>
-				<view class="but dh" @click="$utils.setLocation(detailsObj)">
-					导航
-				</view>
+			<view class="info_body">
+				<view class="title">{{detailsObj.title}}</view>
+				<view v-html="detailsObj.introduce"></view>
 			</view>
 		</view>
 		<view class="map_wrap">
@@ -130,11 +121,6 @@
 			this.getColumn()
 			this.GetAreaTypeList()
 			this.$utils.getSetting()
-			if(e.name){
-				uni.setNavigationBarTitle({
-					title: e.name
-				})
-			}
 		},
 		methods: {
 			// 切换子菜单
@@ -215,63 +201,15 @@
 			clickMarker(e) {
 				this.showInfo = true
 				this.GetPointInfo(e.detail.markerId)
-				this.getScenicCheckinDistance(e.detail.markerId)
 			},
 			clickLabel(e) {
 				this.showInfo = true
 				this.GetPointInfo(e.detail.markerId)
-				this.getScenicCheckinDistance(e.detail.markerId)
 			},
 			closeInfo() {
 				this.showInfo = false
 				this.detailsObj = null
 			},
-			//打卡距离
-			getScenicCheckinDistance(id) {
-				var that = this
-				this.$api.getScenicCheckinDistance({
-					id
-				}).then(res => {
-					console.log('距离', res);
-					that.distance = res.data.data
-				})
-			},
-			//打卡
-			getScenicCheckin(item){
-				uni.navigateTo({
-					url: "/pages/map/clock/clock?id="+item.id
-				})
-				return
-				var that = this
-				wx.getLocation({
-					type: 'gcj02',
-					success(res) {
-						var latAndLon = {
-							mylog: res.longitude,
-							mylat: res.latitude
-						}
-						var valueMap = that.$utils.getDistance(latAndLon.mylat, latAndLon.mylog, item.location.split(',')[0], item.location.split(',')[1])
-						if (valueMap > that.distance) {
-							uni.showModal({
-								title: '温馨提示',
-								content: '您不在打卡范围',
-								showCancel: false,
-								confirmText: "确定",
-								success(res) {
-								}
-							})
-							return
-						}else{
-							uni.navigateTo({
-								url: "/pages/map/clock/clock?id="+item.id
-							})
-						}	
-					},
-					fail: (res) => {
-					}
-				})
-				
-			}
 		}
 	}
 </script>
@@ -311,68 +249,47 @@
 
 		.info_wrap {
 			width: 86%;
-			min-height: 200rpx;
+			height: 84%;
 			position: absolute;
 			left: 7%;
-			bottom: 80rpx;
+			top: 160rpx;
 			background: #fff;
 			z-index: 1000;
 			border-radius: 18rpx;
-			padding: 30rpx 30rpx 20rpx;
-
-			.info_top {
-				width: 100%;
-				display: flex;
-				align-items: flex-start;
-				justify-content: space-between;
-
-				.title {
-					width: calc(100% - 70rpx);
-				}
-
-				.close_i {
-					justify-content: center;
-					border-radius: 50%;
+			.close_i {
+				position: absolute;
+				right: -8rpx;
+				top: -20rpx;
+				background: #fff;
+				border-radius: 50%;
+				justify-content: center;
+				image {
 					width: 45rpx;
 					height: 45rpx;
-
-					image {
-						width: 45rpx;
-						height: 45rpx;
-					}
 				}
 			}
-
-			.info_in {
-				font-size: 24rpx; 
-				color: #7f7f7f;
-			}
-
 			.line {
 				width: 100%;
-				border-top: 1px dotted #7f7f7f;
-				margin: 20rpx 0px;
+				background-image: linear-gradient(to right, #81dec3, #57c3a9);
+				height: 50rpx;
+				border-top-left-radius: 18rpx;
+				border-top-right-radius: 18rpx;
 			}
-
-			.info_buts {
-				width: 100%;
-				justify-content: space-between;
-
-				.but {
-					width: 45%;
-					height: 60rpx;
+			.info_body {
+				height: calc(100% - 50rpx);
+				padding: 26rpx;
+				overflow-y: auto;
+				p {
+					font-size: 26rpx;
+					img {
+						max-width: 100%;
+						margin: 20rpx auto;
+					}
+				}
+				.title {
+					font-weight: bold;
 					text-align: center;
-					line-height: 60rpx;
-					color: #fff;
-					border-radius: 10rpx;
-				}
-
-				.dk {
-					background-color: #24a956;
-				}
-
-				.dh {
-					background-color: #1e8fef;
+					margin-bottom: 26rpx;
 				}
 			}
 		}
