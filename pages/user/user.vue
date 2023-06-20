@@ -17,19 +17,19 @@
 			<view class="card my_flex">
 				<view class="my_flex c_i">
 					<text>我的证书（张）</text>
-					<text class="num">12</text>
+					<text class="num">{{userInfo.my_cert}}</text>
 				</view>
 				<view class="c-line">
 				</view>
 				<view class="my_flex c_i" @click="goToMy">
 					<text>参与活动（次）</text>
-					<text class="num">22</text>
+					<text class="num">{{userInfo.my_act}}</text>
 				</view>
 				<view class="c-line">
 				</view>
 				<view class="my_flex c_i" @click="goToKa">
 					<text>我的打卡（次）</text>
-					<text class="num">16</text>
+					<text class="num">{{userInfo.my_checkin}}</text>
 				</view>
 			</view>
 		</view>

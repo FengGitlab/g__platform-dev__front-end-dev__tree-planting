@@ -26,7 +26,7 @@
 			<view class="list_wrap">
 				<view class="my_flex t_top">
 					<view>
-						<view class="b_t">资源</view>
+						<view class="b_t">自然资源</view>
 					</view>
 					<view @click="goTab">更多+</view>
 				</view>

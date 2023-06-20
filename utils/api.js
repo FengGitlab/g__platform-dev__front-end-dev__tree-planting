@@ -112,4 +112,12 @@ export default {
 	getTreeType(params){
 		return how('/api/famous_tree/types', params, "get")
 	},
+	// 自然保护地分类
+	getNaturalTree(params){
+		return how('/api/natural_tree/types', params, "get")
+	},
+	// 野生动物分类
+	getAnimalType(params){
+		return how('/api/animal/types', params, "get")
+	},
 }

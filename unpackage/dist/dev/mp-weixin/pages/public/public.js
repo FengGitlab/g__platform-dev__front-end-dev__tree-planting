@@ -209,9 +209,19 @@ var _default =
         title: e.title });
 
     }
-    if (this.type == 'famous_tree') {
-      this.getTreeType();
-    }
+    switch (this.type) {
+      case 'famous_tree':
+        this.getTreeType();
+        break;
+      case 'natural':
+        this.getNaturalTree();
+        break;
+      case 'animal':
+        this.getAnimalType();
+        break;
+      default:
+        break;}
+
     this.myPublicList();
   },
   onReachBottom: function onReachBottom() {
@@ -236,9 +246,24 @@ var _default =
       this.typeId = item.id;
       this.myPublicList();
     },
+    // 古树名木分类
     getTreeType: function getTreeType() {
       var that = this;
       this.$api.getTreeType({}).then(function (res) {
+        that.allItem = that.allItem.concat(res.data.data);
+      });
+    },
+    // 自然保护地分类
+    getNaturalTree: function getNaturalTree() {
+      var that = this;
+      this.$api.getNaturalTree({}).then(function (res) {
+        that.allItem = that.allItem.concat(res.data.data);
+      });
+    },
+    // 野生动物分类
+    getAnimalType: function getAnimalType() {
+      var that = this;
+      this.$api.getNaturalTree({}).then(function (res) {
         that.allItem = that.allItem.concat(res.data.data);
       });
     },
@@ -253,7 +278,7 @@ var _default =
     myPublicList: function myPublicList() {var _this = this;
       var that = this;
       var params = {};
-      if (this.type == 'famous_tree') {
+      if (this.type == 'famous_tree' || this.type == 'natural' || this.type == 'animal') {
         params = {
           limit: 20,
           page: that.pageIndex,

@@ -1,6 +1,6 @@
 <template>
 	<view class="science_wrap">
-		<view class="my_flex nav" v-if="type == 'famous_tree'">
+		<view class="my_flex nav" v-if="type == 'famous_tree'||type == 'natural'||type == 'animal'">
 			<view @click="tapClick(index,item)" v-for="(item,index) in allItem" :key="index"
 				:class="[tabIndex == index ? 'active': '']">
 				{{item.title}}
@@ -52,8 +52,18 @@
 					title: e.title
 				})
 			}
-			if (this.type == 'famous_tree') {
-				this.getTreeType()
+			switch (this.type) {
+				case 'famous_tree':
+					this.getTreeType()
+					break;
+				case 'natural':
+					this.getNaturalTree()
+					break;
+				case 'animal':
+					this.getAnimalType()
+					break;
+				default:
+					break;
 			}
 			this.myPublicList()
 		},
@@ -79,9 +89,24 @@
 				this.typeId = item.id
 				this.myPublicList()
 			},
+			// 古树名木分类
 			getTreeType() {
 				var that = this
 				this.$api.getTreeType({}).then(res => {
+					that.allItem = that.allItem.concat(res.data.data)
+				})
+			},
+			// 自然保护地分类
+			getNaturalTree() {
+				var that = this
+				this.$api.getNaturalTree({}).then(res => {
+					that.allItem = that.allItem.concat(res.data.data)
+				})
+			},
+		    // 野生动物分类
+			getAnimalType(){
+				var that = this
+				this.$api.getNaturalTree({}).then(res => {
 					that.allItem = that.allItem.concat(res.data.data)
 				})
 			},
@@ -96,7 +121,7 @@
 			myPublicList() {
 				var that = this
 				var params = {}
-				if (this.type == 'famous_tree') {
+				if (this.type == 'famous_tree'||this.type == 'natural'||this.type == 'animal') {
 					params = {
 						limit: 20,
 						page: that.pageIndex,

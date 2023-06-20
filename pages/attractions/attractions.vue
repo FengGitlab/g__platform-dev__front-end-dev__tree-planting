@@ -90,14 +90,14 @@
 			background: #fff;
 			padding: 20rpx;
 			align-items: center;
+			flex-wrap: wrap;
 			margin-bottom: 20rpx;
 			border-radius: 12rpx;
 			image {
-				min-width: 210rpx;
-				width: 210rpx;
-				height: 140rpx;
+				width: 670rpx;
+				height: 400rpx;
 				object-fit: cover;
-				margin-right: 20rpx;
+				margin-bottom: 20rpx;
 			}
 			.title {
 				margin-bottom: 16rpx;

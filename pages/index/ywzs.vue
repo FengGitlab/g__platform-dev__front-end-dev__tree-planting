@@ -101,7 +101,7 @@
 			.swiper_image {
 				width: 100%;
 				height: 290rpx;
-				background-image: url('https://oss.zhrct.com/hdres/tree/ywzs.jpg');
+				background-image: url('https://oss.zhrct.com/hdres/tree/ywzs.jpg?1');
 				background-position: center;
 				background-repeat: no-repeat;
 				background-size: 100% auto;

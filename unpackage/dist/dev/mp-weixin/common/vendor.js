@@ -2788,6 +2788,14 @@ Object.defineProperty(exports, "__esModule", { value: true });exports.default = 
   // 古树名木分类
   getTreeType: function getTreeType(params) {
     return (0, _request.how)('/api/famous_tree/types', params, "get");
+  },
+  // 自然保护地分类
+  getNaturalTree: function getNaturalTree(params) {
+    return (0, _request.how)('/api/natural_tree/types', params, "get");
+  },
+  // 野生动物分类
+  getAnimalType: function getAnimalType(params) {
+    return (0, _request.how)('/api/animal/types', params, "get");
   } };exports.default = _default;
 
 /***/ }),
