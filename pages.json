@@ -36,6 +36,13 @@
 			}
 
 		}, {
+			"path": "pages/index/btdz",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+
+		}, {
 			"path": "pages/index/zybh",
 			"style": {
 				"navigationBarTitleText": "",
@@ -94,7 +101,7 @@
 		},{
 			"path": "pages/map/ltmap",
 			"style": {
-				"navigationBarTitleText": "旅途打卡",
+				"navigationBarTitleText": "生态游径",
 				"enablePullDownRefresh": false
 			}
 

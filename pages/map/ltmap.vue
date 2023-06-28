@@ -153,7 +153,7 @@
 				var that = this
 				let params = {
 					limit: 100,
-					page: that.pageIndex
+					page: 1
 				}
 				this.$api.getScenicList(params).then(res => {
 					that.markersList = res.data.data.list.map(item => {
@@ -233,10 +233,6 @@
 			},
 			//打卡
 			getScenicCheckin(item){
-				uni.navigateTo({
-					url: "/pages/map/clock/clock?id="+item.id
-				})
-				return
 				var that = this
 				wx.getLocation({
 					type: 'gcj02',

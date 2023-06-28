@@ -32,6 +32,7 @@
 				type: 'famous_tree',
 				typeId: 0,
 				title: '',
+				catid:'',
 				allItem: [{
 					id: 0,
 					title: '全部'
@@ -51,6 +52,9 @@
 				uni.setNavigationBarTitle({
 					title: e.title
 				})
+			}
+			if (e.catid) {
+				this.catid = e.catid
 			}
 			switch (this.type) {
 				case 'famous_tree':
@@ -106,7 +110,7 @@
 		    // 野生动物分类
 			getAnimalType(){
 				var that = this
-				this.$api.getNaturalTree({}).then(res => {
+				this.$api.getAnimalType({}).then(res => {
 					that.allItem = that.allItem.concat(res.data.data)
 				})
 			},
@@ -126,6 +130,12 @@
 						limit: 20,
 						page: that.pageIndex,
 						type_id: this.typeId
+					}
+				}else if(this.type == 'baituandazhan'){
+					params = {
+						limit: 20,
+						page: that.pageIndex,
+						catid: that.catid
 					}
 				} else {
 					params = {

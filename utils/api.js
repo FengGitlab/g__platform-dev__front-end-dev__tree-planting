@@ -114,7 +114,7 @@ export default {
 	},
 	// 自然保护地分类
 	getNaturalTree(params){
-		return how('/api/natural_tree/types', params, "get")
+		return how('/api/natural/types', params, "get")
 	},
 	// 野生动物分类
 	getAnimalType(params){

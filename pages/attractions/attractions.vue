@@ -39,12 +39,12 @@
 			this.type = e.type
 			if(e.type == '景点'){
 				wx.setNavigationBarTitle({
-					title:'景点介绍'
+					title:'绿美风光'
 				})
 			}
 			if(e.type == '导航'){
 				wx.setNavigationBarTitle({
-					title:'场地导航'
+					title:'红色游径'
 				})
 			}
 			this.getActivityList()

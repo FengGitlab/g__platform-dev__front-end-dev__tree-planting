@@ -88,32 +88,41 @@
   right: 20rpx;
   background-image: url("https://oss.zhrct.com/hdres/tree/wd.png");
 }
-.home .swiper_wrap .swiper_ywzs.data-v-57280228 {
-  width: 269rpx;
-  height: 351rpx;
+.home .swiper_wrap .swiper-buts.data-v-57280228 {
+  width: 100%;
+  padding: 0px 30rpx;
   position: absolute;
-  left: 240rpx;
-  bottom: 370rpx;
-  z-index: 2;
-  background-image: url("https://oss.zhrct.com/hdres/tree/ywzs.png");
+  left: 0rpx;
+  bottom: 300rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
 }
-.home .swiper_wrap .swiper_btdz.data-v-57280228 {
-  position: absolute;
-  left: 40rpx;
-  bottom: 190rpx;
+.home .swiper_wrap .swiper-buts .swiper-but.data-v-57280228 {
+  width: 200rpx;
+  height: 145rpx;
   z-index: 2;
-  width: 149rpx;
-  height: 158rpx;
-  background-image: url("https://oss.zhrct.com/hdres/tree/zybh-btdz.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
-.home .swiper_wrap .swiper_stly.data-v-57280228 {
-  position: absolute;
-  right: 20rpx;
-  bottom: 160rpx;
+.home .swiper_wrap .swiper-buts .swiper_ywzs.data-v-57280228 {
+  background-image: url("https://oss.zhrct.com/hdres/tree/ywzs.png?1");
+}
+.home .swiper_wrap .swiper-buts .swiper_zybh.data-v-57280228 {
+  background-image: url("https://oss.zhrct.com/hdres/tree/zybh.png?1");
+}
+.home .swiper_wrap .swiper-buts .swiper_stly.data-v-57280228 {
+  background-image: url("https://oss.zhrct.com/hdres/tree/stly.png?1");
+}
+.home .swiper_wrap .swiper-buts .swiper_btdz.data-v-57280228 {
   z-index: 2;
-  width: 232rpx;
-  height: 169rpx;
-  background-image: url("https://oss.zhrct.com/hdres/tree/stly.png");
+  width: 581rpx;
+  height: 147rpx;
+  background-image: url("https://oss.zhrct.com/hdres/tree/btdz.png");
+  margin: auto;
+  margin-bottom: 30rpx;
 }
 .home .swiper_wrap .swiper_text.data-v-57280228 {
   position: absolute;
@@ -123,23 +132,27 @@
 }
 .home .swiper_wrap .swiper_text1.data-v-57280228 {
   left: 50%;
-  bottom: 320rpx;
+  bottom: 420rpx;
   -webkit-transform: translateX(-50%);
           transform: translateX(-50%);
 }
 .home .swiper_wrap .swiper_text2.data-v-57280228 {
-  right: 20rpx;
-  bottom: 110rpx;
+  left: 50rpx;
+  bottom: 250rpx;
 }
 .home .swiper_wrap .swiper_text3.data-v-57280228 {
-  left: 40rpx;
-  bottom: 140rpx;
+  left: 280rpx;
+  bottom: 250rpx;
 }
 .home .swiper_wrap .swiper_text4.data-v-57280228 {
+  left: 530rpx;
+  bottom: 250rpx;
+}
+.home .swiper_wrap .swiper_text5.data-v-57280228 {
   right: 90rpx;
   top: 350rpx;
 }
-.home .swiper_wrap .swiper_text5.data-v-57280228 {
+.home .swiper_wrap .swiper_text6.data-v-57280228 {
   right: 20rpx;
   top: 350rpx;
 }

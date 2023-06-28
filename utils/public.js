@@ -54,9 +54,61 @@ function getDistance(lat1, lng1, lat2, lng2) {
 		return 0;
 	}
 }
+//获取时分秒
+function getTime(type){
+	var date = new Date(); //获取当前时间
+	var year = date.getFullYear(); //获取当前年份
+	var month = date.getMonth() + 1; //获取当前月份
+	var day = date.getDate(); //获取当前日期
+	var hour = date.getHours(); //获取当前小时
+	var minute = date.getMinutes(); //获取当前分钟
+	var second = date.getSeconds(); //获取当前秒钟
+	switch (type) {
+		case 'year':
+			return year
+			break;
+		case 'month':
+			return year+'-'+month
+			break;
+		case 'day':
+			return year+'-'+month+'-'+day
+			break;
+		case 'hour':
+			return hour
+			break;
+		case 'minute':
+		    if(minute<10){
+				return hour+':0'+minute
+			}else{
+				return hour+':'+minute
+			}
+			
+			break;
+		case 'second':
+			if(minute<10){
+				if(second<10){
+					return hour+':0'+minute+':0'+second
+				}else{
+					return hour+':0'+minute+':'+second
+				}
+				
+			}else{
+				if(second<10){
+					return hour+':'+minute+':0'+second
+				}else{
+					return hour+':'+minute+':'+second
+				}
+			}
+			
+			break;
+		default:
+			break;
+	}
+}
 export default {
 	goOut,
 	setLocation,
 	getSetting,
-	getDistance
+	getDistance,
+	getTime
 } //导出

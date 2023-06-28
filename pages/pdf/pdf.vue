@@ -86,17 +86,18 @@
 	.science_wrap {
 		height: 100vh;
 		width: 750rpx;
-		background-color: #000;
+		background-color: rgb(149, 149, 149);
 		.show_image{
 			width: 750rpx;
 			height: 100vh;
+			background-position: center;
 			background-repeat: no-repeat;
 			background-size: 100% auto;
 		}
 		.buts{
 			position: fixed;
 			left: 0px;
-			bottom: 80rpx;
+			bottom: 50rpx;
 			width: 750rpx;
 			padding: 0px 100rpx;
 			display: flex;
@@ -110,6 +111,7 @@
 				border: 1px solid #fff;
 				color: #fff;
 				border-radius: 40rpx;
+				background-color: #2ba245;
 			}
 		}
 	}

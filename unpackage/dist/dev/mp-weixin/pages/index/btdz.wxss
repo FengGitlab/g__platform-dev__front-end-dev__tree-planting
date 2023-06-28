@@ -24,54 +24,53 @@
 /* 垂直间距 */
 /* 透明度 */
 /* 文章场景相关 */
-.jzjs .my_back.data-v-59da78fe {
-  position: absolute;
-  left: 20rpx;
-  top: 95rpx;
+.home .swiper_wrap.data-v-c0a9d384 {
+  position: relative;
 }
-.jzjs .topback.data-v-59da78fe {
+.home .swiper_wrap .swiper_image.data-v-c0a9d384 {
   width: 100%;
+  height: 290rpx;
+  background-image: url("https://oss.zhrct.com/hdres/tree/btdz.jpg?1");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% auto;
 }
-.jzjs .jzjs_body.data-v-59da78fe {
-  width: 100%;
-  background: #fff;
-  padding: 50rpx 40rpx;
-  justify-content: space-between;
-  border-top-left-radius: 70rpx;
-  border-top-right-radius: 70rpx;
+.home .box2.data-v-c0a9d384 {
   position: absolute;
   left: 0;
-  top: 333rpx;
+  top: 290rpx;
+  width: 100%;
+  padding-bottom: 120rpx;
 }
-.jzjs .jzjs_body .title.data-v-59da78fe {
-  font-size: 56rpx;
-  font-weight: bold;
+.home .box2 .select_box.data-v-c0a9d384 {
+  background: #fff;
+  padding: 50rpx 40rpx;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.home .box2 .select_box .se_item.data-v-c0a9d384 {
+  width: 25%;
+  margin-bottom: 20rpx;
+  font-size: 14px;
+  flex-direction: column;
   text-align: center;
-  margin-bottom: 40rpx;
 }
-.jzjs .jzjs_body .text_item.data-v-59da78fe {
-  position: relative;
-  background: #f6f6f6;
-  padding: 30rpx;
-  border-radius: 20rpx;
-  margin-bottom: 26rpx;
+.home .box2 .select_box .se_item image.data-v-c0a9d384 {
+  width: 88rpx;
+  height: 88rpx;
+  margin-bottom: 20rpx;
 }
-.jzjs .jzjs_body .text_item .topbox .stitle.data-v-59da78fe {
+.home .box2 .list_wrap.data-v-c0a9d384 {
+  padding: 40rpx;
+}
+.home .box2 .list_wrap .t_top.data-v-c0a9d384 {
+  font-size: 24rpx;
+  color: #666;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+.home .box2 .list_wrap .t_top .b_t.data-v-c0a9d384 {
+  font-size: 40rpx;
   font-weight: bold;
-  font-size: 38rpx;
-  margin-bottom: 40rpx;
-}
-.jzjs .jzjs_body .text_item .topbox .num.data-v-59da78fe {
-  font-size: 100rpx;
-  font-weight: bold;
-  color: #e7e7e7;
-  font-family: Oswald;
-  position: absolute;
-  right: 30rpx;
-  top: -4rpx;
-}
-.jzjs .jzjs_body .text_item .stext.data-v-59da78fe {
-  text-align: justify;
-  line-height: 44rpx;
 }
 

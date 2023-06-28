@@ -8,19 +8,19 @@
 			<view class="select_box my_flex">
 				<view class="se_item my_flex" @click="goTab('attractions','景点')">
 					<image src="https://oss.zhrct.com/hdres/tree/jdjs.png" ></image>
-					<text>景点介绍</text>
+					<text>绿美风光</text>
 				</view>
 				<view class="se_item my_flex" @click="goTab('attractions','导航')">
 					<image src="https://oss.zhrct.com/hdres/tree/cddh.png" ></image>
-					<text>场地导航</text>
+					<text>红色游径</text>
 				</view>
 				<view class="se_item my_flex" @click="goPage(2)">
 					<image src="https://oss.zhrct.com/hdres/tree/ltdk.png" ></image>
-					<text>旅途打卡</text>
+					<text>生态游径</text>
 				</view>
 				<view class="se_item my_flex" @click="goPage(0)">
 					<image src="https://oss.zhrct.com/hdres/tree/wmtc.png" ></image>
-					<text>文明倡议</text>
+					<text>旅途路线</text>
 				</view>
 			</view>
 			<view class="list_wrap">
@@ -74,7 +74,7 @@
 			goPage(n) {
 				if (n == 0) {
 					uni.navigateTo({
-						url: "/pages/public/public?title=文明倡议&type=civilization"
+						url: "/pages/public/public?title=旅途路线&type=civilization"
 					})
 				} else if (n == 2) {
 					uni.navigateTo({

@@ -9,7 +9,7 @@
             "list": [
                 {
                     "name": "",
-                    "pathName": "pages/index/index",
+                    "pathName": "pages/index/btdz",
                     "query": "",
                     "launchMode": "default",
                     "scene": null
@@ -23,14 +23,14 @@
                 },
                 {
                     "name": "",
-                    "pathName": "pages/pdf/pdf",
-                    "query": "",
+                    "pathName": "pages/map/clock/clock",
+                    "query": "id=1",
                     "launchMode": "default",
                     "scene": null
                 },
                 {
                     "name": "",
-                    "pathName": "pages/index/ywzs",
+                    "pathName": "pages/index/index",
                     "query": "",
                     "launchMode": "default",
                     "scene": null

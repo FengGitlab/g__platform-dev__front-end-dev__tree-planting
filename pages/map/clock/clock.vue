@@ -6,10 +6,21 @@
 			</view> 
 		</view>
 		<view class="text-content">
-			<textarea class="text_area" auto-height v-model="description" :maxlength="-1" style="min-height:200rpx;" />
+			评分 <view class="t-stars">
+				<view class="star" v-for="n in 5" :key="n" :style="{backgroundImage: n < points?'url(https://oss.zhrct.com/hdres/tree/star.png)':''}" @click="setPoints(n)">
+				</view>
+			</view>
 		</view>
 		<view class="f-but" @click="submitComment">
-			打卡
+			<view class="but-text">
+				旅途打卡
+			</view>
+			<view class="but-time">
+				{{time}}
+			</view>
+			<view class="but-day">
+				{{day}}
+			</view>
 		</view>
 	</view>
 </template>
@@ -18,16 +29,26 @@
 	export default {
 		data() {
 			return {
-				description: '服务很好，值得表扬',
+				points: 5,
 				avatarUrl:'https://oss.zhrct.com/hdres/tree/tp.png',
 				upLoadImgPath:'',
 				id:'',
+				time:'',
+				day:''
 			}
 		},
 		onLoad(option) {
-			this.id == option.id
+			this.id = option.id
+			setInterval(()=>{
+				this.time = this.$utils.getTime('second')
+				this.day = this.$utils.getTime('day')
+				console.log(this.day,this.time)
+			},1000)
 		},
 		methods: {
+			setPoints(n){
+				this.points = n+1
+			},
 			onChooseAvatar() {
 				var that = this
 				wx.chooseMedia({
@@ -57,7 +78,7 @@
 				var that = this
 				this.$api.getScenicCheckin({
 					id:this.id,
-					description:this.description,
+					points:this.points,
 					img:this.upLoadImgPath
 				}).then(res => {
 					if(res.data.code == 200 ){
@@ -114,23 +135,48 @@
 		background-color: #fff;
 		padding: 50rpx;
 		margin-bottom: 30rpx;
-		.text_area{
-			border: 1px solid #a3a3a3;
-			border-radius: 10rpx;
-			padding: 20rpx;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		.t-stars{
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			margin-left: 20rpx;
+			.star{
+				width: 74rpx;
+				height: 72rpx;
+				margin-right: 20rpx;
+				background-image: url('https://oss.zhrct.com/hdres/tree/star1.png');
+				background-position: center;
+				background-repeat: no-repeat;
+				background-size: 100%;
+			}
 		}
 	}
 
 	.f-but {
-		width: 80%;
-		height: 100rpx;
+		width: 465rpx;
+		height: 465rpx;
 		border-radius: 50rpx;
-		background-color: #ec695b;
-		text-align: center;
-		line-height: 100rpx;
-		font-size: 16px;
-		color: #fff;
-		font-weight: 600;
 		margin: auto;
+		background-image: url('https://oss.zhrct.com/hdres/tree/round.png');
+		background-position: center;
+		background-repeat: no-repeat;
+		background-size: 100%;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		color: #fff;
+		.but-text{
+			font-size: 14px;
+		}
+		.but-time{
+			font-size: 16px;
+		}
+		.but-day{
+			font-size: 12px;
+		}
 	}
 </style>

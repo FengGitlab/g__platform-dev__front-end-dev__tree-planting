@@ -47,6 +47,9 @@
 						case 'zy':
 							this.getZyList()
 							break;
+						case 'btdz':
+							this.getBtdzList()
+							break;
 						default:
 							break;
 					}
@@ -93,10 +96,30 @@
 				getZyList() {
 					var that = this
 					let params = {
-						num: 3,
+						limit: 3,
 						page: that.pageIndex
 					}
 					that.$api.myPublicList('famous_tree',params).then(res =>{
+						var list = res.data.data.list
+						// 获取活动列表
+						that.newsList= that.newsList.concat(list)
+						that.isNoData = (that.newsList.length <= 0);
+						if (that.pageIndex >= res.data.data.total) {
+							this.status = 'nomore'
+						} else {
+							this.status = 'more'
+						}
+					})
+				},
+				// 获取百团大战列表
+				getBtdzList(){
+					var that = this
+					let params = {
+						limit: 20,
+						page: that.pageIndex,
+						catid: '38'
+					}
+					that.$api.myPublicList('baituandazhan',params).then(res =>{
 						var list = res.data.data.list
 						// 获取活动列表
 						that.newsList= that.newsList.concat(list)
@@ -126,6 +149,17 @@
 								})
 								break;
 							case 'zy':
+								if (item.link) {
+									uni.navigateTo({
+										url: '/pages/h5/h5?link=' + item.link
+									})
+								} else {
+									uni.navigateTo({
+										url: '/pages/public/content/content?type=famous_tree&id=' + item.id + '&title='+item.title
+									})
+								}
+								break;
+							case 'btdz':
 								if (item.link) {
 									uni.navigateTo({
 										url: '/pages/h5/h5?link=' + item.link

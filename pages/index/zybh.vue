@@ -6,9 +6,9 @@
 		</view>
 		<view class="box2">
 			<view class="select_box my_flex">
-				<view class="se_item my_flex" @click="goPage('古树介绍','famous_tree')">
+				<view class="se_item my_flex" @click="goPage('古树名木','famous_tree')">
 					<image src="https://oss.zhrct.com/hdres/tree/gsjs.png" ></image>
-					<text>古树介绍</text>
+					<text>古树名木</text>
 				</view>
 				<view class="se_item my_flex" @click="goPage('自然保护地','natural')">
 					<image src="https://oss.zhrct.com/hdres/tree/zrbhd.png" ></image>
@@ -26,7 +26,7 @@
 			<view class="list_wrap">
 				<view class="my_flex t_top">
 					<view>
-						<view class="b_t">自然资源</view>
+						<view class="b_t">野生动植物</view>
 					</view>
 					<view @click="goTab">更多+</view>
 				</view>
@@ -68,7 +68,7 @@
 			},
 			goTab(path) {
 				uni.navigateTo({
-					url: "/pages/public/public?title=古树介绍&type=famous_tree"
+					url: "/pages/public/public?title=古树名木&type=famous_tree"
 				})
 			},
 			goPage(title,type) {
@@ -96,7 +96,7 @@
 			.swiper_image {
 				width: 100%;
 				height: 290rpx;
-				background-image: url('https://oss.zhrct.com/hdres/tree/zybh.jpg');
+				background-image: url('https://oss.zhrct.com/hdres/tree/zybh.jpg?1');
 				background-position: center;
 				background-repeat: no-repeat;
 				background-size: 100% auto;
