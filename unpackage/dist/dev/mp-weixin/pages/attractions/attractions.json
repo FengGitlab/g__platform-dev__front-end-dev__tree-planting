@@ -1,5 +1,5 @@
 {
-  "navigationBarTitleText": "景点介绍",
+  "navigationBarTitleText": "植树基地",
   "enablePullDownRefresh": false,
   "usingComponents": {
     "uni-load-more": "/uni_modules/uni-load-more/components/uni-load-more/uni-load-more"

@@ -1,13 +1,18 @@
 <template>
 	<view class="ac">
 		<view>
-			<view class="in_litem my_flex" :style="{justifyContent: type == '导航'?'space-between':''}" v-for="(item,index) in newsList" :key="index" @click="subBtn(item.id)">
+			<view class="my_flex nav">
+				<view @click="tapClick(index,item)" v-for="(item,index) in allItem" :key="index"
+					:class="[tabIndex == index ? 'active': '']">
+					{{item.title}}
+				</view>
+			</view>
+			<view class="in_litem my_flex" :style="{justifyContent:'space-between'}" v-for="(item,index) in newsList" :key="index" @click="subBtn(item.id)">
 				<image :src="item.thumb?item.thumb:'https://oss.zhrct.com/hdres/tree/emptyimg.png'" mode="aspectFill"></image>
 				<view class="in_info">
 					<view class="title ov2">{{item.title}}</view>
-					<view class="time">{{item.address}}</view>
 				</view>
-				<view v-if="type == '导航'" class="in_but" @click.stop="$utils.setLocation(item)" >
+				<view class="in_but" @click.stop="$utils.setLocation(item)" >
 					导航
 				</view>
 			</view>
@@ -30,9 +35,15 @@
 					contentnomore: '没有更多'
 				},
 				pageIndex: 1,
+				tabIndex:0,
 				isNoData: false,
+				typeId:'',
+				allItem: [{
+					id: 0,
+					title: '全部'
+				}],
 				type:'',
-				newsList: []
+				newsList: [],
 			};
 		},
 		onLoad(e) {
@@ -47,7 +58,11 @@
 					title:'红色游径'
 				})
 			}
-			this.getActivityList()
+			this.GetAreaTypeList()
+			this.GetMapPoint()
+		},
+		onReachBottom() {
+			this.moreNews()
 		},
 		methods: {
 			subBtn(id) {
@@ -55,22 +70,42 @@
 					url: "/pages/attractions/content/content?id=" + id
 				})
 			},
-			// 活动列表
-			getActivityList() {
-				uni.showLoading({
-					title: '加载中'
-				});
-				var that = this
-				let params = {
-					limit: 20,
-					page: this.pageIndex
+			// 切换子菜单
+			tapClick(index, item) {
+				this.pageList = []
+				this.tabIndex = index
+				this.typeId = item.id
+				this.GetMapPoint()
+			},
+			// 加载更多
+			moreNews() {
+				if (this.status == 'nomore') {
+					return false
 				}
-				this.$api.getScenicList(params).then(res => {
+				this.pageIndex++
+				this.myPublicList()
+			},
+			// 植树类别
+			GetAreaTypeList() {
+				var that = this
+				that.$api.getTreeMapTypes().then(res => {
+					if (res.data.code == 200) {
+						this.allItem = this.allItem.concat(res.data.data)
+					}
+				})
+			},
+			// 获取点位
+			GetMapPoint() {
+				var that = this
+				var params = {
+					zone_id: 0,
+					type_id: this.typeId,
+				}
+				this.$api.getTreeMapList(params).then(res => {
 					var list = res.data.data.list
-					that.isNoData = (list.length <= 0);
-					this.pageIndex++
 					// 获取活动列表
-					that.newsList= that.newsList.concat(list)
+					that.newsList = that.newsList.concat(list)
+					that.isNoData = (that.newsList.length <= 0);
 					if (that.pageIndex >= res.data.data.total) {
 						this.status = 'nomore'
 					} else {
@@ -78,36 +113,46 @@
 					}
 					uni.hideLoading()
 				})
-			}
+			},
 		}
 	}
 </script>
 
 <style lang="scss" scoped>
 	.ac {
-		padding: 40rpx;
+		height: 100vh;
+		.nav {
+			justify-content: space-between;
+			margin-bottom: 30rpx;
+		}
 		.in_litem {
+			width: 670rpx;
 			background: #fff;
 			padding: 20rpx;
 			align-items: center;
-			flex-wrap: wrap;
+			margin: 0px auto;
 			margin-bottom: 20rpx;
 			border-radius: 12rpx;
+			
 			image {
-				width: 670rpx;
-				height: 400rpx;
+				min-width: 210rpx;
+				width: 210rpx;
+				height: 140rpx;
 				object-fit: cover;
-				margin-bottom: 20rpx;
+				margin-right: 20rpx;
 			}
+			
 			.title {
 				margin-bottom: 16rpx;
 			}
+			
 			.time {
 				font-size: 24rpx;
 				color: #999;
 			}
-			.in_info{
-				min-width: calc(100% - 350rpx);
+			
+			.in_info {
+				width: calc(100% - 350rpx);
 				height: 100%;
 			}
 			.in_but{

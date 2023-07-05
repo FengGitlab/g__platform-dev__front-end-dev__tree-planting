@@ -7,7 +7,9 @@
     "pages/index/stly",
     "pages/index/btdz",
     "pages/index/zybh",
+    "pages/index/twoIndex",
     "pages/science/science",
+    "pages/ptrees/duty/duty",
     "pages/activity/details/details",
     "pages/activity/my/my",
     "pages/activity/application/application",
@@ -25,7 +27,9 @@
     "pages/activity/verifier/verifier",
     "pages/h5/h5",
     "pages/pdf/pdf",
-    "pages/user/grzl/grzl"
+    "pages/user/grzl/grzl",
+    "pages/btdz/public",
+    "pages/say/say"
   ],
   "subPackages": [],
   "window": {

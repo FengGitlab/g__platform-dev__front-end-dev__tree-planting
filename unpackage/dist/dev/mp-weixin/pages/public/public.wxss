@@ -26,8 +26,6 @@
 /* 文章场景相关 */
 .science_wrap.data-v-e1a4b4b4 {
   height: 100vh;
-  display: flex;
-  flex-direction: column;
 }
 .science_wrap .nav.data-v-e1a4b4b4 {
   justify-content: space-between;

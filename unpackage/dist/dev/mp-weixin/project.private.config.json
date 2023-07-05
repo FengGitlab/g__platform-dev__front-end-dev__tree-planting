@@ -16,15 +16,15 @@
                 },
                 {
                     "name": "",
-                    "pathName": "pages/user/user",
+                    "pathName": "pages/btdz/public",
                     "query": "",
                     "launchMode": "default",
                     "scene": null
                 },
                 {
                     "name": "",
-                    "pathName": "pages/map/clock/clock",
-                    "query": "id=1",
+                    "pathName": "pages/ptrees/duty/duty",
+                    "query": "",
                     "launchMode": "default",
                     "scene": null
                 },

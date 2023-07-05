@@ -4,6 +4,14 @@ export default {
 	wxAppLogin(params) {
 		return how('/api/index/mp_login', params, "get")
 	},
+	// 栏目列表
+	getCatsList(params) {
+		return how('/api/cats/list', params, "get")
+	},
+	// 责任介绍
+	getIntroduce(params) {
+		return how('/api/jinzexingshi/list', params, "get")
+	},
 	// 活动列表
 	getActivityList(params) {
 		return how('/api/activity/list', params, "get")
@@ -119,5 +127,9 @@ export default {
 	// 野生动物分类
 	getAnimalType(params){
 		return how('/api/animal/types', params, "get")
+	},
+	// 百团大战区域
+	getBtdzAreas(params){
+		return how('/api/baituandazhan/areas', params, "get")
 	},
 }

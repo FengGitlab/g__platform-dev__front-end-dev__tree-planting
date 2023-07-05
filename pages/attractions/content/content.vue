@@ -18,9 +18,6 @@
 			</view>
 		</view>
 		<view class="c_box">
-			<view class="c-de">
-				{{article.description}}
-			</view>
 			<view class="c_in" v-html="newcontent">
 			</view>
 		</view>
@@ -40,16 +37,16 @@
 			};
 		},
 		onLoad(p) {
-			this.getScenicDetail(p.id)
+			this.GetPointInfo(p.id)
 		},
 		methods: {
-			//景点详情
-			getScenicDetail(id) {
+			//植树基地详情
+			GetPointInfo(id) {
 				uni.showLoading({
 					title: '加载中'
 				})
 				var that = this
-				this.$api.getScenicDetail({
+				this.$api.getTreeMapDetail({
 					id
 				}).then(res => {
 					console.log('详情', res)
@@ -114,12 +111,6 @@
 		.c_box{
 			width: 750rpx;
 			overflow: auto;
-		}
-		.c-de {
-			margin-bottom: 30rpx;
-			padding: 50rpx;
-			color: #7a7a7a;
-			background-color: #fff;
 		}
 
 		.c_in {

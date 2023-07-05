@@ -45,6 +45,11 @@
 				this.$api.getActivityDetail({id}).then(res => {
 					that.article = res.data.data
 					that.newcontent = that.article.introduce
+					? that.article.introduce.replace(
+						/\<img/gi,
+						'<img style="max-width:100%;height:auto;margin:10px auto; " class="so-img" '
+					  )
+					: that.article.introduce;
 					uni.hideLoading()
 				})
 			},

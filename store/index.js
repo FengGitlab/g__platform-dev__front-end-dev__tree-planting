@@ -5,17 +5,25 @@ Vue.use(Vuex)
 
 const store = new Vuex.Store({
 	state: {
-		access_token: uni.getStorageSync('access_token') || null
+		access_token: uni.getStorageSync('access_token') || null,
+		cats_info:uni.getStorageSync('cats_info') || null
 	},
 	mutations: {
 		setAccessToken(state, val) {
 			uni.setStorageSync('access_token', val)
 			state.access_token = val
-		}
+		},
+		setCatsInfo(state, val) {
+			uni.setStorageSync('cats_info', val)
+			state.cats_info = val
+		},
 	},
 	actions: {
 		setAccessToken({commit}, val){
 			commit('setAccessToken', val)
+		},
+		setCatsInfo({commit}, val){
+			commit('setCatsInfo', val)
 		}
 	}
 })

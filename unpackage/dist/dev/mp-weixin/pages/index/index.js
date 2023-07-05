@@ -111,7 +111,7 @@ var components
 try {
   components = {
     uniNoticeBar: function() {
-      return __webpack_require__.e(/*! import() | uni_modules/uni-notice-bar/components/uni-notice-bar/uni-notice-bar */ "uni_modules/uni-notice-bar/components/uni-notice-bar/uni-notice-bar").then(__webpack_require__.bind(null, /*! @/uni_modules/uni-notice-bar/components/uni-notice-bar/uni-notice-bar.vue */ 228))
+      return __webpack_require__.e(/*! import() | uni_modules/uni-notice-bar/components/uni-notice-bar/uni-notice-bar */ "uni_modules/uni-notice-bar/components/uni-notice-bar/uni-notice-bar").then(__webpack_require__.bind(null, /*! @/uni_modules/uni-notice-bar/components/uni-notice-bar/uni-notice-bar.vue */ 260))
     }
   }
 } catch (e) {
@@ -166,98 +166,77 @@ __webpack_require__.r(__webpack_exports__);
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
-/* WEBPACK VAR INJECTION */(function(uni) {Object.defineProperty(exports, "__esModule", { value: true });exports.default = void 0; //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-var _default =
-{
-  data: function data() {
-    return {
-      showText: 1,
-      showMb: false,
-      current: 0,
-      prompt: '',
-      barText: '' };
+/* WEBPACK VAR INJECTION */(function(uni) {Object.defineProperty(exports, "__esModule", { value: true });exports.default = void 0;
 
-  },
-  onLoad: function onLoad() {
-    this.myPublicList();
-  },
-  methods: {
-    myPublicList: function myPublicList() {var _this = this;
-      var params = {
-        num: 20,
-        page: 1 };
 
-      this.$api.myPublicList('notification', params).then(function (res) {
-        console.log('eeeeee', res);
-        _this.barText = res.data.data.list[0] ? res.data.data.list[0].description : '';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+var _index = _interopRequireDefault(__webpack_require__(/*! @/store/index.js */ 14));function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };} //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+var _default = { data: function data() {return { showText: 1, showMb: false, current: 0, prompt: '', barText: '', butList: [] };}, onLoad: function onLoad() {this.myPublicList();this.getCatsList();}, methods: { myPublicList: function myPublicList() {var _this = this;var params = { limit: 20, page: 1 };this.$api.myPublicList('notification', params).then(function (res) {_this.barText = res.data.data.list[0] ? res.data.data.list[0].description : '';});}, getCatsList: function getCatsList() {var _this2 = this;var params = { limit: 20, page: 1 };
+
+      this.$api.getCatsList(params).then(function (res) {
+        console.log('but', res);
+        _this2.butList = res.data.data;
       });
     },
-    //介绍下一个
-    nextBg: function nextBg() {
-      switch (this.showText) {
-        case 1:
-          this.prompt = '共筑理想家园';
-          break;
-        case 2:
-          this.prompt = '一起爱绿护绿植绿';
-          break;
-        case 3:
-          this.prompt = '珠海“世外桃源”';
-          break;
-        case 4:
-          this.prompt = '点击立即开启尽责之旅';
-          break;
-        case 5:
-          this.prompt = '查看个人成就及相关资料';
-          break;
-        default:
-          break;}
+    goTwo: function goTwo(item) {
+      _index.default.commit('setCatsInfo', item);
+      uni.navigateTo({
+        url: "/pages/index/twoIndex" });
 
-      if (this.showText == 6) {
-        this.showMb = false;
-        this.showText = 1;
-      } else {
-        this.showText++;
-      }
-    },
-    //打开幕布
-    openMb: function openMb() {
-      this.showMb = true;
-      this.prompt = '我们的作战路线';
     },
     goTo: function goTo(n) {
       switch (n) {
@@ -268,27 +247,12 @@ var _default =
           break;
         case 2:
           uni.navigateTo({
-            url: "/pages/index/zybh" });
+            url: "/pages/say/say" });
 
           break;
         case 3:
           uni.navigateTo({
-            url: "/pages/index/ywzs" });
-
-          break;
-        case 4:
-          uni.navigateTo({
-            url: "/pages/index/stly" });
-
-          break;
-        case 5:
-          uni.navigateTo({
             url: "/pages/activity/activity" });
-
-          break;
-        case 6:
-          uni.navigateTo({
-            url: "/pages/user/user" });
 
           break;
         default:

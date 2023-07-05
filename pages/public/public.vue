@@ -91,7 +91,11 @@
 				this.pageList = []
 				this.tabIndex = index
 				this.typeId = item.id
-				this.myPublicList()
+				if(this.type != 'map'){
+					this.GetMapPoint()
+				}else{
+					this.myPublicList()
+				}
 			},
 			// 古树名木分类
 			getTreeType() {
@@ -164,9 +168,6 @@
 <style lang="scss" scoped>
 	.science_wrap {
 		height: 100vh;
-		display: flex;
-		flex-direction: column;
-
 		.nav {
 			justify-content: space-between;
 			margin-bottom: 30rpx;

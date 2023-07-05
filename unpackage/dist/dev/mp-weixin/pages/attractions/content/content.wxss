@@ -59,12 +59,6 @@
   width: 750rpx;
   overflow: auto;
 }
-.content_wrap .c-de.data-v-54a3d0d7 {
-  margin-bottom: 30rpx;
-  padding: 50rpx;
-  color: #7a7a7a;
-  background-color: #fff;
-}
 .content_wrap .c_in.data-v-54a3d0d7 {
   padding: 50rpx;
   background-color: #fff;

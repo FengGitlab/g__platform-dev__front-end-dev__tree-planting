@@ -49,6 +49,13 @@
 				"enablePullDownRefresh": false
 			}
 
+		},{
+			"path": "pages/index/twoIndex",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+
 		}, {
 			"path": "pages/science/science",
 			"style": {
@@ -56,7 +63,14 @@
 				"enablePullDownRefresh": false
 			}
 
-		}, {
+		},{
+			"path": "pages/ptrees/duty/duty",
+			"style": {
+				"navigationBarTitleText": "尽责形式",
+				"enablePullDownRefresh": false
+			}
+
+		},  {
 			"path": "pages/activity/details/details",
 			"style": {
 				"navigationBarTitleText": "尽责活动",
@@ -136,14 +150,14 @@
 		},{
 			"path": "pages/attractions/attractions",
 			"style": {
-				"navigationBarTitleText": "景点介绍",
+				"navigationBarTitleText": "植树基地",
 				"enablePullDownRefresh": false
 			}
 
 		}, {
 			"path": "pages/attractions/content/content",
 			"style": {
-				"navigationBarTitleText": "景点详情",
+				"navigationBarTitleText": "植树基地详情",
 				"enablePullDownRefresh": false
 			}
 
@@ -179,6 +193,20 @@
 			"path": "pages/user/grzl/grzl",
 			"style": {
 				"navigationBarTitleText": "个人资料",
+				"enablePullDownRefresh": false
+			}
+
+		},{
+			"path": "pages/btdz/public",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+
+		},{
+			"path": "pages/say/say",
+			"style": {
+				"navigationBarTitleText": "大家说",
 				"enablePullDownRefresh": false
 			}
 
