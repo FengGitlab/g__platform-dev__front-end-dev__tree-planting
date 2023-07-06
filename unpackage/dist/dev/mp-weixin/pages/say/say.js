@@ -156,6 +156,8 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
 var _default =
 {
   data: function data() {
@@ -166,7 +168,7 @@ var _default =
       id: '',
       time: '',
       day: '',
-      rChange: 1,
+      rChange: 0,
       sayText: '' };
 
   },
@@ -174,11 +176,9 @@ var _default =
 
   },
   methods: {
-    setPoints: function setPoints(n) {
-      this.points = n + 1;
-    },
-    bindTextAreaBlur: function bindTextAreaBlur(e) {
-      this.sayText = e.detail.value;
+    setCheng: function setCheng(e) {
+      console.log(e);
+      this.rChange = e.detail.value;
     },
     onChooseAvatar: function onChooseAvatar() {
       var that = this;
@@ -203,7 +203,26 @@ var _default =
 
         } });
 
+    },
+    djsSubmit: function djsSubmit() {var _this = this;
+      if (this.upLoadImgPath == '') {
+        uni.showToast({
+          mask: true,
+          icon: "none",
+          title: '请完善报名信息' });
 
+        return;
+      }
+      this.$api.djsSubmit({ type: this.rChange, thumb: this.upLoadImgPath, description: this.sayText ? this.sayText : '' }).then(function (res) {
+        uni.showToast({
+          mask: true,
+          icon: "none",
+          title: _this.rChange == 0 ? '点赞成功！' : '曝光成功！' });
+
+        uni.reLaunch({
+          url: "/pages/say/zzt" });
+
+      });
     } } };exports.default = _default;
 /* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 1)["default"]))
 

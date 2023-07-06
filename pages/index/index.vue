@@ -73,8 +73,10 @@
 			goTo(n){
 				switch (n) {
 					case 1:
-						uni.navigateTo({
-							url: "/pages/index/btdz"
+						uni.showToast({
+							mask: true,
+							icon: "none",
+							title: '正在开发中，尽请期待'
 						})
 						break
 					case 2:

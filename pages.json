@@ -210,6 +210,13 @@
 				"enablePullDownRefresh": false
 			}
 
+		},{
+			"path": "pages/say/zzt",
+			"style": {
+				"navigationBarTitleText": "大家说",
+				"enablePullDownRefresh": false
+			}
+
 		}
 	],
 	"globalStyle": {
@@ -218,5 +225,12 @@
 		"navigationBarBackgroundColor": "#F8F8F8",
 		"backgroundColor": "#F8F8F8"
 	},
-	"uniIdRouter": {}
+	"uniIdRouter": {},
+	"easycom": {
+	    "autoscan": true,
+	    "custom": {
+	      "qiun-data-charts": "@/uni_modules/qiun-data-charts/components/qiun-data-charts/qiun-data-charts.vue"
+	    }
+	  }
+
 }

@@ -6,17 +6,19 @@
 			</view>
 		</view>
 		<view class="r-box">
-			<label class="radio">
-				<radio :value="1" :checked="rChange == 1?'true':''" />点赞
-			</label>
-			<label class="radio">
-				<radio :value="2" :checked="rChange == 2?'true':''" />曝光
-			</label>
+			<radio-group @change="setCheng">
+				<label class="radio">
+					<radio :value="0" :checked="rChange == 0?'true':''" />点赞
+				</label>
+				<label class="radio">
+					<radio :value="1" :checked="rChange == 1?'true':''" />曝光
+				</label>
+			</radio-group>
 		</view>
 		<view class="t-box" v-if="rChange == 2">
-			<textarea class="t-text" @blur="bindTextAreaBlur" auto-height placeholder="请输入曝光语" />
+			<textarea class="t-text" v-model="sayText" auto-height placeholder="请输入曝光语" />
 		</view>
-		<view class="sub_btn">
+		<view class="sub_btn" @click="djsSubmit">
 			提交
 		</view>
 	</view>
@@ -32,19 +34,17 @@
 				id: '',
 				time: '',
 				day: '',
-				rChange: 1,
-				sayText:''
+				rChange: 0,
+				sayText: ''
 			}
 		},
 		onLoad() {
 
 		},
 		methods: {
-			setPoints(n) {
-				this.points = n + 1
-			},
-			bindTextAreaBlur(e){
-				this.sayText = e.detail.value
+			setCheng(e) {
+				console.log(e)
+				this.rChange = e.detail.value
 			},
 			onChooseAvatar() {
 				var that = this
@@ -69,8 +69,27 @@
 						});
 					}
 				})
-
 			},
+			djsSubmit(){
+				if(this.upLoadImgPath == ''){
+					uni.showToast({
+						mask: true,
+						icon: "none",
+						title: '请完善报名信息'
+					})
+					return
+				}
+				this.$api.djsSubmit({type:this.rChange,thumb:this.upLoadImgPath,description:this.sayText?this.sayText:''}).then(res=>{
+					uni.showToast({
+						mask: true,
+						icon: "none",
+						title: this.rChange==0?'点赞成功！':'曝光成功！'
+					})
+					uni.reLaunch({
+						url: "/pages/say/zzt"
+					})
+				})
+			}
 
 		}
 	}
@@ -79,7 +98,7 @@
 <style lang="scss" scoped>
 	.dk-image {
 		width: 750rpx;
-		height: 420rpx;
+		height: 460rpx;
 		display: flex;
 		justify-content: center;
 		align-items: center;
@@ -99,25 +118,30 @@
 			}
 		}
 	}
-	.r-box{
+
+	.r-box {
 		width: 100%;
 		margin: 30rpx 0px;
 		padding: 30rpx;
 		background-color: #fff;
-		.radio{
+
+		.radio {
 			margin-right: 30rpx;
 		}
 	}
-	.t-box{
+
+	.t-box {
 		width: 100%;
 		background-color: #fff;
 		padding: 30rpx;
-		.t-text{
+
+		.t-text {
 			width: 100%;
 			min-height: 100rpx;
 		}
 	}
-	.sub_btn{
+
+	.sub_btn {
 		margin: auto;
 		margin-top: 30rpx;
 		border-radius: 20rpx;
@@ -127,7 +151,7 @@
 		line-height: 100rpx;
 		font-size: 36rpx;
 		font-weight: bold;
-		color:#fff;
+		color: #fff;
 		background-color: #11e311;
 	}
 </style>

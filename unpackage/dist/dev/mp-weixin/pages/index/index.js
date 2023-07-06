@@ -111,7 +111,7 @@ var components
 try {
   components = {
     uniNoticeBar: function() {
-      return __webpack_require__.e(/*! import() | uni_modules/uni-notice-bar/components/uni-notice-bar/uni-notice-bar */ "uni_modules/uni-notice-bar/components/uni-notice-bar/uni-notice-bar").then(__webpack_require__.bind(null, /*! @/uni_modules/uni-notice-bar/components/uni-notice-bar/uni-notice-bar.vue */ 260))
+      return __webpack_require__.e(/*! import() | uni_modules/uni-notice-bar/components/uni-notice-bar/uni-notice-bar */ "uni_modules/uni-notice-bar/components/uni-notice-bar/uni-notice-bar").then(__webpack_require__.bind(null, /*! @/uni_modules/uni-notice-bar/components/uni-notice-bar/uni-notice-bar.vue */ 268))
     }
   }
 } catch (e) {
@@ -241,8 +241,10 @@ var _default = { data: function data() {return { showText: 1, showMb: false, cur
     goTo: function goTo(n) {
       switch (n) {
         case 1:
-          uni.navigateTo({
-            url: "/pages/index/btdz" });
+          uni.showToast({
+            mask: true,
+            icon: "none",
+            title: '正在开发中，尽请期待' });
 
           break;
         case 2:

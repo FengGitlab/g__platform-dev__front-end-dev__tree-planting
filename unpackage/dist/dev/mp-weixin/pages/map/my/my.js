@@ -98,10 +98,10 @@ var components
 try {
   components = {
     auth: function() {
-      return Promise.all(/*! import() | components/auth/auth */[__webpack_require__.e("common/vendor"), __webpack_require__.e("components/auth/auth")]).then(__webpack_require__.bind(null, /*! @/components/auth/auth.vue */ 307))
+      return Promise.all(/*! import() | components/auth/auth */[__webpack_require__.e("common/vendor"), __webpack_require__.e("components/auth/auth")]).then(__webpack_require__.bind(null, /*! @/components/auth/auth.vue */ 315))
     },
     uniLoadMore: function() {
-      return Promise.all(/*! import() | uni_modules/uni-load-more/components/uni-load-more/uni-load-more */[__webpack_require__.e("common/vendor"), __webpack_require__.e("uni_modules/uni-load-more/components/uni-load-more/uni-load-more")]).then(__webpack_require__.bind(null, /*! @/uni_modules/uni-load-more/components/uni-load-more/uni-load-more.vue */ 267))
+      return Promise.all(/*! import() | uni_modules/uni-load-more/components/uni-load-more/uni-load-more */[__webpack_require__.e("common/vendor"), __webpack_require__.e("uni_modules/uni-load-more/components/uni-load-more/uni-load-more")]).then(__webpack_require__.bind(null, /*! @/uni_modules/uni-load-more/components/uni-load-more/uni-load-more.vue */ 275))
     }
   }
 } catch (e) {
@@ -158,7 +158,7 @@ __webpack_require__.r(__webpack_exports__);
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
-/* WEBPACK VAR INJECTION */(function(uni) {Object.defineProperty(exports, "__esModule", { value: true });exports.default = void 0;var tkiQrcode = function tkiQrcode() {Promise.all(/*! require.ensure | components/tki-qrcode/tki-qrcode */[__webpack_require__.e("common/vendor"), __webpack_require__.e("components/tki-qrcode/tki-qrcode")]).then((function () {return resolve(__webpack_require__(/*! ../../../components/tki-qrcode/tki-qrcode.vue */ 314));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var auth = function auth() {Promise.all(/*! require.ensure | components/auth/auth */[__webpack_require__.e("common/vendor"), __webpack_require__.e("components/auth/auth")]).then((function () {return resolve(__webpack_require__(/*! ../../../components/auth/auth.vue */ 307));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var _default =
+/* WEBPACK VAR INJECTION */(function(uni) {Object.defineProperty(exports, "__esModule", { value: true });exports.default = void 0;var tkiQrcode = function tkiQrcode() {Promise.all(/*! require.ensure | components/tki-qrcode/tki-qrcode */[__webpack_require__.e("common/vendor"), __webpack_require__.e("components/tki-qrcode/tki-qrcode")]).then((function () {return resolve(__webpack_require__(/*! ../../../components/tki-qrcode/tki-qrcode.vue */ 322));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var auth = function auth() {Promise.all(/*! require.ensure | components/auth/auth */[__webpack_require__.e("common/vendor"), __webpack_require__.e("components/auth/auth")]).then((function () {return resolve(__webpack_require__(/*! ../../../components/auth/auth.vue */ 315));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var _default =
 
 
 

@@ -1,8 +1,0 @@
-{
-  "navigationBarTitleText": "认种一棵树活动报名",
-  "enablePullDownRefresh": false,
-  "usingComponents": {
-    "auth": "/components/auth/auth",
-    "uni-data-select": "/uni_modules/uni-data-select/components/uni-data-select/uni-data-select"
-  }
-}

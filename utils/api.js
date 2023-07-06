@@ -132,4 +132,12 @@ export default {
 	getBtdzAreas(params){
 		return how('/api/baituandazhan/areas', params, "get")
 	},
+	// 大家说提交数据
+	djsSubmit(params){
+		return how('/api/dajiashuo/submit', params, "post")
+	},
+	// 大家说统计数据
+	getDjsInfo(params){
+		return how('/api/dajiashuo/info', params, "get")
+	},
 }

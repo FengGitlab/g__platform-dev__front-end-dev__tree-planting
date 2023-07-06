@@ -29,7 +29,8 @@
     "pages/pdf/pdf",
     "pages/user/grzl/grzl",
     "pages/btdz/public",
-    "pages/say/say"
+    "pages/say/say",
+    "pages/say/zzt"
   ],
   "subPackages": [],
   "window": {
