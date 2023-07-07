@@ -197,9 +197,7 @@ var _default =
       });
     },
     backHome: function backHome() {
-      uni.switchTab({
-        url: "/pages/index/index" });
-
+      this.$utils.goOut();
     } } };exports.default = _default;
 /* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 1)["default"]))
 

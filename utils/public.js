@@ -35,6 +35,7 @@ function getSetting() {
 		}
 	})
 }
+
 function getDistance(lat1, lng1, lat2, lng2) {
 	if (lat1 > 0 && lng1 > 0 && lat2 > 0 && lng2 > 0) {
 		var radLat1 = lat1 * Math.PI / 180.0;
@@ -55,7 +56,7 @@ function getDistance(lat1, lng1, lat2, lng2) {
 	}
 }
 //获取时分秒
-function getTime(type){
+function getTime(type) {
 	var date = new Date(); //获取当前时间
 	var year = date.getFullYear(); //获取当前年份
 	var month = date.getMonth() + 1; //获取当前月份
@@ -68,47 +69,62 @@ function getTime(type){
 			return year
 			break;
 		case 'month':
-			return year+'-'+month
+			return year + '-' + month
 			break;
 		case 'day':
-			return year+'-'+month+'-'+day
+			return year + '-' + month + '-' + day
 			break;
 		case 'hour':
 			return hour
 			break;
 		case 'minute':
-		    if(minute<10){
-				return hour+':0'+minute
-			}else{
-				return hour+':'+minute
+			if (minute < 10) {
+				return hour + ':0' + minute
+			} else {
+				return hour + ':' + minute
 			}
-			
+
 			break;
 		case 'second':
-			if(minute<10){
-				if(second<10){
-					return hour+':0'+minute+':0'+second
-				}else{
-					return hour+':0'+minute+':'+second
+			if (minute < 10) {
+				if (second < 10) {
+					return hour + ':0' + minute + ':0' + second
+				} else {
+					return hour + ':0' + minute + ':' + second
 				}
-				
-			}else{
-				if(second<10){
-					return hour+':'+minute+':0'+second
-				}else{
-					return hour+':'+minute+':'+second
+
+			} else {
+				if (second < 10) {
+					return hour + ':' + minute + ':0' + second
+				} else {
+					return hour + ':' + minute + ':' + second
 				}
 			}
-			
+
 			break;
 		default:
 			break;
 	}
 }
+//转换字符串里的图片跟文字大小
+function setImgAndText(text) {
+	var newHtml = ''
+	newHtml = text.replace(/(style=)/g, '')
+	newHtml = newHtml ?
+		newHtml.replace(
+			/\<img/gi,
+			'<img style="width:100%;height:auto;margin:10px auto;display:block; " class="so-img" '
+		) :
+		newHtml;
+	console.log(newHtml)
+	return newHtml
+}
+
 export default {
 	goOut,
 	setLocation,
 	getSetting,
 	getDistance,
-	getTime
+	getTime,
+	setImgAndText
 } //导出

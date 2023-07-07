@@ -26,24 +26,39 @@
 			uni.setNavigationBarTitle({
 				title: p.title
 			})
-			this.myPublicDetail(p.type,p.id)
+			this.myPublicDetail(p.type, p.id)
 		},
 		methods: {
 			// 详情
-			myPublicDetail(type,id) {
+			myPublicDetail(type, id) {
 				uni.showLoading({
-					title:'加载中'
+					title: '加载中'
 				})
 				var that = this
-				this.$api.myPublicDetail(type,{id}).then(res => {
-					console.log('详情',res)
+				this.$api.myPublicDetail(type, {
+					id
+				}).then(res => {
+					console.log('详情', res)
 					that.article = res.data.data
-					that.newcontent = that.article.content
-					? that.article.content.replace(
-						/\<img/gi,
-						'<img style="max-width:100%;height:auto;margin:10px auto; " class="so-img" '
-					  )
-					: that.article.content;
+					// var Zz = /(<img\s+.*?style=")(.*?)(".*?>)/g
+					// var newHtml = ''
+					// if (Zz.test(that.article.content)) {
+					// 	newHtml = that.article.content.replace(/(<img\s+.*?style=")(.*?)(".*?>)/g, function(
+					// 		match,
+					// 		p1, p2, p3) {
+					// 		var newStyle = 'width:100%;height:auto;display:block;margin: 10rpx auto;';
+					// 		return p1 + newStyle + p3;
+					// 	});
+					// } else {
+					// 	newHtml = that.article.content ?
+					// 		that.article.content.replace(
+					// 			/\<img/gi,
+					// 			'<img style="width:100%;height:auto;margin:10px auto;display:block; " class="so-img" '
+					// 		) :
+					// 		that.article.content;
+					// }
+					// that.newcontent = that.article.content ? newHtml : that.article.content;
+					that.newcontent = that.newcontent = that.$utils.setImgAndText(that.article.content);
 					// if (that.article.thumb) {
 					// 	that.videoUrl = that.article.thumb
 					// }
@@ -57,35 +72,40 @@
 <style lang="scss" scoped>
 	.content_wrap {
 		padding: 40rpx;
+
 		.detail_video {
 			margin: 20rpx 0;
+
 			video {
 				width: 100%;
 				height: 376rpx;
 			}
 		}
+
 		.title {
 			font-size: 32rpx;
 			margin-bottom: 20rpx;
 		}
+
 		.info {
 			font-size: 24rpx;
 			color: #999;
 		}
+
 		.content {
 			margin: 20rpx 0;
 			color: #999;
+			text-indent:2em;
+
 			p {
-				font-size: 32rpx;
-				color: #999;
+				font-size: 32rpx !important;
 				text-align: justify;
-				line-height: 58rpx;
-				img {
-					max-width: 100%;
-					width: 100%;
-					// height:  auto;
-					margin: 20rpx auto;
-				}
+				text-justify: distribute-all-lines;
+				text-justify: inter-ideograph;
+			}
+
+			span {
+				font-size: 32rpx !important;
 			}
 		}
 	}

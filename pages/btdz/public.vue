@@ -8,7 +8,8 @@
 			<view class="b-left">
 				<view class="l-box a-box">
 				</view>
-				<view class="l-box" v-for="(item,index) in channel" :key="index" :class="tabIndex == index?'c-box':''" @click="tapClick(item,index)">
+				<view class="l-box" v-for="(item,index) in channel" :key="index" :class="tabIndex == index?'c-box':''"
+					@click="tapClick(item,index)">
 					{{item}}
 				</view>
 			</view>
@@ -31,16 +32,16 @@
 			return {
 				tabIndex: 0,
 				pageList: [], //列表子组件集合
-				info:null,
+				info: null,
 				newcontent: null,
 				article: null,
 				channel: [],
 				isNoData: false,
 				pageIndex: 1,
 				typeId: 0,
-				changType:'珠海',
+				changType: '珠海',
 				title: '',
-				catid:'',
+				catid: '',
 			}
 		},
 		components: {
@@ -52,25 +53,25 @@
 		},
 		methods: {
 			// 切换子菜单
-			tapClick(item,index) {
+			tapClick(item, index) {
 				this.tabIndex = index
 				this.changType = item
 				this.myPublicList()
 			},
-			imgShow(){
+			imgShow() {
 				uni.previewImage({
-					urls:[this.info.thumb],
-					success:(res=>{
-					      console.log('接口调用成功',res)
-					    })
+					urls: [this.info.thumb],
+					success: (res => {
+						console.log('接口调用成功', res)
+					})
 				})
 			},
 			getBtdzAreas() {
 				var that = this
 				var params = params = {
-						limit: 20,
-						page: that.pageIndex
-					}
+					limit: 20,
+					page: that.pageIndex
+				}
 				this.$api.getBtdzAreas(params).then(res => {
 					console.log('eeeeee', res);
 					that.channel = res.data.data
@@ -79,17 +80,17 @@
 			myPublicList() {
 				var that = this
 				var params = params = {
-						limit: 20,
-						page: that.pageIndex,
-						catid: 37,
-						area:that.changType
-					}
+					limit: 20,
+					page: that.pageIndex,
+					catid: 37,
+					area: that.changType
+				}
 				this.$api.myPublicList('baituandazhan', params).then(res => {
 					console.log('eeeeee', res);
-					if(res.data.data.list.length > 0){
+					if (res.data.data.list.length > 0) {
 						that.info = res.data.data.list[0]
 						that.myPublicDetail(that.info.id)
-					}else{
+					} else {
 						that.info = {}
 						that.newcontent = ''
 					}
@@ -99,18 +100,34 @@
 			// 详情
 			myPublicDetail(id) {
 				uni.showLoading({
-					title:'加载中'
+					title: '加载中'
 				})
 				var that = this
-				this.$api.myPublicDetail('baituandazhan',{id}).then(res => {
-					console.log('详情',res)
+				this.$api.myPublicDetail('baituandazhan', {
+					id
+				}).then(res => {
+					console.log('详情', res)
 					that.article = res.data.data
-					that.newcontent = that.article.content
-					? that.article.content.replace(
-						/\<img/gi,
-						'<img style="max-width:100%;height:auto;margin:10px auto; " class="so-img" bindtap="imgShow" '
-					  )
-					: that.article.content;
+					// var Zz = /(<img\s+.*?style=")(.*?)(".*?>)/g
+					// var newHtml ='' 
+					// console.log(Zz.test(that.article.content))
+					// if (Zz.test(that.article.content)) {
+					// 	newHtml = that.article.content.replace(/(<img\s+.*?style=")(.*?)(".*?>)/g, function(
+					// 		match,
+					// 		p1, p2, p3) {
+					// 		var newStyle = 'width:100%;height:auto;display:block;margin: 10rpx auto;';
+					// 		return p1 + newStyle + p3;
+					// 	});
+					// } else {
+					// 	newHtml = that.article.content ?
+					// 		that.article.content.replace(
+					// 			/\<img/gi,
+					// 			'<img style="width:100%;height:auto;margin:10rpx auto;display:block; " class="so-img" '
+					// 		) :
+					// 		that.article.content;
+					// }
+					that.newcontent = that.$utils.setImgAndText(that.article.content);
+					// if (that.article.thumb) {
 					uni.hideLoading()
 				})
 			},
@@ -121,8 +138,10 @@
 <style lang="scss" scoped>
 	.home {
 		height: 100vh;
+
 		.swiper_wrap {
 			position: relative;
+
 			.swiper_image {
 				width: 100%;
 				height: 290rpx;
@@ -132,6 +151,7 @@
 				background-size: 100% auto;
 			}
 		}
+
 		.box2 {
 			position: absolute;
 			left: 0;
@@ -140,48 +160,56 @@
 			height: calc(100% - 290rpx);
 			padding-bottom: 120rpx;
 			background-color: #fff;
-			.b-left{
+
+			.b-left {
 				width: 150rpx;
 				height: 100%;
 				background-color: rgb(239, 239, 239);
-				.l-box{
+
+				.l-box {
 					width: 100%;
 					height: 80rpx;
 					text-align: center;
 					line-height: 80rpx;
 				}
-				.c-box{
+
+				.c-box {
 					background-color: #fff;
 				}
-				.a-box{
+
+				.a-box {
 					background-image: url('https://oss.zhrct.com/hdres/tree/dh.png');
 					background-position: center;
 					background-repeat: no-repeat;
 					background-size: 40rpx;
 				}
 			}
-			.b-right{
+
+			.b-right {
 				width: calc(100% - 150rpx);
 				height: 100%;
-				padding:10rpx 30rpx 30rpx;
+				padding: 10rpx 30rpx 30rpx;
 				overflow-y: auto;
+
 				.content {
+					font-size: 28rpx !important;
 					margin: 20rpx 0;
 					color: #999;
+					text-indent:2em;
 					p {
-						font-size: 28rpx;
-						color: #999;
+						
+						font-size: 32rpx !important;
 						text-align: justify;
-						line-height: 58rpx;
-						img {
-							max-width: 100%;
-							width: 100%;
-							// height:  auto;
-							margin: 20rpx auto;
-						}
+						text-justify: distribute-all-lines;
+						text-justify: inter-ideograph;
+					}
+
+					span {
+						font-size: 32rpx !important;
 					}
 				}
-				.img-but{
+
+				.img-but {
 					width: 250rpx;
 					padding: 15rpx 0rpx;
 					text-align: center;

@@ -24,6 +24,11 @@
 /* 垂直间距 */
 /* 透明度 */
 /* 文章场景相关 */
+.so-img.data-v-54a3d0d7 {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+}
 .content_wrap .c_top.data-v-54a3d0d7 {
   width: 750rpx;
   margin-bottom: 30rpx;
@@ -58,10 +63,20 @@
 .content_wrap .c_box.data-v-54a3d0d7 {
   width: 750rpx;
   overflow: auto;
-  padding: 50rpx;
-  background-color: #fff;
+  padding: 50rpx 60rpx;
 }
 .content_wrap .c_in.data-v-54a3d0d7 {
-  font-size: 32rpx;
+  font-size: 32rpx !important;
+  color: #999 !important;
+  text-indent: 2em;
+}
+.content_wrap .c_in ._p.data-v-54a3d0d7 {
+  font-size: 32rpx !important;
+  text-align: justify;
+  text-justify: distribute-all-lines;
+  text-justify: inter-ideograph;
+}
+.content_wrap .c_in ._span.data-v-54a3d0d7 {
+  font-size: 32rpx !important;
 }
 

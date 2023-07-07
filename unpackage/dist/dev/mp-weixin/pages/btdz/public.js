@@ -160,6 +160,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+
 {
   data: function data() {
     return {
@@ -236,15 +237,31 @@ __webpack_require__.r(__webpack_exports__);
         title: '加载中' });
 
       var that = this;
-      this.$api.myPublicDetail('baituandazhan', { id: id }).then(function (res) {
+      this.$api.myPublicDetail('baituandazhan', {
+        id: id }).
+      then(function (res) {
         console.log('详情', res);
         that.article = res.data.data;
-        that.newcontent = that.article.content ?
-        that.article.content.replace(
-        /\<img/gi,
-        '<img style="max-width:100%;height:auto;margin:10px auto; " class="so-img" bindtap="imgShow" ') :
-
-        that.article.content;
+        // var Zz = /(<img\s+.*?style=")(.*?)(".*?>)/g
+        // var newHtml ='' 
+        // console.log(Zz.test(that.article.content))
+        // if (Zz.test(that.article.content)) {
+        // 	newHtml = that.article.content.replace(/(<img\s+.*?style=")(.*?)(".*?>)/g, function(
+        // 		match,
+        // 		p1, p2, p3) {
+        // 		var newStyle = 'width:100%;height:auto;display:block;margin: 10rpx auto;';
+        // 		return p1 + newStyle + p3;
+        // 	});
+        // } else {
+        // 	newHtml = that.article.content ?
+        // 		that.article.content.replace(
+        // 			/\<img/gi,
+        // 			'<img style="width:100%;height:auto;margin:10rpx auto;display:block; " class="so-img" '
+        // 		) :
+        // 		that.article.content;
+        // }
+        that.newcontent = that.$utils.setImgAndText(that.article.content);
+        // if (that.article.thumb) {
         uni.hideLoading();
       });
     } } };exports.default = _default;

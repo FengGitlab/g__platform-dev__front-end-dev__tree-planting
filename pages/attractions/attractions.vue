@@ -72,7 +72,7 @@
 			},
 			// 切换子菜单
 			tapClick(index, item) {
-				this.pageList = []
+				this.newsList = []
 				this.tabIndex = index
 				this.typeId = item.id
 				this.GetMapPoint()
@@ -98,6 +98,8 @@
 			GetMapPoint() {
 				var that = this
 				var params = {
+					limit: 20,
+					page: that.pageIndex,
 					zone_id: 0,
 					type_id: this.typeId,
 				}
@@ -106,7 +108,7 @@
 					// 获取活动列表
 					that.newsList = that.newsList.concat(list)
 					that.isNoData = (that.newsList.length <= 0);
-					if (that.pageIndex >= res.data.data.total) {
+					if (list.length <= 20) {
 						this.status = 'nomore'
 					} else {
 						this.status = 'more'

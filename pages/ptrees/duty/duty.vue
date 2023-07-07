@@ -40,9 +40,7 @@
 				})
 			},
 			backHome() {
-				uni.switchTab({
-					url: "/pages/index/index"
-				})
+				this.$utils.goOut()
 			}
 		}
 	}

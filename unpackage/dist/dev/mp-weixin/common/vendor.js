@@ -5235,6 +5235,7 @@ function getSetting() {
     } });
 
 }
+
 function getDistance(lat1, lng1, lat2, lng2) {
   if (lat1 > 0 && lng1 > 0 && lat2 > 0 && lng2 > 0) {
     var radLat1 = lat1 * Math.PI / 180.0;
@@ -5304,13 +5305,28 @@ function getTime(type) {
     default:
       break;}
 
+}
+//转换字符串里的图片跟文字大小
+function setImgAndText(text) {
+  var newHtml = '';
+  newHtml = text.replace(/(style=)/g, '');
+  newHtml = newHtml ?
+  newHtml.replace(
+  /\<img/gi,
+  '<img style="width:100%;height:auto;margin:10px auto;display:block; " class="so-img" ') :
+
+  newHtml;
+  console.log(newHtml);
+  return newHtml;
 }var _default =
+
 {
   goOut: goOut,
   setLocation: setLocation,
   getSetting: getSetting,
   getDistance: getDistance,
-  getTime: getTime };
+  getTime: getTime,
+  setImgAndText: setImgAndText };
 //导出
 exports.default = _default;
 /* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 1)["default"]))

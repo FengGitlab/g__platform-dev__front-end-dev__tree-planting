@@ -241,7 +241,7 @@ var _default =
     },
     // 切换子菜单
     tapClick: function tapClick(index, item) {
-      this.pageList = [];
+      this.newsList = [];
       this.tabIndex = index;
       this.typeId = item.id;
       this.GetMapPoint();
@@ -267,6 +267,8 @@ var _default =
     GetMapPoint: function GetMapPoint() {var _this2 = this;
       var that = this;
       var params = {
+        limit: 20,
+        page: that.pageIndex,
         zone_id: 0,
         type_id: this.typeId };
 
@@ -275,7 +277,7 @@ var _default =
         // 获取活动列表
         that.newsList = that.newsList.concat(list);
         that.isNoData = that.newsList.length <= 0;
-        if (that.pageIndex >= res.data.data.total) {
+        if (list.length <= 20) {
           _this2.status = 'nomore';
         } else {
           _this2.status = 'more';

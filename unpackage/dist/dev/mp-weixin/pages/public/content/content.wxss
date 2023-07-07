@@ -45,16 +45,15 @@
 .content_wrap .content.data-v-d355fb14 {
   margin: 20rpx 0;
   color: #999;
+  text-indent: 2em;
 }
 .content_wrap .content ._p.data-v-d355fb14 {
-  font-size: 32rpx;
-  color: #999;
+  font-size: 32rpx !important;
   text-align: justify;
-  line-height: 58rpx;
+  text-justify: distribute-all-lines;
+  text-justify: inter-ideograph;
 }
-.content_wrap .content ._p ._img.data-v-d355fb14 {
-  max-width: 100%;
-  width: 100%;
-  margin: 20rpx auto;
+.content_wrap .content ._span.data-v-d355fb14 {
+  font-size: 32rpx !important;
 }
 

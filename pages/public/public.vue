@@ -149,7 +149,7 @@
 					// 获取活动列表
 					that.pageList = that.pageList.concat(list)
 					that.isNoData = (that.pageList.length <= 0);
-					if (that.pageIndex >= res.data.data.total) {
+					if (list.length < 20) {
 						this.status = 'nomore'
 					} else {
 						this.status = 'more'

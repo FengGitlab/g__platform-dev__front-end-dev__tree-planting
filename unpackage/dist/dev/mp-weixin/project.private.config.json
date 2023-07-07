@@ -23,7 +23,7 @@
                 },
                 {
                     "name": "",
-                    "pathName": "pages/ptrees/duty/duty",
+                    "pathName": "pages/btdz/public",
                     "query": "",
                     "launchMode": "default",
                     "scene": null
@@ -32,6 +32,13 @@
                     "name": "",
                     "pathName": "pages/index/index",
                     "query": "",
+                    "launchMode": "default",
+                    "scene": null
+                },
+                {
+                    "name": "",
+                    "pathName": "pages/attractions/content/content",
+                    "query": "id=8",
                     "launchMode": "default",
                     "scene": null
                 }

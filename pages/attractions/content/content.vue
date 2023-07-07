@@ -32,7 +32,7 @@
 				article: null,
 				newcontent: null,
 				videoUrl: '',
-				topHtml:'',
+				topHtml: '',
 				type: ''
 			};
 		},
@@ -51,16 +51,28 @@
 				}).then(res => {
 					console.log('详情', res)
 					that.article = res.data.data
-					that.topHtml = '<img class="so-img" style="max-width:100%;height:auto;margin:0px auto; " src="'+that.article.img+'" alt="" />'
-					that.newcontent = that.article.introduce ?
-						that.article.introduce.replace(
-							/\<img/gi,
-							'<img style="max-width:100%;height:auto;margin:10px auto; " class="so-img" '
-						) :
-						that.article.introduce;
-					// if (that.article.thumb) {
-					// 	that.videoUrl = that.article.thumb
+					that.topHtml =
+						'<img class="so-img" style="max-width:100%;height:auto;margin:0px auto; " src="' + that
+						.article.img + '" alt="" />'
+					// var Zz = /(<img\s+.*?style=")(.*?)(".*?>)/g
+					// var newHtml = ''
+					// if (Zz.test(that.article.introduce)) {
+					// 	newHtml = that.article.introduce.replace(/(<img\s+.*?style=")(.*?)(".*?>)/g, function(
+					// 		match,
+					// 		p1, p2, p3) {
+					// 		var newStyle = 'width:100%;height:auto;display:block;margin: 10rpx auto;';
+					// 		return p1 + newStyle + p3;
+					// 	});
+					// } else {
+					// 	newHtml = that.article.introduce ?
+					// 		that.article.introduce.replace(
+					// 			/\<img/gi,
+					// 			'<img style="width:100%;height:auto;margin:10rpx auto;display:block; " class="so-img" '
+					// 		) :
+					// 		that.article.introduce;
 					// }
+
+					that.newcontent = that.$utils.setImgAndText(that.article.introduce);
 					uni.hideLoading()
 				})
 			}
@@ -69,6 +81,12 @@
 </script>
 
 <style lang="scss" scoped>
+	.so-img {
+		display: block;
+		width: 100% !important;
+		height: auto !important;
+	}
+
 	.content_wrap {
 		.c_top {
 			width: 750rpx;
@@ -108,15 +126,29 @@
 				}
 			}
 		}
-		.c_box{
+
+		.c_box {
 			width: 750rpx;
 			overflow: auto;
-			padding: 50rpx;
-			background-color: #fff;
+			padding: 50rpx 60rpx;
 		}
 
 		.c_in {
-			font-size: 32rpx;
+			font-size: 32rpx !important;
+			color: #999 !important;
+			text-indent: 2em;
+
+			p {
+				font-size: 32rpx !important;
+				text-align: justify;
+				text-justify: distribute-all-lines;
+				text-justify: inter-ideograph;
+				
+			}
+
+			span {
+				font-size: 32rpx !important;
+			}
 		}
 	}
 </style>
