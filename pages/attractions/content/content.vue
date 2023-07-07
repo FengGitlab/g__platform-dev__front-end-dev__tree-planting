@@ -111,16 +111,12 @@
 		.c_box{
 			width: 750rpx;
 			overflow: auto;
+			padding: 50rpx;
+			background-color: #fff;
 		}
 
 		.c_in {
-			padding: 50rpx;
-			background-color: #fff;
-			img{
-				max-width:100% !important;
-				height:auto !important;
-				margin:10px auto !important;
-			}
+			font-size: 32rpx;
 		}
 	}
 </style>

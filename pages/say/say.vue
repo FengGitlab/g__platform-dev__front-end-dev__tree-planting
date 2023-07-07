@@ -1,5 +1,6 @@
 <template>
 	<view class="body">
+		<auth />
 		<view class="dk-image">
 			<view class="avatar-wrapper" v-html="" @click="onChooseAvatar">
 				<image class="avatar" :src="avatarUrl" mode="aspectFill"></image>
@@ -25,6 +26,7 @@
 </template>
 
 <script>
+	import auth from '../../components/auth/auth.vue'
 	export default {
 		data() {
 			return {
@@ -37,6 +39,9 @@
 				rChange: 0,
 				sayText: ''
 			}
+		},
+		components: {
+			auth
 		},
 		onLoad() {
 
@@ -75,7 +80,7 @@
 					uni.showToast({
 						mask: true,
 						icon: "none",
-						title: '请完善报名信息'
+						title: '请上传图片'
 					})
 					return
 				}

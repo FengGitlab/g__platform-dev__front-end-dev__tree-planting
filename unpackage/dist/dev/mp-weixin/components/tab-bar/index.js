@@ -148,7 +148,7 @@ var _default =
     goTo: function goTo(n) {
       switch (n) {
         case 1:
-          uni.navigateTo({
+          uni.redirectTo({
             url: "/pages/index/index" });
 
           break;

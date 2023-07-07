@@ -45,6 +45,7 @@
   background-size: auto 100%;
 }
 .tab-box .tab-index .tab-name.data-v-7515bb73 {
+  margin-top: 20rpx;
   text-align: center;
   color: #272636;
 }

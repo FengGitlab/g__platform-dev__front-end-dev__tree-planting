@@ -47,7 +47,7 @@
   color: #999;
 }
 .content_wrap .content ._p.data-v-d355fb14 {
-  font-size: 28rpx;
+  font-size: 32rpx;
   color: #999;
   text-align: justify;
   line-height: 58rpx;

@@ -1,5 +1,7 @@
 {
   "navigationBarTitleText": "大家说",
   "enablePullDownRefresh": false,
-  "usingComponents": {}
+  "usingComponents": {
+    "auth": "/components/auth/auth"
+  }
 }

@@ -89,6 +89,9 @@
 					if(res.data.data.list.length > 0){
 						that.info = res.data.data.list[0]
 						that.myPublicDetail(that.info.id)
+					}else{
+						that.info = {}
+						that.newcontent = ''
 					}
 					uni.hideLoading()
 				})

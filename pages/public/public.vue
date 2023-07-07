@@ -91,11 +91,7 @@
 				this.pageList = []
 				this.tabIndex = index
 				this.typeId = item.id
-				if(this.type != 'map'){
-					this.GetMapPoint()
-				}else{
-					this.myPublicList()
-				}
+				this.myPublicList()
 			},
 			// 古树名木分类
 			getTreeType() {

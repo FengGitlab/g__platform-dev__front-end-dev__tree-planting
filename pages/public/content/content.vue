@@ -76,7 +76,7 @@
 			margin: 20rpx 0;
 			color: #999;
 			p {
-				font-size: 28rpx;
+				font-size: 32rpx;
 				color: #999;
 				text-align: justify;
 				line-height: 58rpx;

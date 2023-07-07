@@ -245,6 +245,11 @@ var _default =
                     uni.hideLoading();
                     console.log(_this.chartsDataLine.series[0].data, res.data.data);
                   }));case 3:case "end":return _context.stop();}}}, _callee);}))();
+    },
+    goIndex: function goIndex() {
+      uni.redirectTo({
+        url: "/pages/index/index" });
+
     } } };exports.default = _default;
 /* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 1)["default"]))
 

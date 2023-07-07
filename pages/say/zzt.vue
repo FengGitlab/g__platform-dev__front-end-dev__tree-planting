@@ -5,7 +5,7 @@
 				:eopts="{seriesTemplate:{areaStyle:{opacity:0.2}}}" :chartData="chartsDataLine" :echartsH5="true"
 				:echartsApp="false" />
 		</view>
-		<view class="r-but">
+		<view class="r-but" @click="goIndex">
 			返回首页
 		</view>
 	</view>
@@ -70,6 +70,11 @@
 					this.show = true
 					uni.hideLoading()
 					console.log(this.chartsDataLine.series[0].data, res.data.data)
+				})
+			},
+			goIndex(){
+				uni.redirectTo({
+					url: "/pages/index/index"
 				})
 			}
 

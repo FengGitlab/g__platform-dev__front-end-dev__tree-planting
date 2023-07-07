@@ -58,14 +58,10 @@
 .content_wrap .c_box.data-v-54a3d0d7 {
   width: 750rpx;
   overflow: auto;
-}
-.content_wrap .c_in.data-v-54a3d0d7 {
   padding: 50rpx;
   background-color: #fff;
 }
-.content_wrap .c_in ._img.data-v-54a3d0d7 {
-  max-width: 100% !important;
-  height: auto !important;
-  margin: 10px auto !important;
+.content_wrap .c_in.data-v-54a3d0d7 {
+  font-size: 32rpx;
 }
 

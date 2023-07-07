@@ -32,7 +32,7 @@
 				goTo(n){
 					switch (n) {
 						case 1:
-							uni.navigateTo({
+							uni.redirectTo({
 								url: "/pages/index/index"
 							})
 							break
@@ -72,6 +72,7 @@
 				background-size: auto 100%; 
 			}
 			.tab-name{
+				margin-top: 20rpx;
 				text-align: center;
 				color: #272636;
 			}
