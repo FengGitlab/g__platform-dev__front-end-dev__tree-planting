@@ -102,8 +102,7 @@
 .ac_my .hx_wrap .swiper-box .swiper-item.data-v-452c2328 {
   background: #fff;
   padding: 20rpx 60rpx;
-  border-top-left-radius: 40rpx;
-  border-top-right-radius: 40rpx;
+  border-radius: 40rpx;
 }
 .ac_my .hx_wrap .swiper-box .swiper-item .qrcode_wrap.data-v-452c2328 {
   position: relative;

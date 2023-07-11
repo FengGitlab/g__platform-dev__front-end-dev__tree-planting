@@ -91,13 +91,18 @@
 				background-repeat: no-repeat;
 				background-size: 100%;
 				.list_text {
-					padding: 30rpx;
+					padding:10rpx 30rpx;
 					width: 100%;
+					font-size: 32rpx;
 					height: 100%;
 					background-color: rgba(255, 255, 255, 0.5);
 					backdrop-filter: blur(3px);//毛玻璃属性
 					text-indent: 2em;
+					line-height: 2em;
 					overflow: auto;
+					text-align: justify;
+					text-justify: distribute-all-lines;
+					text-justify: inter-ideograph;
 				}
 			}
 		}

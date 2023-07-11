@@ -6,10 +6,10 @@
 			<view class="t_info">
 				<view class="t_info_text">
 					<view class="t_name">
-						{{article.title}}
+						{{article.title||'植树基地名称'}}
 					</view>
 					<view class="t_address">
-						{{article.address}}
+						{{article.address||'植树基地地址'}}
 					</view>
 				</view>
 				<view class="t_info_but" @click="$utils.setLocation(article)">
@@ -106,7 +106,7 @@
 
 				.t_info_text {
 					.t_name {
-						font-size: 32rpx;
+						font-size: 36rpx;
 						font-weight: bold;
 					}
 
@@ -134,21 +134,14 @@
 		}
 
 		.c_in {
-			font-size: 32rpx !important;
-			color: #999 !important;
 			text-indent: 2em;
-
-			p {
-				font-size: 32rpx !important;
-				text-align: justify;
-				text-justify: distribute-all-lines;
-				text-justify: inter-ideograph;
-				
-			}
-
-			span {
-				font-size: 32rpx !important;
-			}
+			color: #333333;
+			padding: 10rpx 30rpx;
+			line-height: 2em;
+			font-size: 36rpx;
+			text-align: justify;
+			text-justify: distribute-all-lines;
+			text-justify: inter-ideograph;
 		}
 	}
 </style>

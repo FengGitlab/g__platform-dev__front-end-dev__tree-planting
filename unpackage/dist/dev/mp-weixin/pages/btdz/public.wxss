@@ -74,19 +74,14 @@
   overflow-y: auto;
 }
 .home .box2 .b-right .content.data-v-c1b6ebf2 {
-  font-size: 28rpx !important;
-  margin: 20rpx 0;
-  color: #999;
   text-indent: 2em;
-}
-.home .box2 .b-right .content ._p.data-v-c1b6ebf2 {
-  font-size: 32rpx !important;
+  color: #333333;
+  padding: 10rpx 30rpx;
+  line-height: 2em;
+  font-size: 28rpx;
   text-align: justify;
   text-justify: distribute-all-lines;
   text-justify: inter-ideograph;
-}
-.home .box2 .b-right .content ._span.data-v-c1b6ebf2 {
-  font-size: 32rpx !important;
 }
 .home .box2 .b-right .img-but.data-v-c1b6ebf2 {
   width: 250rpx;

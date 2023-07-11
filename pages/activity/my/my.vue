@@ -294,8 +294,7 @@
 				.swiper-item {
 					background: #fff;
 					padding: 20rpx 60rpx;
-					border-top-left-radius: 40rpx;
-					border-top-right-radius: 40rpx;
+					border-radius: 40rpx;
 					.qrcode_wrap {
 						position: relative;
 					}

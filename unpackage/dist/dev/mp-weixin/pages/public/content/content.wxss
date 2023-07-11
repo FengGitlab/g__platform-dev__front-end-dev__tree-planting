@@ -35,7 +35,7 @@
   height: 376rpx;
 }
 .content_wrap .title.data-v-d355fb14 {
-  font-size: 32rpx;
+  font-size: 36rpx;
   margin-bottom: 20rpx;
 }
 .content_wrap .info.data-v-d355fb14 {
@@ -43,17 +43,13 @@
   color: #999;
 }
 .content_wrap .content.data-v-d355fb14 {
-  margin: 20rpx 0;
-  color: #999;
   text-indent: 2em;
-}
-.content_wrap .content ._p.data-v-d355fb14 {
-  font-size: 32rpx !important;
+  color: #333333;
+  padding: 10rpx 30rpx;
+  line-height: 2em;
+  font-size: 36rpx;
   text-align: justify;
   text-justify: distribute-all-lines;
   text-justify: inter-ideograph;
-}
-.content_wrap .content ._span.data-v-d355fb14 {
-  font-size: 32rpx !important;
 }
 

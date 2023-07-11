@@ -1,8 +1,8 @@
 <template>
 	<view class="content_wrap">
-		<view class="title">{{article.title}}</view>
+		<view class="title">{{article.title||'标题'}}</view>
 		<view class="my_flex info" v-if="type != 'jd'">
-			<text class="time">时间：{{article.inputtime}}</text>
+			<text class="time">时间：{{article.inputtime||time}}</text>
 		</view>
 		<!-- 视频 -->
 		<view class="detail_video" v-if="videoUrl">
@@ -20,6 +20,7 @@
 				article: null,
 				newcontent: null,
 				videoUrl: '',
+				time:''
 			};
 		},
 		onLoad(p) {
@@ -27,6 +28,7 @@
 				title: p.title
 			})
 			this.myPublicDetail(p.type, p.id)
+			this.time = this.$utils.getTime('day')+' '+this.$utils.getTime('minute')
 		},
 		methods: {
 			// 详情
@@ -83,7 +85,7 @@
 		}
 
 		.title {
-			font-size: 32rpx;
+			font-size: 36rpx;
 			margin-bottom: 20rpx;
 		}
 
@@ -93,20 +95,14 @@
 		}
 
 		.content {
-			margin: 20rpx 0;
-			color: #999;
-			text-indent:2em;
-
-			p {
-				font-size: 32rpx !important;
-				text-align: justify;
-				text-justify: distribute-all-lines;
-				text-justify: inter-ideograph;
-			}
-
-			span {
-				font-size: 32rpx !important;
-			}
+			text-indent: 2em;
+			color: #333333;
+			padding: 10rpx 30rpx;
+			line-height: 2em;
+			font-size: 36rpx;
+			text-align: justify;
+			text-justify: distribute-all-lines;
+			text-justify: inter-ideograph;
 		}
 	}
 </style>

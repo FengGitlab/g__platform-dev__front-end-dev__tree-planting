@@ -44,6 +44,12 @@
 			this.myPublicList()
 			this.getCatsList()
 		},
+		onShareAppMessage() {
+			return {
+				title: '人人动手 绿美珠海',
+				path: '/pages/index/index'
+			}
+		},
 		methods: {
 			myPublicList(){
 				let params = {
@@ -181,6 +187,7 @@
 					padding: 20rpx;
 					background-color: rgba(44, 150, 23, 0.8);
 					border-radius: 20rpx;
+					box-shadow:0px 8rpx 0px #33811b ;
 					.but-icon{
 						width: 60rpx;
 						height: 60rpx;

@@ -192,21 +192,14 @@
 				overflow-y: auto;
 
 				.content {
-					font-size: 28rpx !important;
-					margin: 20rpx 0;
-					color: #999;
-					text-indent:2em;
-					p {
-						
-						font-size: 32rpx !important;
-						text-align: justify;
-						text-justify: distribute-all-lines;
-						text-justify: inter-ideograph;
-					}
-
-					span {
-						font-size: 32rpx !important;
-					}
+					text-indent: 2em;
+					color: #333333;
+					padding: 10rpx 30rpx;
+					line-height: 2em;
+					font-size: 28rpx;
+					text-align: justify;
+					text-justify: distribute-all-lines;
+					text-justify: inter-ideograph;
 				}
 
 				.img-but {

@@ -67,7 +67,8 @@
 			"path": "pages/ptrees/duty/duty",
 			"style": {
 				"navigationBarTitleText": "尽责形式",
-				"enablePullDownRefresh": false
+				"enablePullDownRefresh": false,
+				"navigationStyle": "custom"
 			}
 
 		},  {

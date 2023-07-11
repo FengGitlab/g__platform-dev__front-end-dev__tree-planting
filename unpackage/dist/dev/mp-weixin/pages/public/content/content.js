@@ -153,7 +153,8 @@ var _default =
     return {
       article: null,
       newcontent: null,
-      videoUrl: '' };
+      videoUrl: '',
+      time: '' };
 
   },
   onLoad: function onLoad(p) {
@@ -161,6 +162,7 @@ var _default =
       title: p.title });
 
     this.myPublicDetail(p.type, p.id);
+    this.time = this.$utils.getTime('day') + ' ' + this.$utils.getTime('minute');
   },
   methods: {
     // 详情

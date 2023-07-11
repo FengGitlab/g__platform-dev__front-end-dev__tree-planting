@@ -225,7 +225,13 @@ var _index = _interopRequireDefault(__webpack_require__(/*! @/store/index.js */ 
 //
 //
 //
-var _default = { data: function data() {return { showText: 1, showMb: false, current: 0, prompt: '', barText: '', butList: [] };}, onLoad: function onLoad() {this.myPublicList();this.getCatsList();}, methods: { myPublicList: function myPublicList() {var _this = this;var params = { limit: 20, page: 1 };this.$api.myPublicList('notification', params).then(function (res) {_this.barText = res.data.data.list[0] ? res.data.data.list[0].description : '';});}, getCatsList: function getCatsList() {var _this2 = this;var params = { limit: 20, page: 1 };
+var _default = { data: function data() {return { showText: 1, showMb: false, current: 0, prompt: '', barText: '', butList: [] };}, onLoad: function onLoad() {this.myPublicList();this.getCatsList();}, onShareAppMessage: function onShareAppMessage() {return { title: '人人动手 绿美珠海', path: '/pages/index/index' };}, methods: { myPublicList: function myPublicList() {var _this = this;var params = { limit: 20, page: 1 };this.$api.myPublicList('notification', params).then(function (res) {_this.barText = res.data.data.list[0] ? res.data.data.list[0].description : '';
+      });
+    },
+    getCatsList: function getCatsList() {var _this2 = this;
+      var params = {
+        limit: 20,
+        page: 1 };
 
       this.$api.getCatsList(params).then(function (res) {
         console.log('but', res);

@@ -214,23 +214,30 @@ __webpack_require__.r(__webpack_exports__);
       }
       json["name"] = that.name;
       json["phone"] = that.phone;
-      json["id"] = 2;
+      json["id"] = this.id || 0;
       // 提交
       this.$api.bindAdmin(json).then(function (res) {
-        if (res.data.status == 200) {
+        if (res.data.code == 200) {
           uni.showModal({
             title: '提示',
             showCancel: false,
             content: '提交成功，请等待后台管理员审核',
             success: function success(res) {
               if (res.confirm) {
-                uni.redirectTo({
+                uni.reLaunch({
                   url: '/pages/index/index' });
 
               }
             } });
 
+        } else {
+          uni.showToast({
+            mask: true,
+            title: res.data.data.msg,
+            icon: "none" });
+
         }
+
       });
     } } };exports.default = _default;
 /* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 1)["default"]))

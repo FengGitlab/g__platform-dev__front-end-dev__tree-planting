@@ -79,7 +79,7 @@
 	}
 	.nav {
 		width: 100%;
-		height: 80rpx;
+		height: 100rpx;
 		border-top: 1px solid #ccc;
 		border-bottom: 1px solid #dedede;
 		padding: 0 40rpx;

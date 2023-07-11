@@ -57,23 +57,30 @@
 				}
 				json["name"] = that.name
 				json["phone"] = that.phone
-				json["id"] = 2
+				json["id"] = this.id||0
 				// 提交
 				this.$api.bindAdmin(json).then(res => {
-					if (res.data.status == 200) {
+					if(res.data.code == 200){
 						uni.showModal({
 							title: '提示',
 							showCancel:false,
 							content: '提交成功，请等待后台管理员审核',
 							success: function (res) {
 								if (res.confirm) {
-									uni.redirectTo({
+									uni.reLaunch({
 										url: '/pages/index/index'
 									})
 								}
 							}
 						});
+					}else{
+						uni.showToast({
+							mask: true,
+							title: res.data.data.msg,
+							icon: "none"
+						})
 					}
+						
 				})
 			}
 		}

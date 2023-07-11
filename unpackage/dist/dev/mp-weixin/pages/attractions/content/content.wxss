@@ -45,7 +45,7 @@
   justify-content: space-between;
 }
 .content_wrap .c_top .t_info .t_info_text .t_name.data-v-54a3d0d7 {
-  font-size: 32rpx;
+  font-size: 36rpx;
   font-weight: bold;
 }
 .content_wrap .c_top .t_info .t_info_text .t_address.data-v-54a3d0d7 {
@@ -66,17 +66,13 @@
   padding: 50rpx 60rpx;
 }
 .content_wrap .c_in.data-v-54a3d0d7 {
-  font-size: 32rpx !important;
-  color: #999 !important;
   text-indent: 2em;
-}
-.content_wrap .c_in ._p.data-v-54a3d0d7 {
-  font-size: 32rpx !important;
+  color: #333333;
+  padding: 10rpx 30rpx;
+  line-height: 2em;
+  font-size: 36rpx;
   text-align: justify;
   text-justify: distribute-all-lines;
   text-justify: inter-ideograph;
-}
-.content_wrap .c_in ._span.data-v-54a3d0d7 {
-  font-size: 32rpx !important;
 }
 

@@ -107,6 +107,7 @@
   padding: 20rpx;
   background-color: rgba(44, 150, 23, 0.8);
   border-radius: 20rpx;
+  box-shadow: 0px 8rpx 0px #33811b;
 }
 .home .swiper_wrap .swiper-buts .swiper-but .but-icon.data-v-57280228 {
   width: 60rpx;

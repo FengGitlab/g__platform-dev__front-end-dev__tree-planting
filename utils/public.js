@@ -69,9 +69,27 @@ function getTime(type) {
 			return year
 			break;
 		case 'month':
-			return year + '-' + month
+			if (month < 10) {
+				return year + '-0' + minute
+			} else {
+				return year + '-' + minute
+			}
 			break;
 		case 'day':
+			if (minute < 10) {
+				if (second < 10) {
+					return year + '-0' + month + '-0' + day
+				} else {
+					return year + '-0' + month + '-' + day
+				}
+			
+			} else {
+				if (second < 10) {
+					return year + '-' + month + '-0' + day
+				} else {
+					return year + '-' + month + '-' + day
+				}
+			}
 			return year + '-' + month + '-' + day
 			break;
 		case 'hour':
