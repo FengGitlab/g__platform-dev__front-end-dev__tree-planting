@@ -223,6 +223,9 @@ var _default =
       case 'animal':
         this.getAnimalType();
         break;
+      case 'red_green':
+        this.getRedGreenType();
+        break;
       default:
         break;}
 
@@ -239,8 +242,11 @@ var _default =
 
       } else {
         uni.navigateTo({
-          url: '/pages/public/content/content?type=' + this.type + '&id=' + item.id + '&title=' + item.title });
+          url: "/pages/h5/content?id=" + item.id + '&type=' + this.type });
 
+        // uni.navigateTo({
+        // 	url: '/pages/public/content/content?type=' + this.type + '&id=' + item.id + '&title='+item.title
+        // })
       }
     },
     // 切换子菜单
@@ -271,6 +277,13 @@ var _default =
         that.allItem = that.allItem.concat(res.data.data);
       });
     },
+    // 红绿迳分类
+    getRedGreenType: function getRedGreenType() {
+      var that = this;
+      this.$api.getRedGreenType({}).then(function (res) {
+        that.allItem = that.allItem.concat(res.data.data);
+      });
+    },
     // 加载更多
     moreNews: function moreNews() {
       if (this.status == 'nomore') {
@@ -282,7 +295,7 @@ var _default =
     myPublicList: function myPublicList() {var _this = this;
       var that = this;
       var params = {};
-      if (this.type == 'famous_tree' || this.type == 'natural' || this.type == 'animal') {
+      if (this.type == 'famous_tree' || this.type == 'natural' || this.type == 'animal' || this.type == 'red_green') {
         params = {
           limit: 20,
           page: that.pageIndex,

@@ -1,7 +1,7 @@
 <template>
 	<view class="ac">
 		<view>
-			<view class="my_flex nav">
+			<view class="my_flex nav" v-if="false">
 				<view @click="tapClick(index,item)" v-for="(item,index) in allItem" :key="index"
 					:class="[tabIndex == index ? 'active': '']">
 					{{item.title}}
@@ -67,7 +67,7 @@
 		methods: {
 			subBtn(id) {
 				uni.navigateTo({
-					url: "/pages/attractions/content/content?id=" + id
+					url: "/pages/h5/content?id=" + id
 				})
 			},
 			// 切换子菜单
@@ -123,6 +123,7 @@
 <style lang="scss" scoped>
 	.ac {
 		height: 100vh;
+		padding-top: 20rpx;
 		.nav {
 			justify-content: space-between;
 			margin-bottom: 30rpx;

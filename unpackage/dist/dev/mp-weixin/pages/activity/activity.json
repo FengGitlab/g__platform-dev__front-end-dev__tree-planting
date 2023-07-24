@@ -1,5 +1,5 @@
 {
-  "navigationBarTitleText": "尽责活动",
+  "navigationBarTitleText": "活动报名",
   "enablePullDownRefresh": false,
   "usingComponents": {
     "uni-load-more": "/uni_modules/uni-load-more/components/uni-load-more/uni-load-more"

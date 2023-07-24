@@ -24,8 +24,12 @@
 /* 垂直间距 */
 /* 透明度 */
 /* 文章场景相关 */
-.ac.data-v-00316766 {
-  padding: 40rpx;
+.ac .list_box.data-v-00316766 {
+  padding: 0px 40rpx;
+}
+.ac .nav.data-v-00316766 {
+  justify-content: space-between;
+  margin-bottom: 30rpx;
 }
 .ac .nav_wrap.data-v-00316766 {
   background: #fde07b;
@@ -78,7 +82,8 @@
   font-size: 24rpx;
   color: #999;
 }
-.ac .info .subIcon.data-v-00316766, .ac .info .endIcon.data-v-00316766 {
+.ac .info .subIcon.data-v-00316766,
+.ac .info .endIcon.data-v-00316766 {
   background: #ff9e36;
   color: #fff;
   border-radius: 12rpx;

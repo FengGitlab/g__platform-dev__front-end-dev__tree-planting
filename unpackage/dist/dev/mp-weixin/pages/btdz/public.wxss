@@ -68,10 +68,16 @@
   background-size: 40rpx;
 }
 .home .box2 .b-right.data-v-c1b6ebf2 {
-  width: calc(100% - 150rpx);
+  width: 100%;
   height: 100%;
   padding: 10rpx 30rpx 30rpx;
   overflow-y: auto;
+}
+.home .box2 .b-right .t-title.data-v-c1b6ebf2 {
+  margin: 30rpx 0px;
+  font-size: 32rpx;
+  font-weight: bold;
+  text-align: center;
 }
 .home .box2 .b-right .content.data-v-c1b6ebf2 {
   text-indent: 2em;
@@ -83,12 +89,19 @@
   text-justify: distribute-all-lines;
   text-justify: inter-ideograph;
 }
-.home .box2 .b-right .img-but.data-v-c1b6ebf2 {
-  width: 250rpx;
-  padding: 15rpx 0rpx;
+.home .box2 .b-right .img-boxs.data-v-c1b6ebf2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.home .box2 .b-right .img-boxs .img-but.data-v-c1b6ebf2 {
+  padding: 15rpx 20rpx;
   text-align: center;
   border-radius: 15rpx;
-  margin: auto;
+  margin-right: 15rpx;
+}
+.home .box2 .b-right .img-boxs .c-box.data-v-c1b6ebf2 {
   background-color: #93e391;
 }
 

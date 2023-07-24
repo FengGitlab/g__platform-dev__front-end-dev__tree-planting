@@ -8,8 +8,10 @@
 		<view class="detail_video" v-if="videoUrl">
 			<video :src="videoUrl" :autoplay="true" controls object-fit="fill"></video>
 		</view>
-		<view class="content" v-html="newcontent">
-		</view>
+		<!-- <view class="content" v-html="newcontent">
+		</view> -->
+		
+		<mp-html class="content" :content="newcontent" />
 	</view>
 </template>
 

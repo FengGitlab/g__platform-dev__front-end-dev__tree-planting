@@ -205,6 +205,19 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 var _default =
 {
   data: function data() {
@@ -215,6 +228,17 @@ var _default =
         contentrefresh: '加载中',
         contentnomore: '没有更多' },
 
+      allItem: [{
+        id: 0,
+        title: '活动报名' },
+
+      {
+        id: 1,
+        title: '动态资讯' }],
+
+
+      typeId: 0,
+      tabIndex: 0,
       pageIndex: 1,
       isNoData: false,
       newsList: [] };
@@ -251,7 +275,13 @@ var _default =
       }
       this.pageIndex++;
       this.getActivityList();
-
+    },
+    // 切换子菜单
+    tapClick: function tapClick(index, item) {
+      this.newsList = [];
+      this.tabIndex = index;
+      this.typeId = item.id;
+      this.getActivityList();
     },
     // 活动列表
     getActivityList: function getActivityList() {var _this = this;
@@ -261,14 +291,15 @@ var _default =
       var that = this;
       var params = {
         limit: 20,
-        page: this.pageIndex };
+        page: this.pageIndex,
+        type: this.typeId };
 
       this.$api.getActivityList(params).then(function (res) {
         var list = res.data.data.list;
         // 获取活动列表
         that.newsList = that.newsList.concat(list);
         that.isNoData = that.newsList.length <= 0;
-        if (that.pageIndex >= res.data.data.total) {
+        if (list.length < 20) {
           _this.status = 'nomore';
         } else {
           _this.status = 'more';

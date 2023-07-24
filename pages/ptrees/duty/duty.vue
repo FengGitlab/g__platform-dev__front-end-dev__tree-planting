@@ -7,13 +7,17 @@
 			<image src="https://oss.zhrct.com/hdres/tree/jzjs_back.png" mode="widthFix" class="topback"></image>
 		</view>
 		<view class="jzjs_body">
-			<view class="title">义务植树责任形式介绍</view>
+			<view class="title">八大尽责形式</view>
 			<view class="text_item" v-for="(item,index) in introduce" :key="index">
-				<view class="topbox">
-					<view class="stitle">{{item.title}}</view>
-					<view class="num">{{index + 1}}</view>
+				<image class="t-img" :src="item.thumb"></image>
+				<view class="t-text">
+					<view class="topbox">
+						<view class="stitle">{{item.title}}</view>
+						<!-- <view class="num">{{index + 1}}</view> -->
+					</view>
+					<view class="stext">{{item.description}}</view>
 				</view>
-				<view class="stext">{{item.description}}</view>
+
 			</view>
 		</view>
 	</view>
@@ -53,9 +57,11 @@
 			left: 20rpx;
 			top: 95rpx;
 		}
+
 		.topback {
 			width: 100%;
 		}
+
 		.jzjs_body {
 			width: 100%;
 			background: #fff;
@@ -66,24 +72,39 @@
 			position: absolute;
 			left: 0;
 			top: 333rpx;
+
 			.title {
 				font-size: 56rpx;
 				font-weight: bold;
 				text-align: center;
 				margin-bottom: 40rpx;
 			}
+
 			.text_item {
 				position: relative;
 				background: #f6f6f6;
 				padding: 30rpx;
 				border-radius: 20rpx;
-				margin-bottom: 26rpx;
+				margin-bottom: 40rpx;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				box-shadow: 0px 0px 50rpx #088c4b;
+				.t-img{
+					width: 169rpx;
+					height: 128rpx;
+					margin-right: 20rpx;
+				}
+				.t-text{
+					width: calc(100% - 189rpx);
+				}
 				.topbox {
 					.stitle {
 						font-weight: bold;
 						font-size: 38rpx;
 						margin-bottom: 40rpx;
 					}
+
 					.num {
 						font-size: 100rpx;
 						font-weight: bold;
@@ -94,6 +115,7 @@
 						top: -4rpx;
 					}
 				}
+
 				.stext {
 					text-align: justify;
 					line-height: 44rpx;

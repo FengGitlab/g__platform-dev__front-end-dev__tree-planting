@@ -236,7 +236,7 @@ var _default =
   methods: {
     subBtn: function subBtn(id) {
       uni.navigateTo({
-        url: "/pages/attractions/content/content?id=" + id });
+        url: "/pages/h5/content?id=" + id });
 
     },
     // 切换子菜单

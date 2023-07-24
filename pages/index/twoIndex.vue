@@ -98,7 +98,7 @@
 					background-color: rgba(255, 255, 255, 0.5);
 					backdrop-filter: blur(3px);//毛玻璃属性
 					text-indent: 2em;
-					line-height: 2em;
+					line-height: 1.5em;
 					overflow: auto;
 					text-align: justify;
 					text-justify: distribute-all-lines;

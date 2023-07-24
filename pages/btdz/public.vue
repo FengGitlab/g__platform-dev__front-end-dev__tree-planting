@@ -5,19 +5,27 @@
 			</view>
 		</view>
 		<view class="box2 my_flex">
-			<view class="b-left">
+			<!-- <view class="b-left">
 				<view class="l-box a-box">
 				</view>
-				<view class="l-box" v-for="(item,index) in channel" :key="index" :class="tabIndex == index?'c-box':''"
-					@click="tapClick(item,index)">
+				<view class="l-box" >
 					{{item}}
 				</view>
-			</view>
+			</view> -->
 			<view class="b-right">
+				<view class="t-title">
+					-全市文字介绍-
+				</view>
 				<view class="content" v-html="newcontent">
 				</view>
-				<view class="img-but" @tap="imgShow">
-					点击查看路线图
+				<view class="t-title">
+					-各区路线图-
+				</view>
+				<view class="img-boxs">
+					<view class="img-but" v-for="(item,index) in channel" :key="index" :class="tabIndex == index?'c-box':''"
+					@click="tapClick(item,index)">
+						{{item}}
+					</view>
 				</view>
 			</view>
 		</view>
@@ -57,6 +65,9 @@
 				this.tabIndex = index
 				this.changType = item
 				this.myPublicList()
+				setTimeout(()=>{
+					this.imgShow()
+				},100)
 			},
 			imgShow() {
 				uni.previewImage({
@@ -89,7 +100,9 @@
 					console.log('eeeeee', res);
 					if (res.data.data.list.length > 0) {
 						that.info = res.data.data.list[0]
-						that.myPublicDetail(that.info.id)
+						if(that.changType == '珠海'){
+							that.myPublicDetail(that.info.id)
+						}
 					} else {
 						that.info = {}
 						that.newcontent = ''
@@ -108,26 +121,7 @@
 				}).then(res => {
 					console.log('详情', res)
 					that.article = res.data.data
-					// var Zz = /(<img\s+.*?style=")(.*?)(".*?>)/g
-					// var newHtml ='' 
-					// console.log(Zz.test(that.article.content))
-					// if (Zz.test(that.article.content)) {
-					// 	newHtml = that.article.content.replace(/(<img\s+.*?style=")(.*?)(".*?>)/g, function(
-					// 		match,
-					// 		p1, p2, p3) {
-					// 		var newStyle = 'width:100%;height:auto;display:block;margin: 10rpx auto;';
-					// 		return p1 + newStyle + p3;
-					// 	});
-					// } else {
-					// 	newHtml = that.article.content ?
-					// 		that.article.content.replace(
-					// 			/\<img/gi,
-					// 			'<img style="width:100%;height:auto;margin:10rpx auto;display:block; " class="so-img" '
-					// 		) :
-					// 		that.article.content;
-					// }
 					that.newcontent = that.$utils.setImgAndText(that.article.content);
-					// if (that.article.thumb) {
 					uni.hideLoading()
 				})
 			},
@@ -186,11 +180,17 @@
 			}
 
 			.b-right {
-				width: calc(100% - 150rpx);
+				width: 100%;
 				height: 100%;
 				padding: 10rpx 30rpx 30rpx;
 				overflow-y: auto;
-
+				
+				.t-title{
+					margin: 30rpx 0px;
+					font-size: 32rpx;
+					font-weight: bold;
+					text-align: center;
+				}
 				.content {
 					text-indent: 2em;
 					color: #333333;
@@ -201,14 +201,21 @@
 					text-justify: distribute-all-lines;
 					text-justify: inter-ideograph;
 				}
-
-				.img-but {
-					width: 250rpx;
-					padding: 15rpx 0rpx;
-					text-align: center;
-					border-radius: 15rpx;
-					margin: auto;
-					background-color: #93e391;
+				.img-boxs{
+					display: flex;
+					align-items: center;
+					justify-content: center;
+					flex-wrap: wrap;
+					.img-but {
+						padding: 15rpx 20rpx;
+						text-align: center;
+						border-radius: 15rpx;
+						margin-right: 15rpx;
+					}
+					.c-box{
+						background-color: #93e391;
+					}
+					
 				}
 			}
 		}

@@ -134,7 +134,6 @@ function setImgAndText(text) {
 			'<img style="width:100%;height:auto;margin:10px auto;display:block; " class="so-img" '
 		) :
 		newHtml;
-	console.log(newHtml)
 	return newHtml
 }
 

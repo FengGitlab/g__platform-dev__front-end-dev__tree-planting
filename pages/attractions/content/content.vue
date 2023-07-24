@@ -18,8 +18,10 @@
 			</view>
 		</view>
 		<view class="c_box">
-			<view class="c_in" v-html="newcontent">
-			</view>
+			<web-view src=""></web-view>
+			<!-- <view class="c_in" v-html="newcontent">
+			</view> -->
+			<mp-html class="c_in" :content="newcontent" />
 		</view>
 
 	</view>
@@ -71,7 +73,7 @@
 					// 		) :
 					// 		that.article.introduce;
 					// }
-
+					// that.newcontent = that.article.introduce;
 					that.newcontent = that.$utils.setImgAndText(that.article.introduce);
 					uni.hideLoading()
 				})
@@ -111,6 +113,7 @@
 					}
 
 					.t_address {
+						margin-top: 15rpx;
 						color: #7a7a7a;
 					}
 				}

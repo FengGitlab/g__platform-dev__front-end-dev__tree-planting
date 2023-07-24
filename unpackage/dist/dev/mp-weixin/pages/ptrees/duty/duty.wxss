@@ -54,7 +54,19 @@
   background: #f6f6f6;
   padding: 30rpx;
   border-radius: 20rpx;
-  margin-bottom: 26rpx;
+  margin-bottom: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0px 0px 50rpx #088c4b;
+}
+.jzjs .jzjs_body .text_item .t-img.data-v-59da78fe {
+  width: 169rpx;
+  height: 128rpx;
+  margin-right: 20rpx;
+}
+.jzjs .jzjs_body .text_item .t-text.data-v-59da78fe {
+  width: calc(100% - 189rpx);
 }
 .jzjs .jzjs_body .text_item .topbox .stitle.data-v-59da78fe {
   font-weight: bold;

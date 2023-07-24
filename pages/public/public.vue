@@ -1,6 +1,6 @@
 <template>
 	<view class="science_wrap">
-		<view class="my_flex nav" v-if="type == 'famous_tree'||type == 'natural'||type == 'animal'">
+		<view class="my_flex nav" v-if="type == 'famous_tree'||type == 'natural'||type == 'animal'||type == 'red_green'">
 			<view @click="tapClick(index,item)" v-for="(item,index) in allItem" :key="index"
 				:class="[tabIndex == index ? 'active': '']">
 				{{item.title}}
@@ -66,6 +66,9 @@
 				case 'animal':
 					this.getAnimalType()
 					break;
+				case 'red_green':
+					this.getRedGreenType()
+					break;
 				default:
 					break;
 			}
@@ -82,8 +85,11 @@
 					})
 				} else {
 					uni.navigateTo({
-						url: '/pages/public/content/content?type=' + this.type + '&id=' + item.id + '&title='+item.title
+						url: "/pages/h5/content?id=" + item.id+'&type='+this.type
 					})
+					// uni.navigateTo({
+					// 	url: '/pages/public/content/content?type=' + this.type + '&id=' + item.id + '&title='+item.title
+					// })
 				}
 			},
 			// 切换子菜单
@@ -114,6 +120,13 @@
 					that.allItem = that.allItem.concat(res.data.data)
 				})
 			},
+			// 红绿迳分类
+			getRedGreenType(){
+				var that = this
+				this.$api.getRedGreenType({}).then(res => {
+					that.allItem = that.allItem.concat(res.data.data)
+				})
+			},
 			// 加载更多
 			moreNews() {
 				if (this.status == 'nomore') {
@@ -125,7 +138,7 @@
 			myPublicList() {
 				var that = this
 				var params = {}
-				if (this.type == 'famous_tree'||this.type == 'natural'||this.type == 'animal') {
+				if (this.type == 'famous_tree'||this.type == 'natural'||this.type == 'animal'||this.type == 'red_green') {
 					params = {
 						limit: 20,
 						page: that.pageIndex,

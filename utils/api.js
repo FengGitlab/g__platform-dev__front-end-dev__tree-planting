@@ -140,4 +140,8 @@ export default {
 	getDjsInfo(params){
 		return how('/api/dajiashuo/info', params, "get")
 	},
+	// 野生动物分类
+	getRedGreenType(params){
+		return how('/api/red_green/types ', params, "get")
+	},
 }

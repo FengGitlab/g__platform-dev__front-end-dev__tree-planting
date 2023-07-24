@@ -49,6 +49,7 @@
   font-weight: bold;
 }
 .content_wrap .c_top .t_info .t_info_text .t_address.data-v-54a3d0d7 {
+  margin-top: 15rpx;
   color: #7a7a7a;
 }
 .content_wrap .c_top .t_info .t_info_but.data-v-54a3d0d7 {

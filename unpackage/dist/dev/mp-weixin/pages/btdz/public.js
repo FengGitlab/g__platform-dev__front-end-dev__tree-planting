@@ -161,6 +161,14 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+
+
+
+
+
+
+
+
 {
   data: function data() {
     return {
@@ -187,10 +195,13 @@ __webpack_require__.r(__webpack_exports__);
   },
   methods: {
     // 切换子菜单
-    tapClick: function tapClick(item, index) {
+    tapClick: function tapClick(item, index) {var _this = this;
       this.tabIndex = index;
       this.changType = item;
       this.myPublicList();
+      setTimeout(function () {
+        _this.imgShow();
+      }, 100);
     },
     imgShow: function imgShow() {
       uni.previewImage({
@@ -223,7 +234,9 @@ __webpack_require__.r(__webpack_exports__);
         console.log('eeeeee', res);
         if (res.data.data.list.length > 0) {
           that.info = res.data.data.list[0];
-          that.myPublicDetail(that.info.id);
+          if (that.changType == '珠海') {
+            that.myPublicDetail(that.info.id);
+          }
         } else {
           that.info = {};
           that.newcontent = '';
@@ -242,26 +255,7 @@ __webpack_require__.r(__webpack_exports__);
       then(function (res) {
         console.log('详情', res);
         that.article = res.data.data;
-        // var Zz = /(<img\s+.*?style=")(.*?)(".*?>)/g
-        // var newHtml ='' 
-        // console.log(Zz.test(that.article.content))
-        // if (Zz.test(that.article.content)) {
-        // 	newHtml = that.article.content.replace(/(<img\s+.*?style=")(.*?)(".*?>)/g, function(
-        // 		match,
-        // 		p1, p2, p3) {
-        // 		var newStyle = 'width:100%;height:auto;display:block;margin: 10rpx auto;';
-        // 		return p1 + newStyle + p3;
-        // 	});
-        // } else {
-        // 	newHtml = that.article.content ?
-        // 		that.article.content.replace(
-        // 			/\<img/gi,
-        // 			'<img style="width:100%;height:auto;margin:10rpx auto;display:block; " class="so-img" '
-        // 		) :
-        // 		that.article.content;
-        // }
         that.newcontent = that.$utils.setImgAndText(that.article.content);
-        // if (that.article.thumb) {
         uni.hideLoading();
       });
     } } };exports.default = _default;
