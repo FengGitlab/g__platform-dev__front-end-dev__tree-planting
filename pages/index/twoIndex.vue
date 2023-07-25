@@ -91,7 +91,7 @@
 				background-repeat: no-repeat;
 				background-size: 100%;
 				.list_text {
-					padding:10rpx 30rpx;
+					padding:50rpx 30rpx;
 					width: 100%;
 					font-size: 32rpx;
 					height: 100%;

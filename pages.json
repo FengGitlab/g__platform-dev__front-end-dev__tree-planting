@@ -10,7 +10,7 @@
 		}, {
 			"path": "pages/activity/activity",
 			"style": {
-				"navigationBarTitleText": "活动报名",
+				"navigationBarTitleText": "活动资讯",
 				"enablePullDownRefresh": false
 			}
 
@@ -185,6 +185,13 @@
 
 		},{
 			"path": "pages/h5/content",
+			"style": {
+				"navigationBarTitleText": "",
+				"enablePullDownRefresh": false
+			}
+
+		},{
+			"path": "pages/h5/details",
 			"style": {
 				"navigationBarTitleText": "",
 				"enablePullDownRefresh": false

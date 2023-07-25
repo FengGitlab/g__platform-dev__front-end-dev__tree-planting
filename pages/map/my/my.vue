@@ -84,7 +84,7 @@
 			GetMyBookRecord() {
 				var that = this
 				let params = {
-					num: 20,
+					limit: 20,
 					page: that.pageIndex
 				}
 				uni.showLoading({

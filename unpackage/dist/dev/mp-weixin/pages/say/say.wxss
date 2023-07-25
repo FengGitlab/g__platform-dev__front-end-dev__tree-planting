@@ -24,19 +24,24 @@
 /* 垂直间距 */
 /* 透明度 */
 /* 文章场景相关 */
+.body.data-v-064b7844 {
+  min-height: 100vh;
+  background-color: #eceaea;
+}
 .dk-image.data-v-064b7844 {
   width: 750rpx;
-  height: 460rpx;
+  height: 500rpx;
   display: flex;
   justify-content: center;
   align-items: center;
+  flex-wrap: wrap;
   background-color: #fff;
   padding-top: 30rpx;
 }
 .dk-image .avatar-wrapper.data-v-064b7844 {
   width: 400rpx;
   height: 400rpx;
-  border: 1px solid #a3a3a3;
+  border: 1px solid #cacaca;
   border-radius: 10rpx;
   overflow: hidden;
 }
@@ -46,33 +51,51 @@
 }
 .r-box.data-v-064b7844 {
   width: 100%;
-  margin: 30rpx 0px;
-  padding: 30rpx;
   background-color: #fff;
+  text-align: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
-.r-box .radio.data-v-064b7844 {
-  margin-right: 30rpx;
+.r-box .r-label.data-v-064b7844 {
+  width: 50%;
+  padding: 20rpx 0px;
+  text-align: center;
+}
+.r-box .r-label image.data-v-064b7844 {
+  width: 150rpx;
+  height: 60rpx;
+}
+.r-box .c-label.data-v-064b7844 {
+  border-top-right-radius: 20rpx;
+  background-color: #eceaea;
+}
+.r-box .c-label1.data-v-064b7844 {
+  border-top-left-radius: 20rpx;
+  background-color: #eceaea;
 }
 .t-box.data-v-064b7844 {
   width: 100%;
-  background-color: #fff;
   padding: 30rpx;
 }
 .t-box .t-text.data-v-064b7844 {
-  width: 100%;
+  width: 90%;
   min-height: 100rpx;
+  border: 1px solid #3f3f3f;
+  padding: 30rpx;
+  border-radius: 10rpx;
+  background-color: #fff;
 }
 .sub_btn.data-v-064b7844 {
   margin: auto;
   margin-top: 30rpx;
   border-radius: 20rpx;
-  width: 400rpx;
-  height: 100rpx;
+  width: 90%;
+  height: 80rpx;
   text-align: center;
-  line-height: 100rpx;
+  line-height: 80rpx;
   font-size: 36rpx;
-  font-weight: bold;
   color: #fff;
-  background-color: #11e311;
+  background-color: #24aa56;
 }
 

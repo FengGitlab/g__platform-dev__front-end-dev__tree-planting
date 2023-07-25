@@ -27,6 +27,7 @@
     "pages/activity/verifier/verifier",
     "pages/h5/h5",
     "pages/h5/content",
+    "pages/h5/details",
     "pages/pdf/pdf",
     "pages/user/grzl/grzl",
     "pages/btdz/public",

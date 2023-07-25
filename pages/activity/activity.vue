@@ -17,9 +17,9 @@
 				{{item.title}}
 			</view>
 		</view>
-		<view class="list_box">
+		<view class="list_box" v-if="tabIndex == 0">
 			<view class="with_cover" v-if="newsList[0]">
-				<image :src="newsList[0].thumb?newsList[0].thumb:'https://oss.zhrct.com/hdres/tree/emptyimg.png'"
+				<image :src="newsList[0].thumb?newsList[0].thumb:'https://oss.zhrct.com/hdres/tree/mr.jpg'"
 					mode="aspectFill" class="ac_cover" @click="subBtn(newsList[0].id)"></image>
 				<view class="my_flex info" @click="subBtn(newsList[0].id)">
 					<view>
@@ -54,10 +54,22 @@
 						</view>
 					</view>
 				</view>
-				<uni-load-more :status="status" :content-text="contentText" />
 			</view>
 		</view>
-
+		<view v-else>
+			<view class="in_litem my_flex" v-for="(item,index) in newsList" :key="index" @click="subBtn(item.id)">
+				<image :src="item.thumb?item.thumb:'https://oss.zhrct.com/hdres/tree/mr.jpg'" mode="aspectFill"></image>
+				<view class="in_info">
+					<view class="title ov2">{{item.title}}</view>
+					<view class="time">{{item.start_time}}</view>
+				</view>
+			</view>
+			
+		</view>
+		<view class="empty_wrap" v-if="isNoData">
+			<image style="width: 500rpx;" src="https://oss.zhrct.com/hdres/tree/emptyimg.png" mode="widthFix"></image>
+		</view>
+		<uni-load-more :status="status" :content-text="contentText" />
 	</view>
 </template>
 
@@ -93,7 +105,7 @@
 		methods: {
 			subBtn(id) {
 				uni.navigateTo({
-					url: "/pages/activity/details/details?id=" + id
+					url: "/pages/h5/details?id=" + id
 				})
 			},
 			gotoApl(id) {
@@ -163,6 +175,7 @@
 		.nav {
 			justify-content: space-between;
 			margin-bottom: 30rpx;
+			padding: 0px 150rpx;
 		}
 
 		.nav_wrap {
@@ -194,6 +207,38 @@
 			.my_flex {
 				flex-direction: column;
 				padding: 16rpx 22rpx;
+			}
+		}
+		
+		.in_litem {
+			width: 670rpx;
+			background: #fff;
+			padding: 20rpx;
+			align-items: center;
+			margin: 0px auto;
+			margin-bottom: 20rpx;
+			border-radius: 12rpx;
+		
+			image {
+				min-width: 210rpx;
+				width: 210rpx;
+				height: 140rpx;
+				object-fit: cover;
+				margin-right: 20rpx;
+			}
+		
+			.title {
+				margin-bottom: 16rpx;
+			}
+		
+			.time {
+				font-size: 24rpx;
+				color: #999;
+			}
+		
+			.in_info {
+				min-width: calc(100% - 230rpx);
+				height: 100%;
 			}
 		}
 

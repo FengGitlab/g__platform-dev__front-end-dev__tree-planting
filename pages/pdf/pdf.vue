@@ -56,7 +56,7 @@
 			myPublicList() {
 				var that = this
 				var params = params = {
-						num: 20,
+						limit: 20,
 						page: that.pageIndex
 					}
 				uni.showLoading({

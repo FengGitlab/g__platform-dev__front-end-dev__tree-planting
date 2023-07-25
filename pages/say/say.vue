@@ -2,22 +2,20 @@
 	<view class="body">
 		<auth />
 		<view class="dk-image">
-			<view class="avatar-wrapper" v-html="" @click="onChooseAvatar">
+			<view class="avatar-wrapper" @click="onChooseAvatar">
 				<image class="avatar" :src="avatarUrl" mode="aspectFill"></image>
 			</view>
 		</view>
 		<view class="r-box">
-			<radio-group @change="setCheng">
-				<label class="radio">
-					<radio :value="0" :checked="rChange == 0?'true':''" />点赞
-				</label>
-				<label class="radio">
-					<radio :value="1" :checked="rChange == 1?'true':''" />曝光
-				</label>
-			</radio-group>
+			<view :class="rChange == 0?'r-label c-label':'r-label'" @click="setCheng(0)">
+				<image class="avatar" src="https://oss.zhrct.com/hdres/tree/dz.png" mode="aspectFill"></image>
+			</view>
+			<view :class="rChange == 1?'r-label c-label1':'r-label'" @click="setCheng(1)">
+				<image class="avatar" src="https://oss.zhrct.com/hdres/tree/bg.png" mode="aspectFill"></image>
+			</view>
 		</view>
-		<view class="t-box" v-if="rChange == 2">
-			<textarea class="t-text" v-model="sayText" auto-height placeholder="请输入曝光语" />
+		<view class="t-box">
+			<textarea class="t-text" v-model="sayText" auto-height placeholder="请填写意见,非必填" />
 		</view>
 		<view class="sub_btn" @click="djsSubmit">
 			提交
@@ -31,7 +29,7 @@
 		data() {
 			return {
 				points: 5,
-				avatarUrl: 'https://oss.zhrct.com/hdres/tree/tp.png',
+				avatarUrl: 'https://oss.zhrct.com/hdres/tree/tp.jpg',
 				upLoadImgPath: '',
 				id: '',
 				time: '',
@@ -49,7 +47,7 @@
 		methods: {
 			setCheng(e) {
 				console.log(e)
-				this.rChange = e.detail.value
+				this.rChange = e
 			},
 			onChooseAvatar() {
 				var that = this
@@ -101,19 +99,24 @@
 </script>
 
 <style lang="scss" scoped>
+	.body{
+		min-height: 100vh;
+		background-color: #eceaea;
+	}
 	.dk-image {
 		width: 750rpx;
-		height: 460rpx;
+		height: 500rpx;
 		display: flex;
 		justify-content: center;
 		align-items: center;
+		flex-wrap: wrap;
 		background-color: #fff;
 		padding-top: 30rpx;
 
 		.avatar-wrapper {
 			width: 400rpx;
 			height: 400rpx;
-			border: 1px solid #a3a3a3;
+			border: 1px solid #cacaca;
 			border-radius: 10rpx;
 			overflow: hidden;
 
@@ -126,23 +129,41 @@
 
 	.r-box {
 		width: 100%;
-		margin: 30rpx 0px;
-		padding: 30rpx;
 		background-color: #fff;
-
-		.radio {
-			margin-right: 30rpx;
+		text-align: center;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		.r-label{
+			width: 50%;
+			padding: 20rpx 0px;
+			text-align: center;
+			image{
+				width: 150rpx;
+				height: 60rpx;
+			}
+		}
+		.c-label{
+			border-top-right-radius: 20rpx;
+			background-color: #eceaea;
+		}
+		.c-label1{
+			border-top-left-radius: 20rpx;
+			background-color: #eceaea;
 		}
 	}
 
 	.t-box {
 		width: 100%;
-		background-color: #fff;
 		padding: 30rpx;
 
 		.t-text {
-			width: 100%;
+			width: 90%;
 			min-height: 100rpx;
+			border: 1px solid #3f3f3f;
+			padding: 30rpx;
+			border-radius: 10rpx;
+			background-color: #fff;
 		}
 	}
 
@@ -150,13 +171,12 @@
 		margin: auto;
 		margin-top: 30rpx;
 		border-radius: 20rpx;
-		width: 400rpx;
-		height: 100rpx;
+		width: 90%;
+		height: 80rpx;
 		text-align: center;
-		line-height: 100rpx;
+		line-height: 80rpx;
 		font-size: 36rpx;
-		font-weight: bold;
 		color: #fff;
-		background-color: #11e311;
+		background-color: #24aa56;
 	}
 </style>

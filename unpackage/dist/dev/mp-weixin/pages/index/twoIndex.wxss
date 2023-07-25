@@ -71,7 +71,7 @@
   background-size: 100%;
 }
 .home .box2 .list_wrap .list_text.data-v-ce77dc88 {
-  padding: 10rpx 30rpx;
+  padding: 50rpx 30rpx;
   width: 100%;
   font-size: 32rpx;
   height: 100%;

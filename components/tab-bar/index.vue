@@ -37,6 +37,10 @@
 							})
 							break
 						case 2:
+						    let arr = getCurrentPages()
+							if(arr[arr.length - 1].route == "pages/user/user"){
+								break
+							}
 							uni.navigateTo({
 								url: "/pages/user/user"
 							})
