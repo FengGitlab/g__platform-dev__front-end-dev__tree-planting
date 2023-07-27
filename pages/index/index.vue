@@ -47,6 +47,7 @@
 		onShareAppMessage() {
 			return {
 				title: '人人动手 绿美珠海',
+				imageUrl: 'https://oss.zhrct.com/hdres/tree/fx.jpg',
 				path: '/pages/index/index'
 			}
 		},

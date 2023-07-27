@@ -6,7 +6,7 @@ Vue.use(Vuex)
 const store = new Vuex.Store({
 	state: {
 		access_token: uni.getStorageSync('access_token') || null,
-		cats_info:uni.getStorageSync('cats_info') || null
+		cats_info:uni.getStorageSync('cats_info') || {head_img:'https://oss.zhrct.com/hdres/tree/emptyimg.png',back_img:'https://oss.zhrct.com/hdres/tree/emptyimg.png'}
 	},
 	mutations: {
 		setAccessToken(state, val) {

@@ -15,7 +15,7 @@
 			</view>
 		</view>
 		<view class="t-box">
-			<textarea class="t-text" v-model="sayText" auto-height placeholder="请填写意见,非必填" />
+			<textarea class="t-text" v-model="sayText" auto-height placeholder="请填写您的意见！" />
 		</view>
 		<view class="sub_btn" @click="djsSubmit">
 			提交

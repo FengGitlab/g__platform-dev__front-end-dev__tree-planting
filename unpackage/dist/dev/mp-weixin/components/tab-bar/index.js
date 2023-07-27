@@ -148,7 +148,7 @@ var _default =
     goTo: function goTo(n) {
       switch (n) {
         case 1:
-          uni.redirectTo({
+          uni.switchTab({
             url: "/pages/index/index" });
 
           break;
@@ -157,7 +157,7 @@ var _default =
           if (arr[arr.length - 1].route == "pages/user/user") {
             break;
           }
-          uni.navigateTo({
+          uni.switchTab({
             url: "/pages/user/user" });
 
           break;

@@ -42,10 +42,11 @@
 
 
 
+
 /*每个页面公共css */
 page, page {
 	overflow-x: hidden;
-	background: #efefef;
+	background: #fff;
 	font-family: Microsoft Yahei,sans-serif;
 	color: #333;
 	font-size: 28rpx;

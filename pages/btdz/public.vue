@@ -13,9 +13,9 @@
 				</view>
 			</view> -->
 			<view class="b-right">
-				<view class="t-title">
+				<!-- <view class="t-title">
 					-全市文字介绍-
-				</view>
+				</view> -->
 				<view class="content" v-html="newcontent">
 				</view>
 				<view class="t-title">

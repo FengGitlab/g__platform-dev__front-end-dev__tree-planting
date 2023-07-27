@@ -34,6 +34,7 @@
 		},
 		onShow: function() {
 			console.log('App Show')
+			uni.hideTabBar()
 		},
 		onHide: function() {
 			console.log('App Hide')
@@ -45,7 +46,7 @@
 	/*每个页面公共css */
 	html, body {
 		overflow-x: hidden;
-		background: #efefef;
+		background: #fff;
 		font-family: Microsoft Yahei,sans-serif;
 		color: #333;
 		font-size: 28rpx;

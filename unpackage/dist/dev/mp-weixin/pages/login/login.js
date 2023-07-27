@@ -162,7 +162,7 @@ var _index = _interopRequireDefault(__webpack_require__(/*! @/store/index.js */ 
   methods: _objectSpread(_objectSpread({},
   (0, _vuex.mapActions)(["setAccessToken"])), {}, {
     backHome: function backHome() {
-      uni.navigateTo({
+      uni.switchTab({
         url: "/pages/index/index" });
 
     },

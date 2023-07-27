@@ -71,7 +71,7 @@
   background-size: 100%;
 }
 .home .box2 .list_wrap .list_text.data-v-ce77dc88 {
-  padding: 50rpx 30rpx;
+  padding: 50rpx;
   width: 100%;
   font-size: 32rpx;
   height: 100%;
@@ -79,7 +79,7 @@
   -webkit-backdrop-filter: blur(3px);
           backdrop-filter: blur(3px);
   text-indent: 2em;
-  line-height: 1.5em;
+  line-height: 1.6em;
   overflow: auto;
   text-align: justify;
   text-justify: distribute-all-lines;

@@ -81,7 +81,7 @@
 		}, {
 			"path": "pages/activity/my/my",
 			"style": {
-				"navigationBarTitleText": "活动签到",
+				"navigationBarTitleText": "我的活动",
 				"enablePullDownRefresh": false
 			}
 
@@ -234,6 +234,24 @@
 
 		}
 	],
+	"tabBar": {
+		"color": "#ffffff",
+		"selectedColor": "#ffffff",
+		"borderStyle": "white",
+		"backgroundColor": "#ffffff",
+		"list": [{
+				"pagePath": "pages/index/index",
+				"text": "首页"
+				// "iconPath": "/static/tabbar/icon_chat.png",
+				// "selectedIconPath": "/static/tabbar/icon_chat_hove.png"
+			},{
+				"pagePath": "pages/user/user",
+				"text": "个人中心"
+				// "iconPath": "/static/tabbar/icon_chat.png",
+				// "selectedIconPath": "/static/tabbar/icon_chat_hove.png"
+			}
+		]
+	},
 	"globalStyle": {
 		"navigationBarTextStyle": "black",
 		"navigationBarTitleText": "uni-app",

@@ -91,14 +91,14 @@
 				background-repeat: no-repeat;
 				background-size: 100%;
 				.list_text {
-					padding:50rpx 30rpx;
+					padding:50rpx;
 					width: 100%;
 					font-size: 32rpx;
 					height: 100%;
 					background-color: rgba(255, 255, 255, 0.5);
 					backdrop-filter: blur(3px);//毛玻璃属性
 					text-indent: 2em;
-					line-height: 1.5em;
+					line-height: 1.6em;
 					overflow: auto;
 					text-align: justify;
 					text-justify: distribute-all-lines;
