@@ -176,6 +176,7 @@
 
 <style lang="scss" scoped>
 	.science_wrap {
+		background-color: #eeeeee;
 		height: 100vh;
 		.nav {
 			justify-content: space-between;

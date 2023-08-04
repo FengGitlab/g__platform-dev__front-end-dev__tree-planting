@@ -1,7 +1,7 @@
 <template>
 	<view class="home">
 		<view class="swiper_wrap">
-			<view class="swiper_image">
+			<view class="swiper_image" :style="{backgroundImage: 'url('+cats_info.head_img+')'}">
 			</view>
 		</view>
 		<view class="box2 my_flex">
@@ -34,6 +34,7 @@
 </template>
 
 <script>
+	import { mapState } from "vuex";
 	import tabBar from '@/components/tab-bar/index.vue'
 	export default {
 		data() {
@@ -52,6 +53,9 @@
 				catid: '',
 			}
 		},
+		computed: {
+		    ...mapState(["cats_info"]),
+		  },
 		components: {
 			tabBar
 		},
@@ -139,7 +143,7 @@
 			.swiper_image {
 				width: 100%;
 				height: 290rpx;
-				background-image: url('https://oss.zhrct.com/hdres/tree/btdz.jpg?1');
+				// background-image: url('https://zhtree.zhrct.com/uploads/images/20230727/b76bf5f7760ec6c632f9d76fb7bc3a8f.jpg');
 				background-position: center;
 				background-repeat: no-repeat;
 				background-size: 100% auto;

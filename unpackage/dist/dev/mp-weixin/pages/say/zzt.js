@@ -247,7 +247,7 @@ var _default =
                   }));case 3:case "end":return _context.stop();}}}, _callee);}))();
     },
     goIndex: function goIndex() {
-      uni.redirectTo({
+      uni.switchTab({
         url: "/pages/index/index" });
 
     } } };exports.default = _default;

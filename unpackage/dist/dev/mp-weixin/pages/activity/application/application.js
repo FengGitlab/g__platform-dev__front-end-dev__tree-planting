@@ -261,7 +261,8 @@ var _idcard = _interopRequireDefault(__webpack_require__(/*! ../../../utils/idca
       // } else {
       // 	return true
       // }
-      var rule1 = /([0-9]{6,6}$)/;
+      var rule1 = /([0-9xX]{6,6}$)/;
+
       if (!rule1.test(e)) {
         uni.showToast({
           title: '第' + (index + 1) + '个用户身份证信息有误',

@@ -41,6 +41,7 @@
 			}
 		},
 		onLoad(){
+			uni.hideTabBar()
 			this.myPublicList()
 			this.getCatsList()
 		},

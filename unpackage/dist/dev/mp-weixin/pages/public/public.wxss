@@ -25,6 +25,7 @@
 /* 透明度 */
 /* 文章场景相关 */
 .science_wrap.data-v-e1a4b4b4 {
+  background-color: #eeeeee;
   height: 100vh;
 }
 .science_wrap .nav.data-v-e1a4b4b4 {
