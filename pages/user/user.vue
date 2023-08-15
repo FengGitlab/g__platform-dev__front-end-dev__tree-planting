@@ -15,8 +15,8 @@
 				</view>
 			</view>
 			<view class="card my_flex">
-				<view class="my_flex c_i">
-					<text>我的证书（张）</text>
+				<view class="my_flex c_i" @click="goToSpecies">
+					<text>我的认种认养</text>
 					<text class="num">{{userInfo.my_cert}}</text>
 				</view>
 				<view class="c-line">
@@ -117,6 +117,11 @@
 			goToMy(){
 				uni.navigateTo({
 					url: '/pages/activity/my/my'
+				})
+			},
+			goToSpecies(){
+				uni.navigateTo({
+					url: '/pages/species/public'
 				})
 			},
 			goToKa(){
@@ -258,6 +263,7 @@
 				border-radius: 16rpx;
 				padding: 25rpx;
 				margin-bottom: 25rpx;
+				box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.1);
 				image {
 					width: 60rpx;
 					height: 70rpx;

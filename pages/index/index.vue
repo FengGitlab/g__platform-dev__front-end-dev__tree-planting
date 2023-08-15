@@ -164,12 +164,12 @@
 				background-image: url('https://oss.zhrct.com/hdres/tree/jzjj.png');
 			}
 			.swiper_top_right_tab{
-				width: 100rpx;
-				height: 100rpx;
+				width: 232rpx;
+				height: 80rpx;
 				position: absolute;
-				top: 260rpx;
+				top: 270rpx;
 				right: 20rpx;
-				background-image: url('https://oss.zhrct.com/hdres/tree/djs.png');
+				background-image: url('https://oss.zhrct.com/hdres/tree/djs.png?1');
 			}
 			.swiper-buts{
 				width: 100%;

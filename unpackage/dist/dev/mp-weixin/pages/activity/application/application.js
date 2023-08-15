@@ -98,10 +98,10 @@ var components
 try {
   components = {
     auth: function() {
-      return Promise.all(/*! import() | components/auth/auth */[__webpack_require__.e("common/vendor"), __webpack_require__.e("components/auth/auth")]).then(__webpack_require__.bind(null, /*! @/components/auth/auth.vue */ 327))
+      return Promise.all(/*! import() | components/auth/auth */[__webpack_require__.e("common/vendor"), __webpack_require__.e("components/auth/auth")]).then(__webpack_require__.bind(null, /*! @/components/auth/auth.vue */ 179))
     },
     uniIcons: function() {
-      return Promise.all(/*! import() | uni_modules/uni-icons/components/uni-icons/uni-icons */[__webpack_require__.e("common/vendor"), __webpack_require__.e("uni_modules/uni-icons/components/uni-icons/uni-icons")]).then(__webpack_require__.bind(null, /*! @/uni_modules/uni-icons/components/uni-icons/uni-icons.vue */ 319))
+      return Promise.all(/*! import() | uni_modules/uni-icons/components/uni-icons/uni-icons */[__webpack_require__.e("common/vendor"), __webpack_require__.e("uni_modules/uni-icons/components/uni-icons/uni-icons")]).then(__webpack_require__.bind(null, /*! @/uni_modules/uni-icons/components/uni-icons/uni-icons.vue */ 358))
     }
   }
 } catch (e) {
@@ -197,7 +197,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-var _idcard = _interopRequireDefault(__webpack_require__(/*! ../../../utils/idcard.js */ 119));function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}var auth = function auth() {Promise.all(/*! require.ensure | components/auth/auth */[__webpack_require__.e("common/vendor"), __webpack_require__.e("components/auth/auth")]).then((function () {return resolve(__webpack_require__(/*! ../../../components/auth/auth.vue */ 327));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var _default =
+var _idcard = _interopRequireDefault(__webpack_require__(/*! ../../../utils/idcard.js */ 119));function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}var auth = function auth() {Promise.all(/*! require.ensure | components/auth/auth */[__webpack_require__.e("common/vendor"), __webpack_require__.e("components/auth/auth")]).then((function () {return resolve(__webpack_require__(/*! ../../../components/auth/auth.vue */ 179));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var _default =
 {
   data: function data() {
     return {

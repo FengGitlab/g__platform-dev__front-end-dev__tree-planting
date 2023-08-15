@@ -32,7 +32,11 @@
     "pages/user/grzl/grzl",
     "pages/btdz/public",
     "pages/say/say",
-    "pages/say/zzt"
+    "pages/say/zzt",
+    "pages/species/species",
+    "pages/species/clock",
+    "pages/species/public",
+    "pages/species/footprint"
   ],
   "subPackages": [],
   "window": {
@@ -58,7 +62,8 @@
     ]
   },
   "requiredPrivateInfos": [
-    "getLocation"
+    "getLocation",
+    "chooseLocation"
   ],
   "permission": {
     "scope.userLocation": {

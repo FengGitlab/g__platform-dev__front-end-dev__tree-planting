@@ -1,16 +1,17 @@
 <template>
 	<view class="science_wrap">
+		<auth @finsh="handleOk" />
 		<view class="my_flex nav" v-if="type == 'famous_tree'||type == 'natural'||type == 'animal'||type == 'red_green'">
 			<view @click="tapClick(index,item)" v-for="(item,index) in allItem" :key="index"
 				:class="[tabIndex == index ? 'active': '']">
-				{{item.title}}
+				{{type == 'clockin_activity'?item.name:item.title}}
 			</view>
 		</view>
 		<view class="in_litem my_flex" v-for="(item,index) in pageList" :key="index" @click="subBtn(item)">
 			<image :src="item.thumb" mode="aspectFill"></image>
 			<view class="in_info">
 				<view class="title ov2">{{item.title}}</view>
-				<view class="time">{{item.inputtime}}</view>
+				<view class="time" v-if="catid != 50">{{type == 'clockin_activity'?item.start_time:item.inputtime}}</view>
 			</view>
 		</view>
 		<view class="empty_wrap" v-if="isNoData">
@@ -21,6 +22,7 @@
 </template>
 
 <script>
+	import auth from '../../components/auth/auth.vue'
 	export default {
 		data() {
 			return {
@@ -78,10 +80,24 @@
 			this.moreNews()
 		},
 		methods: {
+			handleOk(e) {},
 			subBtn(item) {
 				if (item.link) {
 					uni.navigateTo({
 						url: '/pages/h5/h5?link=' + item.link
+					})
+				}else if(this.type == 'clockin_activity'){
+					this.$api.getCheckEnroll({id:item.id}).then(res=>{
+						console.log(res)
+						if(res.data.data == 0){
+							uni.navigateTo({
+								url: "/pages/species/species?id=" + item.id
+							})
+						}else{
+							uni.navigateTo({
+								url: "/pages/species/clock?id="+res.data.data
+							})
+						}
 					})
 				} else {
 					uni.navigateTo({
@@ -176,7 +192,6 @@
 
 <style lang="scss" scoped>
 	.science_wrap {
-		background-color: #eeeeee;
 		height: 100vh;
 		.nav {
 			justify-content: space-between;
@@ -191,6 +206,7 @@
 			margin: 0px auto;
 			margin-bottom: 20rpx;
 			border-radius: 12rpx;
+			box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.1);
 
 			image {
 				min-width: 210rpx;

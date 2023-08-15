@@ -144,4 +144,36 @@ export default {
 	getRedGreenType(params){
 		return how('/api/red_green/types ', params, "get")
 	},
+	// 认养分类
+	getClockinType(params){
+		return how('/api/clockin_activity/type', params, "get")
+	},
+	// 认种认养报名
+	clockinActivityEnroll(params) {
+		return how('/api/clockin_activity/enroll', params, "post")
+	},
+	// 我的认养详情
+	getMyEnrollDetail(params){
+		return how('/api/clockin_activity/my_enroll_detail', params, "get")
+	},
+	// 认养是否报名
+	getCheckEnroll(params){
+		return how('/api/clockin_activity/check_enroll', params, "get")
+	},
+	// 认种认养打卡
+	clockinActivityClockin(params) {
+		return how('/api/clockin_activity/clockin', params, "post")
+	},
+	// 检查今天认种认养是否打卡打卡
+	checkClockin(params) {
+		return how('/api/clockin_activity/check_clockin', params, "get")
+	},
+	// 打卡列表
+	getClockinList(params) {
+		return how('/api/clockin_activity/clockin_list', params, "get")
+	},
+	// 我的认种认养报名列表
+	myClockinEnrollList(params) {
+		return how('/api/clockin_activity/my_enroll_list', params, "get")
+	},
 }

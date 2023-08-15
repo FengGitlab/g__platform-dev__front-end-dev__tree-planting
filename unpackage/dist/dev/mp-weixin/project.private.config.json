@@ -5,21 +5,21 @@
             "list": [
                 {
                     "name": "",
-                    "pathName": "pages/say/zzt",
-                    "query": "",
+                    "pathName": "pages/public/public",
+                    "query": "title=认种认养&type=clockin_activity",
                     "launchMode": "default",
                     "scene": null
                 },
                 {
                     "name": "",
-                    "pathName": "pages/activity/application/application",
-                    "query": "id=17",
+                    "pathName": "pages/species/clock",
+                    "query": "id=8",
                     "launchMode": "default",
                     "scene": null
                 },
                 {
                     "name": "",
-                    "pathName": "pages/activity/activity",
+                    "pathName": "pages/species/public",
                     "query": "",
                     "launchMode": "default",
                     "scene": null

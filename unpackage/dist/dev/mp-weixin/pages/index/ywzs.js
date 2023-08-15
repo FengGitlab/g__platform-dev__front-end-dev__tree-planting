@@ -132,7 +132,7 @@ __webpack_require__.r(__webpack_exports__);
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
-/* WEBPACK VAR INJECTION */(function(uni) {Object.defineProperty(exports, "__esModule", { value: true });exports.default = void 0;var Litem = function Litem() {__webpack_require__.e(/*! require.ensure | pages/index/indexList */ "pages/index/indexList").then((function () {return resolve(__webpack_require__(/*! @/pages/index/indexList.vue */ 298));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var tabBar = function tabBar() {__webpack_require__.e(/*! require.ensure | components/tab-bar/index */ "components/tab-bar/index").then((function () {return resolve(__webpack_require__(/*! @/components/tab-bar/index.vue */ 305));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var _default =
+/* WEBPACK VAR INJECTION */(function(uni) {Object.defineProperty(exports, "__esModule", { value: true });exports.default = void 0;var Litem = function Litem() {__webpack_require__.e(/*! require.ensure | pages/index/indexList */ "pages/index/indexList").then((function () {return resolve(__webpack_require__(/*! @/pages/index/indexList.vue */ 337));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var tabBar = function tabBar() {__webpack_require__.e(/*! require.ensure | components/tab-bar/index */ "components/tab-bar/index").then((function () {return resolve(__webpack_require__(/*! @/components/tab-bar/index.vue */ 344));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var _default =
 
 
 

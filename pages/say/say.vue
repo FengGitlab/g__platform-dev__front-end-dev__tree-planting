@@ -39,10 +39,9 @@
 			}
 		},
 		components: {
-			auth
 		},
 		onLoad() {
-
+			this.$utils.getSetting()
 		},
 		methods: {
 			setCheng(e) {

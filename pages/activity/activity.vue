@@ -168,7 +168,6 @@
 
 <style lang="scss" scoped>
 	.ac {
-		background-color: #eeeeee;
 		.list_box{
 			padding: 0px 40rpx;
 		}
@@ -247,6 +246,7 @@
 			background: #fff;
 			border-radius: 20rpx;
 			margin-bottom: 50rpx;
+			box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.1);
 
 			.ac_cover {
 				width: 100%;

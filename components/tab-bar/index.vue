@@ -66,6 +66,7 @@
 		position: fixed;
 		left: 0px;
 		bottom: 0px;
+		box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.1);
 		.tab-index{
 			.tab-image{
 				width: 36rpx;

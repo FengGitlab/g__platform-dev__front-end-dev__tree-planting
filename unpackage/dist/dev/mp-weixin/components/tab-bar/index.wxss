@@ -35,6 +35,7 @@
   position: fixed;
   left: 0px;
   bottom: 0px;
+  box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.1);
 }
 .tab-box .tab-index .tab-image.data-v-7515bb73 {
   width: 36rpx;

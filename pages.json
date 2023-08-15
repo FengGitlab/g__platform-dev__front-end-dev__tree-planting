@@ -221,17 +221,40 @@
 		},{
 			"path": "pages/say/say",
 			"style": {
-				"navigationBarTitleText": "大家说",
+				"navigationBarTitleText": "绿美大家说",
 				"enablePullDownRefresh": false
 			}
 
 		},{
 			"path": "pages/say/zzt",
 			"style": {
-				"navigationBarTitleText": "大家说",
+				"navigationBarTitleText": "绿美大家说",
 				"enablePullDownRefresh": false
 			}
-
+		},{
+			"path": "pages/species/species",
+			"style": {
+				"navigationBarTitleText": "认种认养",
+				"enablePullDownRefresh": false
+			}
+		},{
+			"path": "pages/species/clock",
+			"style": {
+				"navigationBarTitleText": "打卡",
+				"enablePullDownRefresh": false
+			}
+		},{
+			"path": "pages/species/public",
+			"style": {
+				"navigationBarTitleText": "我的认种认养",
+				"enablePullDownRefresh": false
+			}
+		},{
+			"path": "pages/species/footprint",
+			"style": {
+				"navigationBarTitleText": "足迹",
+				"enablePullDownRefresh": false
+			}
 		}
 	],
 	"tabBar": {

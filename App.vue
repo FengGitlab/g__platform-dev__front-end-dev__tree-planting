@@ -86,6 +86,7 @@
 		padding: 0 40rpx;
 		background: #fff;
 		overflow-x: auto;
+		box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.1);
 	}
 	.nav  view {
 		min-width: 110rpx;

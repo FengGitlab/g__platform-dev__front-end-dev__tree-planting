@@ -58,13 +58,13 @@
             "minified" : true
         },
         "usingComponents" : true,
-		"requiredPrivateInfos" : [ "getLocation" ],
+        "requiredPrivateInfos" : [ "getLocation","chooseLocation" ],
         "permission" : {
             "scope.userLocation" : {
                 "desc" : "为了提供更好的定位服务"
             }
         },
-		"lazyCodeLoading": "requiredComponents"
+        "lazyCodeLoading" : "requiredComponents"
     },
     "mp-alipay" : {
         "usingComponents" : true
@@ -78,5 +78,14 @@
     "uniStatistics" : {
         "enable" : false
     },
-    "vueVersion" : "2"
+    "vueVersion" : "2",
+    "h5" : {
+        "sdkConfigs" : {
+            "maps" : {
+                "qqmap" : {
+                    "key" : "AYIBZ-HCBCG-L6FQI-I6UXG-2JBLQ-YAFWC"
+                }
+            }
+        }
+    }
 }
