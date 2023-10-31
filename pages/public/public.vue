@@ -1,17 +1,16 @@
 <template>
 	<view class="science_wrap">
-		<auth @finsh="handleOk" />
 		<view class="my_flex nav" v-if="type == 'famous_tree'||type == 'natural'||type == 'animal'||type == 'red_green'">
 			<view @click="tapClick(index,item)" v-for="(item,index) in allItem" :key="index"
 				:class="[tabIndex == index ? 'active': '']">
 				{{type == 'clockin_activity'?item.name:item.title}}
 			</view>
 		</view>
-		<view class="in_litem my_flex" v-for="(item,index) in pageList" :key="index" @click="subBtn(item)">
+		<view class="in_litem my_flex" v-for="(item,index) in pageList" :key="index" :class="item.is_end&&item.is_end==1?'show_in':''" @click="subBtn(item)">
 			<image :src="item.thumb" mode="aspectFill"></image>
 			<view class="in_info">
 				<view class="title ov2">{{item.title}}</view>
-				<view class="time" v-if="catid != 50">{{type == 'clockin_activity'?item.start_time:item.inputtime}}</view>
+				<view class="time" v-if="catid != 50">{{type == 'clockin_activity'||type == 'donation'?item.start_time:item.inputtime}}</view>
 			</view>
 		</view>
 		<view class="empty_wrap" v-if="isNoData">
@@ -98,6 +97,10 @@
 								url: "/pages/species/clock?id="+res.data.data
 							})
 						}
+					})
+				}else if(this.type == 'donation'){
+					uni.navigateTo({
+						url: "/pages/contribution/contribution?id="+item.id
 					})
 				} else {
 					uni.navigateTo({
@@ -229,6 +232,9 @@
 				min-width: calc(100% - 230rpx);
 				height: 100%;
 			}
+		}
+		.show_in{
+			background: #d8d8d8;
 		}
 	}
 </style>

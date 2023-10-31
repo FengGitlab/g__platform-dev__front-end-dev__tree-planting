@@ -176,4 +176,8 @@ export default {
 	myClockinEnrollList(params) {
 		return how('/api/clockin_activity/my_enroll_list', params, "get")
 	},
+	// 认中认养详情
+	getDetail(params){
+		return how('/api/clockin_activity/detail', params, "get")
+	},
 }

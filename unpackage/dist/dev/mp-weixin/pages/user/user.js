@@ -97,11 +97,8 @@ __webpack_require__.r(__webpack_exports__);
 var components
 try {
   components = {
-    auth: function() {
-      return Promise.all(/*! import() | components/auth/auth */[__webpack_require__.e("common/vendor"), __webpack_require__.e("components/auth/auth")]).then(__webpack_require__.bind(null, /*! @/components/auth/auth.vue */ 179))
-    },
     uniIcons: function() {
-      return Promise.all(/*! import() | uni_modules/uni-icons/components/uni-icons/uni-icons */[__webpack_require__.e("common/vendor"), __webpack_require__.e("uni_modules/uni-icons/components/uni-icons/uni-icons")]).then(__webpack_require__.bind(null, /*! @/uni_modules/uni-icons/components/uni-icons/uni-icons.vue */ 358))
+      return Promise.all(/*! import() | uni_modules/uni-icons/components/uni-icons/uni-icons */[__webpack_require__.e("common/vendor"), __webpack_require__.e("uni_modules/uni-icons/components/uni-icons/uni-icons")]).then(__webpack_require__.bind(null, /*! @/uni_modules/uni-icons/components/uni-icons/uni-icons.vue */ 374))
     }
   }
 } catch (e) {
@@ -163,7 +160,38 @@ __webpack_require__.r(__webpack_exports__);
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
-/* WEBPACK VAR INJECTION */(function(uni) {Object.defineProperty(exports, "__esModule", { value: true });exports.default = void 0;var tabBar = function tabBar() {__webpack_require__.e(/*! require.ensure | components/tab-bar/index */ "components/tab-bar/index").then((function () {return resolve(__webpack_require__(/*! @/components/tab-bar/index.vue */ 344));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var auth = function auth() {Promise.all(/*! require.ensure | components/auth/auth */[__webpack_require__.e("common/vendor"), __webpack_require__.e("components/auth/auth")]).then((function () {return resolve(__webpack_require__(/*! ../../components/auth/auth.vue */ 179));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var _default =
+/* WEBPACK VAR INJECTION */(function(uni) {Object.defineProperty(exports, "__esModule", { value: true });exports.default = void 0;var tabBar = function tabBar() {__webpack_require__.e(/*! require.ensure | components/tab-bar/index */ "components/tab-bar/index").then((function () {return resolve(__webpack_require__(/*! @/components/tab-bar/index.vue */ 360));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var _default =
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -248,7 +276,6 @@ __webpack_require__.r(__webpack_exports__);
 
   },
   components: {
-    auth: auth,
     tabBar: tabBar },
 
   onShow: function onShow() {
@@ -277,6 +304,11 @@ __webpack_require__.r(__webpack_exports__);
             } });
 
         } });
+
+    },
+    goSay: function goSay(type) {
+      uni.navigateTo({
+        url: '/pages/say/list?type=' + type });
 
     },
     goToMy: function goToMy() {

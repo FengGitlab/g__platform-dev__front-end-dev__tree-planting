@@ -232,6 +232,12 @@
 				"enablePullDownRefresh": false
 			}
 		},{
+			"path": "pages/say/list",
+			"style": {
+				"navigationBarTitleText": "绿美大家说",
+				"enablePullDownRefresh": false
+			}
+		},{
 			"path": "pages/species/species",
 			"style": {
 				"navigationBarTitleText": "认种认养",
@@ -253,6 +259,12 @@
 			"path": "pages/species/footprint",
 			"style": {
 				"navigationBarTitleText": "足迹",
+				"enablePullDownRefresh": false
+			}
+		},{
+			"path": "pages/contribution/contribution",
+			"style": {
+				"navigationBarTitleText": "捐资捐建",
 				"enablePullDownRefresh": false
 			}
 		}

@@ -148,6 +148,9 @@ __webpack_require__.r(__webpack_exports__);
 
 
 var _vuex = __webpack_require__(/*! vuex */ 15);
+
+
+
 var _index = _interopRequireDefault(__webpack_require__(/*! @/store/index.js */ 14));function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}function _slicedToArray(arr, i) {return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray(arr, i) || _nonIterableRest();}function _nonIterableRest() {throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");}function _unsupportedIterableToArray(o, minLen) {if (!o) return;if (typeof o === "string") return _arrayLikeToArray(o, minLen);var n = Object.prototype.toString.call(o).slice(8, -1);if (n === "Object" && o.constructor) n = o.constructor.name;if (n === "Map" || n === "Set") return Array.from(o);if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen);}function _arrayLikeToArray(arr, len) {if (len == null || len > arr.length) len = arr.length;for (var i = 0, arr2 = new Array(len); i < len; i++) {arr2[i] = arr[i];}return arr2;}function _iterableToArrayLimit(arr, i) {if (typeof Symbol === "undefined" || !(Symbol.iterator in Object(arr))) return;var _arr = [];var _n = true;var _d = false;var _e = undefined;try {for (var _i = arr[Symbol.iterator](), _s; !(_n = (_s = _i.next()).done); _n = true) {_arr.push(_s.value);if (i && _arr.length === i) break;}} catch (err) {_d = true;_e = err;} finally {try {if (!_n && _i["return"] != null) _i["return"]();} finally {if (_d) throw _e;}}return _arr;}function _arrayWithHoles(arr) {if (Array.isArray(arr)) return arr;}function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) {try {var info = gen[key](arg);var value = info.value;} catch (error) {reject(error);return;}if (info.done) {resolve(value);} else {Promise.resolve(value).then(_next, _throw);}}function _asyncToGenerator(fn) {return function () {var self = this,args = arguments;return new Promise(function (resolve, reject) {var gen = fn.apply(self, args);function _next(value) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value);}function _throw(err) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err);}_next(undefined);});};}function ownKeys(object, enumerableOnly) {var keys = Object.keys(object);if (Object.getOwnPropertySymbols) {var symbols = Object.getOwnPropertySymbols(object);if (enumerableOnly) symbols = symbols.filter(function (sym) {return Object.getOwnPropertyDescriptor(object, sym).enumerable;});keys.push.apply(keys, symbols);}return keys;}function _objectSpread(target) {for (var i = 1; i < arguments.length; i++) {var source = arguments[i] != null ? arguments[i] : {};if (i % 2) {ownKeys(Object(source), true).forEach(function (key) {_defineProperty(target, key, source[key]);});} else if (Object.getOwnPropertyDescriptors) {Object.defineProperties(target, Object.getOwnPropertyDescriptors(source));} else {ownKeys(Object(source)).forEach(function (key) {Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key));});}}return target;}function _defineProperty(obj, key, value) {if (key in obj) {Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true });} else {obj[key] = value;}return obj;}var _default =
 {
   data: function data() {
@@ -174,18 +177,38 @@ var _index = _interopRequireDefault(__webpack_require__(/*! @/store/index.js */ 
 
     },
     onSaveUserInfo: function onSaveUserInfo(e) {var _this2 = this;return _asyncToGenerator( /*#__PURE__*/_regenerator.default.mark(function _callee2() {var that, json, userInfo, encryptedData, rawData, iv, signature, _yield$uni$login, _yield$uni$login2, code;return _regenerator.default.wrap(function _callee2$(_context2) {while (1) {switch (_context2.prev = _context2.next) {case 0:
+                uni.showLoading({
+                  title: '登录中',
+                  mask: true });
+
                 that = _this2;
                 json = {};
-                userInfo = e.userInfo, encryptedData = e.encryptedData, rawData = e.rawData, iv = e.iv, signature = e.signature;
+
+                userInfo =
+
+
+
+
+                e.userInfo, encryptedData = e.encryptedData, rawData = e.rawData, iv = e.iv, signature = e.signature;
+                //将用户的基本信息保存到缓存中
+                wx.setStorageSync('user', e.userInfo);
                 //通过解构赋值提取出 code (验证码)
-                _context2.next = 5;return uni.login();case 5:_yield$uni$login = _context2.sent;_yield$uni$login2 = _slicedToArray(_yield$uni$login, 2);code = _yield$uni$login2[1].code;
+                _context2.next = 7;return (
+
+                  uni.login());case 7:_yield$uni$login = _context2.sent;_yield$uni$login2 = _slicedToArray(_yield$uni$login, 2);code = _yield$uni$login2[1].code;
                 console.log('code', code);
                 // 使用拿到的数据发送请求获取token
                 json['code'] = code;
-                that.$api.wxAppLogin({ code: code }).then(function (res) {
+                that.$api.wxAppLogin({
+                  code: code }).
+                then(function (res) {
                   console.log('res', res);
+                  uni.hideLoading();
                   _index.default.commit('setAccessToken', res.data.data.token);
-                });case 11:case "end":return _context2.stop();}}}, _callee2);}))();
+                  uni.navigateBack({
+                    delta: 1 });
+
+                });case 13:case "end":return _context2.stop();}}}, _callee2);}))();
     } }) };exports.default = _default;
 /* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 1)["default"]))
 

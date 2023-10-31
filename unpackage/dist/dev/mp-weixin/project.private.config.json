@@ -5,21 +5,28 @@
             "list": [
                 {
                     "name": "",
-                    "pathName": "pages/public/public",
-                    "query": "title=认种认养&type=clockin_activity",
+                    "pathName": "pages/say/list",
+                    "query": "",
+                    "launchMode": "default",
+                    "scene": null
+                },
+                {
+                    "name": "",
+                    "pathName": "pages/contribution/contribution",
+                    "query": "",
                     "launchMode": "default",
                     "scene": null
                 },
                 {
                     "name": "",
                     "pathName": "pages/species/clock",
-                    "query": "id=8",
+                    "query": "",
                     "launchMode": "default",
                     "scene": null
                 },
                 {
                     "name": "",
-                    "pathName": "pages/species/public",
+                    "pathName": "/pages/user/user",
                     "query": "",
                     "launchMode": "default",
                     "scene": null

@@ -78,14 +78,26 @@
 					url: "/pages/index/twoIndex"
 				})
 			},
+			goCont(){
+				let params = {
+						limit: 20,
+						page: 1
+					}
+				this.$api.myPublicList('donation', params).then(res => {
+					console.log('eeeeee', res);
+					var list = res.data.data.list
+					uni.navigateTo({
+						url: "/pages/contribution/contribution?id="+list[0].id
+					})
+				})
+			},
 			goTo(n){
 				switch (n) {
 					case 1:
-						uni.showToast({
-							mask: true,
-							icon: "none",
-							title: '正在开发中，尽请期待'
-						})
+					    this.goCont()
+						// uni.navigateTo({
+						// 	url: "/pages/public/public?title=捐资捐建&type=donation"
+						// })
 						break
 					case 2:
 						uni.navigateTo({

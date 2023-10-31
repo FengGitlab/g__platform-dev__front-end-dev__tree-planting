@@ -97,11 +97,8 @@ __webpack_require__.r(__webpack_exports__);
 var components
 try {
   components = {
-    auth: function() {
-      return Promise.resolve(/*! import() */).then(__webpack_require__.bind(null, /*! @/components/auth/auth.vue */ 179))
-    },
     uniLoadMore: function() {
-      return Promise.all(/*! import() | uni_modules/uni-load-more/components/uni-load-more/uni-load-more */[__webpack_require__.e("common/vendor"), __webpack_require__.e("uni_modules/uni-load-more/components/uni-load-more/uni-load-more")]).then(__webpack_require__.bind(null, /*! @/uni_modules/uni-load-more/components/uni-load-more/uni-load-more.vue */ 326))
+      return Promise.all(/*! import() | uni_modules/uni-load-more/components/uni-load-more/uni-load-more */[__webpack_require__.e("common/vendor"), __webpack_require__.e("uni_modules/uni-load-more/components/uni-load-more/uni-load-more")]).then(__webpack_require__.bind(null, /*! @/uni_modules/uni-load-more/components/uni-load-more/uni-load-more.vue */ 342))
     }
   }
 } catch (e) {
@@ -181,7 +178,6 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-
 var _auth = _interopRequireDefault(__webpack_require__(/*! ../../components/auth/auth.vue */ 179));function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };} //
 //
 //
@@ -204,9 +200,9 @@ var _auth = _interopRequireDefault(__webpack_require__(/*! ../../components/auth
 //
 //
 //
-//
 var _default = { data: function data() {return { tabIndex: 0, pageList: [], //列表子组件集合
-      channel: [], isNoData: false, pageIndex: 1, type: 'famous_tree', typeId: 0, title: '', catid: '', allItem: [{ id: 0, title: '全部' }], contentText: { contentdown: '点击加载更多', contentrefresh: '加载中', contentnomore: '没有更多' }, status: 'more' };},
+      channel: [], isNoData: false, pageIndex: 1, type: 'famous_tree', typeId: 0, title: '', catid: '', allItem: [{ id: 0, title: '全部' }], contentText: { contentdown: '点击加载更多', contentrefresh: '加载中', contentnomore: '没有更多' }, status: 'more' };
+  },
   onLoad: function onLoad(e) {
     this.type = e.type;
     console.log(e);
@@ -259,6 +255,10 @@ var _default = { data: function data() {return { tabIndex: 0, pageList: [], //�
 
           }
         });
+      } else if (this.type == 'donation') {
+        uni.navigateTo({
+          url: "/pages/contribution/contribution?id=" + item.id });
+
       } else {
         uni.navigateTo({
           url: "/pages/h5/content?id=" + item.id + '&type=' + this.type });

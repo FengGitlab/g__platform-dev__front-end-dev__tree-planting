@@ -51,6 +51,7 @@
 				changType: '珠海',
 				title: '',
 				catid: '',
+				showOpen:false
 			}
 		},
 		computed: {
@@ -66,12 +67,11 @@
 		methods: {
 			// 切换子菜单
 			tapClick(item, index) {
+				this.showOpen = true
 				this.tabIndex = index
 				this.changType = item
+				this.info = {}
 				this.myPublicList()
-				setTimeout(()=>{
-					this.imgShow()
-				},100)
 			},
 			imgShow() {
 				uni.previewImage({
@@ -106,6 +106,9 @@
 						that.info = res.data.data.list[0]
 						if(that.changType == '珠海'){
 							that.myPublicDetail(that.info.id)
+						}
+						if(that.showOpen){
+							that.imgShow()
 						}
 					} else {
 						that.info = {}

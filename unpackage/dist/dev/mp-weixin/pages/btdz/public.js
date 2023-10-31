@@ -168,7 +168,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-var _vuex = __webpack_require__(/*! vuex */ 15);function ownKeys(object, enumerableOnly) {var keys = Object.keys(object);if (Object.getOwnPropertySymbols) {var symbols = Object.getOwnPropertySymbols(object);if (enumerableOnly) symbols = symbols.filter(function (sym) {return Object.getOwnPropertyDescriptor(object, sym).enumerable;});keys.push.apply(keys, symbols);}return keys;}function _objectSpread(target) {for (var i = 1; i < arguments.length; i++) {var source = arguments[i] != null ? arguments[i] : {};if (i % 2) {ownKeys(Object(source), true).forEach(function (key) {_defineProperty(target, key, source[key]);});} else if (Object.getOwnPropertyDescriptors) {Object.defineProperties(target, Object.getOwnPropertyDescriptors(source));} else {ownKeys(Object(source)).forEach(function (key) {Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key));});}}return target;}function _defineProperty(obj, key, value) {if (key in obj) {Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true });} else {obj[key] = value;}return obj;}var tabBar = function tabBar() {__webpack_require__.e(/*! require.ensure | components/tab-bar/index */ "components/tab-bar/index").then((function () {return resolve(__webpack_require__(/*! @/components/tab-bar/index.vue */ 344));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var _default =
+var _vuex = __webpack_require__(/*! vuex */ 15);function ownKeys(object, enumerableOnly) {var keys = Object.keys(object);if (Object.getOwnPropertySymbols) {var symbols = Object.getOwnPropertySymbols(object);if (enumerableOnly) symbols = symbols.filter(function (sym) {return Object.getOwnPropertyDescriptor(object, sym).enumerable;});keys.push.apply(keys, symbols);}return keys;}function _objectSpread(target) {for (var i = 1; i < arguments.length; i++) {var source = arguments[i] != null ? arguments[i] : {};if (i % 2) {ownKeys(Object(source), true).forEach(function (key) {_defineProperty(target, key, source[key]);});} else if (Object.getOwnPropertyDescriptors) {Object.defineProperties(target, Object.getOwnPropertyDescriptors(source));} else {ownKeys(Object(source)).forEach(function (key) {Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key));});}}return target;}function _defineProperty(obj, key, value) {if (key in obj) {Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true });} else {obj[key] = value;}return obj;}var tabBar = function tabBar() {__webpack_require__.e(/*! require.ensure | components/tab-bar/index */ "components/tab-bar/index").then((function () {return resolve(__webpack_require__(/*! @/components/tab-bar/index.vue */ 360));}).bind(null, __webpack_require__)).catch(__webpack_require__.oe);};var _default =
 
 {
   data: function data() {
@@ -184,7 +184,8 @@ var _vuex = __webpack_require__(/*! vuex */ 15);function ownKeys(object, enumera
       typeId: 0,
       changType: '珠海',
       title: '',
-      catid: '' };
+      catid: '',
+      showOpen: false };
 
   },
   computed: _objectSpread({},
@@ -199,13 +200,12 @@ var _vuex = __webpack_require__(/*! vuex */ 15);function ownKeys(object, enumera
   },
   methods: {
     // 切换子菜单
-    tapClick: function tapClick(item, index) {var _this = this;
+    tapClick: function tapClick(item, index) {
+      this.showOpen = true;
       this.tabIndex = index;
       this.changType = item;
+      this.info = {};
       this.myPublicList();
-      setTimeout(function () {
-        _this.imgShow();
-      }, 100);
     },
     imgShow: function imgShow() {
       uni.previewImage({
@@ -240,6 +240,9 @@ var _vuex = __webpack_require__(/*! vuex */ 15);function ownKeys(object, enumera
           that.info = res.data.data.list[0];
           if (that.changType == '珠海') {
             that.myPublicDetail(that.info.id);
+          }
+          if (that.showOpen) {
+            that.imgShow();
           }
         } else {
           that.info = {};

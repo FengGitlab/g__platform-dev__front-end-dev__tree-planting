@@ -27,7 +27,7 @@
 						<view class="my_flex">
 							<image src="https://oss.zhrct.com/hdres/tree/time_icon.png" mode="" class="timeIcon">
 							</image>
-							<text class="time">{{newsList[0].start_time}}</text>
+							<text class="time">{{newsList[0].act_time}}</text>
 						</view>
 					</view>
 					<view class="endIcon" v-if="newsList[0].sign_state == 0">未开始</view>
@@ -45,7 +45,7 @@
 								<view class="my_flex">
 									<image src="https://oss.zhrct.com/hdres/tree/time_icon.png" mode=""
 										class="timeIcon"></image>
-									<text class="time">{{item.start_time}}</text>
+									<text class="time">{{item.act_time}}</text>
 								</view>
 							</view>
 							<view class="endIcon" v-if="item.sign_state == 0">未开始</view>

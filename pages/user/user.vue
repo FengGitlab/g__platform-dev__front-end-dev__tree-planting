@@ -1,6 +1,5 @@
 <template>
 	<view class="user_wrap">
-		<auth @finsh="handleOk" />
 		<view class="box1">
 			<view class="my_flex head_wrap">
 				<view class="my_flex u-info">
@@ -17,19 +16,52 @@
 			<view class="card my_flex">
 				<view class="my_flex c_i" @click="goToSpecies">
 					<text>我的认种认养</text>
-					<text class="num">{{userInfo.my_cert}}</text>
+					<text class="num">{{userInfo.my_cert||0}}</text>
 				</view>
 				<view class="c-line">
 				</view>
 				<view class="my_flex c_i" @click="goToMy">
 					<text>参与活动（次）</text>
-					<text class="num">{{userInfo.my_act}}</text>
+					<text class="num">{{userInfo.my_act||0}}</text>
 				</view>
 				<view class="c-line">
 				</view>
 				<view class="my_flex c_i" @click="goToKa">
 					<text>我的打卡（次）</text>
-					<text class="num">{{userInfo.my_checkin}}</text>
+					<text class="num">{{userInfo.my_checkin||0}}</text>
+				</view>
+			</view>
+		</view>
+		<view class="box3">
+			<view class="b-title my_flex">
+				<view class="t-box">	
+				</view>
+				绿美大家说
+			</view>
+			<view class="my_flex b-box">
+				<view class="b-but b-z my_flex" @click="goSay(0)">
+					<view class="b-left my_flex">
+						<image src="https://oss.zhrct.com/hdres/tree/dzl.png" mode=""></image>
+						点赞数
+					</view>
+					<view class="b-mid">
+						{{userInfo.dianzan||0}}
+					</view>
+					<view class="b-right but-z my_flex">
+						<image src="https://oss.zhrct.com/hdres/tree/rjt.png" mode=""></image>
+					</view>
+				</view>
+				<view class="b-but b-b my_flex" @click="goSay(1)">
+					<view class="b-left my_flex">
+						<image class="b-iamge" src="https://oss.zhrct.com/hdres/tree/bgl.png" mode=""></image>
+						曝光量
+					</view>
+					<view class="b-mid">
+						{{userInfo.baoguang||0}}
+					</view>
+					<view class="b-right but-b my_flex" >
+						<image src="https://oss.zhrct.com/hdres/tree/rjt.png" mode=""></image>
+					</view>
 				</view>
 			</view>
 		</view>
@@ -73,7 +105,6 @@
 
 <script>
 	import tabBar from '@/components/tab-bar/index.vue'
-	import auth from '../../components/auth/auth.vue'
 	export default {
 		data() {
 			return {
@@ -83,7 +114,6 @@
 			};
 		},
 		components: {
-			auth,
 			tabBar
 		},
 		onShow() {
@@ -112,6 +142,11 @@
 				      }
 				    })
 				  }
+				})
+			},
+			goSay(type){
+				uni.navigateTo({
+					url: '/pages/say/list?type='+type
 				})
 			},
 			goToMy(){
@@ -188,7 +223,7 @@
 		}
 		.box1 {
 			background: #fff;
-			padding: 50rpx 40rpx;
+			padding: 50rpx 40rpx 0px;
 			.head_wrap {
 				margin-bottom: 30rpx;
 				justify-content: space-between;
@@ -253,6 +288,71 @@
 					top: 0;
 					border-top-left-radius: 16rpx;
 					border-top-right-radius: 16rpx;
+				}
+			}
+		}
+		.box3{
+			padding:20rpx 40rpx 40rpx;
+			.b-title{
+				width: 100%;
+				padding-left: 20rpx;
+				justify-content: flex-start;
+				margin-bottom: 20rpx;
+				.t-box{
+					width: 15rpx;
+					height: 15rpx;
+					border-radius: 50%;
+					background-color: #24aa56;
+					margin-right: 20rpx;
+				}
+			}
+			.b-box{
+				justify-content: space-between;
+				.b-but{
+					width: 325rpx;
+					height: 150rpx;
+					justify-content: space-between;
+					border-radius: 10rpx;
+					padding-left: 20rpx;
+					overflow: hidden;
+					color: #fff;
+					.b-left{
+						image{
+							width: 68rpx;
+							height: 64rpx;
+							margin-right: 15px;
+						}
+						.b-iamge{
+							width: 67rpx;
+							height: 57rpx;
+						}
+					}
+					.b-mid{
+						font-size: 32rpx;
+						font-weight: bold;
+					}
+					.b-right{
+						height: 150rpx;
+						width: 25rpx;
+						justify-content: center;
+						line-height: 150rpx;
+						image{
+							width: 17rpx;
+							height: 28rpx;
+						}
+					}
+					.but-z{
+						background-color: #00d737;
+					}
+					.but-b{
+						background-color: #007dc5;
+					}
+				}
+				.b-z{
+					background-color: #24aa56;
+				}
+				.b-b{
+					background-color: #0083d3;
 				}
 			}
 		}

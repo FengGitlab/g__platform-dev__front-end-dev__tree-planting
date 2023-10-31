@@ -1,63 +1,87 @@
 <template>
 	<view class="application">
-		
-		<view class="my_flex info_box">
+
+		<!-- <view class="my_flex info_box">
 			<text>文字描述</text>
 			<textarea :value="infoData.description" auto-height></textarea>
-		</view>
-		<view class="my_flex info_box">
+		</view> -->
+		<view class="my_flex info_box i_box">
 			<text>图片</text>
 			<button class="avatar-wrapper" @click="onChooseAvatar">
 				<image class="avatar" :src="avatarUrl" mode="aspectFill"></image>
 			</button>
 		</view>
-		<view class="my_flex info_box">
+		<!-- <view class="my_flex info_box">
 			<text>标题</text>
 			<input type="text" v-model="infoData.title" placeholder="请输入标题">
-		</view>
+		</view> -->
 		<view class="my_flex info_box">
 			<text>位置</text>
-			<!-- <button @click="getLocation">选择位置</button> -->
-			<input type="text" @click="getLocation" v-model="infoData.address" placeholder="请输入位置">
-		</view>
-		<view class="my_flex info_box">
-			<text>认养人</text>
-			<input type="text" v-model="infoData.name" placeholder="请输入认养人">
-		</view>
-		<view class="my_flex info_box">
-			<text>联系电话</text>
-			<input type="number" v-model="infoData.phone" maxlength="11" placeholder="请输入手机号">
-		</view>
-		<view class="my_flex info_box">
-			<text>种类</text>
-			<picker @change="PickerChange" mode='selector' range-key="name" :range="allItem" :value="infoData.type">
-				<view class="uni-input">
-					{{allItem[infoData.type].name}}
-				</view>
-			</picker>
-		</view>
-		<view class="my_flex info_box">
-			<text>类型</text>
-			<picker @change="plantChange" mode='selector' :range="typeList" :value="changIndex">
-				<view class="uni-input">
-					{{typeList[changIndex]}}
-				</view>
-			</picker>
+			<p v-if="type == 'clock'">{{enroll_info.address}}</p>
+			<input v-else type="text" @click="getLocation" v-model="infoData.address" placeholder="请输入位置">
 		</view>
 		<view class="my_flex info_box">
 			<text>名称</text>
-			<input type="text" v-model="infoData.plant" placeholder="请输入名称">
+			<p v-if="type == 'clock'">{{enroll_info.plant}}</p>
+			<input v-else type="text" v-model="infoData.plant" placeholder="请输入名称">
+
+		</view>
+		<view class="my_flex info_box">
+			<text>认养人</text>
+			<p v-if="type == 'clock'">{{enroll_info.name}}</p>
+			<input v-else type="text" v-model="infoData.name" placeholder="请输入认养人">
+		</view>
+		<view class="my_flex info_box">
+			<text>联系电话</text>
+			<p v-if="type == 'clock'">{{enroll_info.phone}}</p>
+			<input v-else type="number" v-model="infoData.phone" maxlength="11" placeholder="请输入手机号">
+		</view>
+		<view class="my_flex info_box">
+			<text>种类</text>
+			<p v-if="type == 'clock'">{{enroll_info.type==1?'认养':'认种'}}</p>
+			<radio-group v-else @change="PickerChange" class="my_flex">
+				<label class="weui-cell weui-check__label" v-for="(item,index) in allItem" :key="index">
+					<view class="weui-cell__hd">
+						<radio :value="item.id" :checked="infoData.type==item.id?true:false" />{{item.name}}
+					</view>
+				</label>
+			</radio-group>
+			<!-- <picker  @change="PickerChange" mode='selector' range-key="name" :range="allItem"
+				:value="enroll_info.type||infoData.type">
+				<view class="uni-input">
+					{{allItem[infoData.type].name}}
+				</view>
+			</picker> -->
+		</view>
+		<view class="my_flex info_box">
+			<text>类型</text>
+			<p v-if="type == 'clock'">{{enroll_info.unit=='棵'?'乔木':enroll_info.unit=='株'?'灌木':'草皮'}}</p>
+			<radio-group v-else @change="plantChange" class="my_flex">
+				<label class="weui-cell weui-check__label" v-for="(item,index) in typeList" :key="index">
+					<view class="weui-cell__hd">
+						<radio :value="index" :checked="changIndex==index?true:false" />{{item}}
+					</view>
+				</label>
+			</radio-group>
+			<!-- <picker v-else @change="plantChange" mode='selector' :range="typeList" :value="changIndex">
+				<view class="uni-input">
+					{{typeList[changIndex]}}
+				</view>
+			</picker> -->
 		</view>
 		<view class="my_flex info_box">
 			<text>数量</text>
-			<input type="number" v-model="infoData.count" placeholder="请输入数量">
+			<p v-if="type == 'clock'">{{enroll_info.count}}</p>
+			<input v-else type="number" v-model="infoData.count" placeholder="请输入数量">
 		</view>
-		<view class="sub_btn" @click="confirm">开始</view>
+		<view class="sub_btn" @click="operate">{{type == 'clock'?'打卡':'开始'}}</view>
 	</view>
 </template>
 
 <script>
-	
+	import {
+		mapState
+	} from "vuex";
 	import IdentityCodeValid from '../../utils/idcard.js'
 	export default {
 		data() {
@@ -65,26 +89,41 @@
 				details: null,
 				avatarUrl: 'https://oss.zhrct.com/hdres/tree/tp.jpg',
 				infoData: {
-					id:'',
+					id: 1,
 					description: '',
-					title:'',
-					name:'',
+					title: '',
+					name: '',
 					thumb: '',
 					type: 0,
-					phone:'',
-					address:'',
-					plant:'',
-					unit:'',
+					phone: '',
+					address: '',
+					plant: '第一颗树',
+					unit: '棵',
 				},
+				type: 'neck',
 				allItem: [],
-				changIndex:0,
-				typeList:['乔木','灌木','草皮'],
+				changIndex: 0,
+				typeList: ['乔木', '灌木', '草皮'],
 			};
 		},
 		onShow() {
 			this.getClockinType()
 		},
+		computed: {
+			...mapState(["enroll_info"]),
+		},
 		onLoad(p) {
+			this.type = p.type
+			console.log(this.enroll_info)
+			
+			if (this.type == 'clock') {
+				this.infoData.plant = this.enroll_info.plant
+				this.infoData.id = this.enroll_info.id
+				this.infoData.type = this.enroll_info.type
+				this.infoData.unit = this.enroll_info.unit
+				this.infoData.count = this.enroll_info.count
+			}
+			
 			if (p.id) {
 				this.infoData.id = p.id
 			}
@@ -93,31 +132,32 @@
 			onChooseAvatar() {
 				var that = this
 				wx.chooseMedia({
-					count:1,
-					mediaType:['image'],
+					count: 1,
+					mediaType: ['image'],
 					sourceType: ['album', 'camera'],
 					success(res) {
 						that.avatarUrl = res.tempFiles[0].tempFilePath
 						uni.uploadFile({
-						  url: 'https://zhtree.zhrct.com/api/upload/upload',
-						  filePath: res.tempFiles[0].tempFilePath,
-						  name: 'file',
-						  header: {
-						  	"Content-Type": "multipart/form-data",
-						  	"Authorization": 'Bearer ' + wx.getStorageSync('access_token')
-						  },
-						  success(res) {
-							  let data = JSON.parse(res.data)
-							that.infoData.thumb = data.data
-						  }
+							url: 'https://zhtree.zhrct.com/api/upload/upload',
+							filePath: res.tempFiles[0].tempFilePath,
+							name: 'file',
+							header: {
+								"Content-Type": "multipart/form-data",
+								"Authorization": 'Bearer ' + wx.getStorageSync('access_token')
+							},
+							success(res) {
+								let data = JSON.parse(res.data)
+								that.infoData.thumb = data.data
+							}
 						});
-					  }
+					}
 				})
 			},
 			PickerChange(e) {
 				this.infoData.type = e.detail.value
 			},
-			plantChange(e){
+			plantChange(e) {
+				console.log(e)
 				this.changIndex = e.detail.value
 				switch (this.typeList[this.changIndex]) {
 					case '乔木':
@@ -132,7 +172,7 @@
 					default:
 						break;
 				}
-				
+
 			},
 			//授权选择地址
 			getLocation() {
@@ -160,14 +200,14 @@
 								}
 							})
 						} else {
-							
+
 							uni.chooseLocation({
 								success: function(response) {
 									console.log('位置名称:', response);
 									_this.infoData.address = response.address
 								},
 								fail: function(err) {
-									console.log('错误:',err);
+									console.log('错误:', err);
 								}
 							})
 						}
@@ -178,7 +218,7 @@
 			getClockinType() {
 				var that = this
 				this.$api.getClockinType({}).then(res => {
-					that.allItem = that.allItem.concat(res.data.data)
+					that.allItem = res.data.data
 				})
 			},
 			judgePhone(e) {
@@ -193,11 +233,45 @@
 					return true
 				}
 			},
-			confirm() {
-				if (!this.judgePhone(this.infoData.phone) ) {
-					return false
+			operate() {
+				if (this.type == 'clock') {
+					this.clockinActivityClockin()
+				} else {
+					this.confirm()
 				}
-				if(this.infoData.thumb==''||this.infoData.address==''){
+			},
+			clockinActivityClockin() {
+				this.$api.clockinActivityClockin({
+					id: this.infoData.id,
+					thumb: this.infoData.thumb,
+					description: this.infoData.plant
+				}).then(res => {
+					if (res.data.code == 200) {
+						uni.showModal({
+							title: '提示',
+							content: '打卡成功',
+							showCancel: false,
+							success: function(res1) {
+								if (res1.confirm) {
+									uni.redirectTo({
+										url: "/pages/species/clock"
+									})
+								}
+							}
+						})
+					} else {
+						uni.showToast({
+							mask: true,
+							icon: "none",
+							duration: 2000,
+							title: res.data.msg
+						})
+
+					}
+				})
+			},
+			confirm() {
+				if (this.infoData.thumb == '' || this.infoData.address == ''||this.infoData.name==''||!this.judgePhone(this.infoData.phone)) {
 					uni.showToast({
 						title: '请继续完善信息',
 						icon: "none"
@@ -217,7 +291,7 @@
 							success: function(res1) {
 								if (res1.confirm) {
 									uni.redirectTo({
-										url: "/pages/species/clock?id="+res.data.data.id
+										url: "/pages/species/clock"
 									})
 								}
 							}
@@ -246,9 +320,11 @@
 		background-color: rgba(239, 239, 239, 1);
 		padding-bottom: 150rpx;
 
+
 		.info_box {
 			margin-bottom: 30rpx;
-			align-items: flex-start;
+			align-items: center;
+
 
 			text {
 				width: 20%;
@@ -297,6 +373,10 @@
 					border-radius: 8rpx;
 				}
 			}
+		}
+
+		.i_box {
+			align-items: flex-start;
 		}
 
 		.addUser {

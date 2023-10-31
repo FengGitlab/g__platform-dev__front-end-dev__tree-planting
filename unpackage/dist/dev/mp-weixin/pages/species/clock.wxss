@@ -27,83 +27,72 @@
 .science_wrap.data-v-02776c52 {
   height: 100vh;
   background-color: #efefef;
-  padding-top: 30rpx;
+  padding: 30rpx 0rpx;
 }
-.science_wrap .img-box.data-v-02776c52 {
-  width: 600rpx;
-  height: 600rpx;
-  background-color: #fff;
-  padding: 20rpx;
-  margin: 30rpx auto;
+.science_wrap .prompt_text.data-v-02776c52 {
+  padding: 0px 50rpx 30rpx;
+  font-size: 32rpx;
 }
-.science_wrap .img-box .avatar.data-v-02776c52 {
-  width: 540rpx;
-  height: 540rpx;
-}
-.science_wrap .title.data-v-02776c52 {
-  margin: 15rpx 0px;
+.science_wrap .prompt_text .p_title.data-v-02776c52 {
   text-align: center;
+  margin-bottom: 20rpx;
   font-size: 32rpx;
   font-weight: bold;
-  color: #000;
 }
-.science_wrap .info-box.data-v-02776c52 {
-  width: 100%;
-  padding: 0px 20rpx;
+.science_wrap .prompt_text .p_text.data-v-02776c52 {
+  line-height: 2em;
 }
-.science_wrap .info-box .info-li.data-v-02776c52 {
-  padding: 15rpx 30rpx;
-  border-top: 1px dashed #d8dae0;
+.science_wrap .li-box.data-v-02776c52 {
+  min-height: 80vh;
+  padding: 80rpx 50rpx 20rpx;
+  background-color: #fff;
 }
-.science_wrap .info-box .info-li .li-info.data-v-02776c52 {
-  width: 50%;
+.science_wrap .clock_book.data-v-02776c52 {
+  width: 650rpx;
+  height: 142rpx;
+  margin: 30rpx auto;
+  display: block;
+  margin-bottom: 50rpx;
 }
-.science_wrap .info-box .info-li .li-info .info-icon.data-v-02776c52 {
-  width: 30rpx;
-  height: 30rpx;
-  margin-right: 15rpx;
+.science_wrap .title.data-v-02776c52 {
+  text-align: center;
+  margin-bottom: 30rpx;
 }
-.science_wrap .info-box .info-li .li-info .info-icon image.data-v-02776c52 {
-  width: 100%;
+.science_wrap .in_litem.data-v-02776c52 {
+  width: 670rpx;
+  background: #fff;
+  padding: 20rpx;
+  align-items: center;
+  margin: 0px auto;
+  margin-bottom: 20rpx;
+  border-radius: 12rpx;
+  box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.1);
+  justify-content: space-between;
+}
+.science_wrap .in_litem .in_info.data-v-02776c52 {
+  max-width: calc(100% - 330rpx);
   height: 100%;
 }
-.science_wrap .info-box .info-li .li-info .info-text.data-v-02776c52 {
-  color: #000;
-}
-.science_wrap .but-box.data-v-02776c52 {
-  width: 100%;
-  padding: 0px 20rpx;
-  justify-content: space-between;
-  position: fixed;
-  left: 0px;
-  bottom: 50rpx;
-}
-.science_wrap .but-box .but-y.data-v-02776c52 {
-  width: 250rpx;
-  height: 250rpx;
-  border-radius: 50rpx;
-  margin: auto;
-  background-image: url("https://oss.zhrct.com/hdres/tree/round.png");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+.science_wrap .in_litem .in_but .b_clock.data-v-02776c52 {
+  background-color: #f99331;
   color: #fff;
-}
-.science_wrap .but-box .but-y .b-y-text.data-v-02776c52 {
-  font-size: 18px;
-}
-.science_wrap .but-box .but-y .b-y-day.data-v-02776c52 {
-  font-size: 12px;
-}
-.science_wrap .but-box .but-f.data-v-02776c52 {
-  padding: 15rpx 30rpx;
-  border: 4rpx solid #f36955;
+  padding: 10rpx 30rpx;
   text-align: center;
+  margin-right: 20rpx;
   border-radius: 10rpx;
-  color: #f36955;
+  width: 150rpx;
+}
+.science_wrap .in_litem .in_but .b_dk.data-v-02776c52 {
+  background-color: #fff;
+  color: #f99331;
+  border: 1px solid #f99331;
+}
+.science_wrap .in_litem .in_but .b_course.data-v-02776c52 {
+  padding: 10rpx 30rpx;
+  text-align: center;
+  background-color: #9c9c9c;
+  color: #fff;
+  border-radius: 10rpx;
+  width: 150rpx;
 }
 

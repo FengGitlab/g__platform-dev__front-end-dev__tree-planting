@@ -6,7 +6,7 @@
 			<view class="li-left" v-show="index%2 == 0">
 				<view class="li-tiem my_flex" >
 					<view class="time">
-						{{item.inputtime}}
+						{{item.book.plant}}
 					</view>
 					<view class="t-xian">
 					</view>
@@ -22,10 +22,10 @@
 			</view>
 			<view class="li-right" v-show="index%2 == 1">
 				<view class="li-tiem my_flex" >
-					<view class="time">
-						{{item.inputtime}}
-					</view>
 					<view class="t-xian">
+					</view>
+					<view class="time">
+						{{item.book.plant}}
 					</view>
 				</view>
 				<view class="li-title">

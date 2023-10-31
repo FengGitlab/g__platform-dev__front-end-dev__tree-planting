@@ -2,6 +2,6 @@
   "navigationBarTitleText": "绿美大家说",
   "enablePullDownRefresh": false,
   "usingComponents": {
-    "auth": "/components/auth/auth"
+    "tab-bar": "/components/tab-bar/index"
   }
 }

@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "捐资捐建",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "auth": "/components/auth/auth",
+    "mp-html": "/uni_modules/mp-html/components/mp-html/mp-html"
+  }
+}

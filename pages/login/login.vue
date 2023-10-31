@@ -13,17 +13,20 @@
 </template>
 
 <script>
-	import { mapState, mapActions } from "vuex";
+	import {
+		mapState,
+		mapActions
+	} from "vuex";
 	import store from '@/store/index.js'
 	export default {
 		data() {
 			return {
-				
+
 			};
 		},
 		computed: {
-		    ...mapState(["access_token"]),
-		  },
+			...mapState(["access_token"]),
+		},
 
 		methods: {
 			...mapActions(["setAccessToken"]),
@@ -33,25 +36,45 @@
 				})
 			},
 			async getUserProfile() {
-			   await uni.getUserProfile({
-			     desc: "用于完善用户资料", 
-			     //异步请求：回调函数中调用下一个函数
-			     success: (res) => this.onSaveUserInfo(res),
-			   });
+				await uni.getUserProfile({
+					desc: "用于完善用户资料",
+					//异步请求：回调函数中调用下一个函数
+					success: (res) => this.onSaveUserInfo(res),
+				});
 			},
 			async onSaveUserInfo(e) {
+				uni.showLoading({
+					title: '登录中',
+					mask: true
+				});
 				var that = this
 				var json = {}
-				const { userInfo, encryptedData, rawData, iv, signature } = e;
+				const {
+					userInfo,
+					encryptedData,
+					rawData,
+					iv,
+					signature
+				} = e;
+				//将用户的基本信息保存到缓存中
+				wx.setStorageSync('user', e.userInfo)
 				//通过解构赋值提取出 code (验证码)
-				const [, { code }] = await uni.login();
-				console.log('code',code)
+				const [, {
+					code
+				}] = await uni.login();
+				console.log('code', code)
 				// 使用拿到的数据发送请求获取token
 				json['code'] = code
-			   that.$api.wxAppLogin({code}).then(res => {
-				   console.log('res',res)
-				   store.commit('setAccessToken', res.data.data.token)
-			   })
+				that.$api.wxAppLogin({
+					code
+				}).then(res => {
+					console.log('res', res)
+					uni.hideLoading()
+					store.commit('setAccessToken', res.data.data.token)
+					uni.navigateBack({
+						delta: 1
+					});
+				})
 			}
 		}
 	}
@@ -60,6 +83,7 @@
 <style lang="scss" scoped>
 	.login_wrap {
 		padding: 40rpx;
+
 		.logo {
 			display: block;
 			width: 130rpx;
@@ -67,14 +91,17 @@
 			border-radius: 50%;
 			margin: 100rpx auto 40rpx auto;
 		}
+
 		.lo_text {
 			font-size: 32rpx;
 			font-weight: bold;
 		}
+
 		.lo_info {
 			color: #999;
 			margin: 30rpx 0;
 		}
+
 		.lo_btn {
 			border: none;
 			outline: none;
@@ -82,6 +109,7 @@
 			color: #fff;
 			margin-bottom: 30rpx;
 		}
+
 		.back_btn {
 			background: #0077f5;
 		}

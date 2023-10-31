@@ -111,7 +111,7 @@ var components
 try {
   components = {
     uniNoticeBar: function() {
-      return __webpack_require__.e(/*! import() | uni_modules/uni-notice-bar/components/uni-notice-bar/uni-notice-bar */ "uni_modules/uni-notice-bar/components/uni-notice-bar/uni-notice-bar").then(__webpack_require__.bind(null, /*! @/uni_modules/uni-notice-bar/components/uni-notice-bar/uni-notice-bar.vue */ 319))
+      return __webpack_require__.e(/*! import() | uni_modules/uni-notice-bar/components/uni-notice-bar/uni-notice-bar */ "uni_modules/uni-notice-bar/components/uni-notice-bar/uni-notice-bar").then(__webpack_require__.bind(null, /*! @/uni_modules/uni-notice-bar/components/uni-notice-bar/uni-notice-bar.vue */ 335))
     }
   }
 } catch (e) {
@@ -246,14 +246,26 @@ var _default = { data: function data() {return { showText: 1, showMb: false, cur
         url: "/pages/index/twoIndex" });
 
     },
+    goCont: function goCont() {
+      var params = {
+        limit: 20,
+        page: 1 };
+
+      this.$api.myPublicList('donation', params).then(function (res) {
+        console.log('eeeeee', res);
+        var list = res.data.data.list;
+        uni.navigateTo({
+          url: "/pages/contribution/contribution?id=" + list[0].id });
+
+      });
+    },
     goTo: function goTo(n) {
       switch (n) {
         case 1:
-          uni.showToast({
-            mask: true,
-            icon: "none",
-            title: '正在开发中，尽请期待' });
-
+          this.goCont();
+          // uni.navigateTo({
+          // 	url: "/pages/public/public?title=捐资捐建&type=donation"
+          // })
           break;
         case 2:
           uni.navigateTo({
