@@ -31,8 +31,9 @@
 						</view>
 					</view>
 					<view class="endIcon" v-if="newsList[0].sign_state == 0">未开始</view>
-					<view class="subIcon" v-if="newsList[0].sign_state == 1" @click.stop="gotoApl(newsList[0].id)">我要报名
+					<view class="subIcon" v-if="newsList[0].sign_state == 1&&newsList[0].is_show_btn == 1" @click.stop="gotoApl(newsList[0].id)">我要报名
 					</view>
+					<view class="subIcon" v-if="newsList[0].is_show_btn == 0">查看信息</view>
 					<view class="endIcon" v-if="newsList[0].sign_state == 2">活动结束</view>
 				</view>
 			</view>
@@ -49,7 +50,8 @@
 								</view>
 							</view>
 							<view class="endIcon" v-if="item.sign_state == 0">未开始</view>
-							<view class="subIcon" v-if="item.sign_state == 1" @click.stop="gotoApl(item.id)">我要报名</view>
+							<view class="subIcon" v-if="item.sign_state == 1&&item.is_show_btn == 1" @click.stop="gotoApl(item.id)">我要报名</view>
+							<view class="subIcon" v-if="item.is_show_btn == 0">查看信息</view>
 							<view class="endIcon" v-if="item.sign_state == 2">活动结束</view>
 						</view>
 					</view>
