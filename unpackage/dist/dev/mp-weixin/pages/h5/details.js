@@ -140,11 +140,19 @@ var _default =
 {
   data: function data() {
     return {
-      link: '' };
+      link: '',
+      id: '' };
 
   },
   onLoad: function onLoad(p) {
     this.link = 'https://zhtree.zhrct.com/web/details.html?id=' + p.id + '&token=' + uni.getStorageSync('access_token');
+  },
+  onShareAppMessage: function onShareAppMessage() {
+    return {
+      imageUrl: '',
+      title: '详情分享',
+      path: 'pages/h5/details?id=' + id };
+
   } };exports.default = _default;
 /* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ 1)["default"]))
 

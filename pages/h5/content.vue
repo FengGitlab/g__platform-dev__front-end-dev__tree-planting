@@ -8,7 +8,9 @@
 	export default {
 		data() {
 			return {
-				link: ''
+				link: '',
+				id: '',
+				type: '',
 			};
 		},
 		onLoad(p) {
@@ -18,7 +20,14 @@
 				this.link = 'https://zhtree.zhrct.com/web/content.html?id='+p.id+'&token='+uni.getStorageSync('access_token')
 			}
 			
-		}
+		},
+		onShareAppMessage() {
+			return {
+				imageUrl: '',
+				title: '详情分享',
+				path: 'pages/h5/content?id='+id+'&type='+type,
+			}
+		},
 	}
 </script>
 
